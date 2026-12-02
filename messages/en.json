@@ -97,5 +97,123 @@
       "contato": "Contact"
     },
     "copyright": "Tingle Digital. All rights reserved."
+  },
+  "featuredProjects": {
+    "eyebrow": "Technology in use",
+    "title": "Our own products. Experiences that connect.",
+    "cta": "Explore Tingle’s role",
+    "scale": {
+      "thousands": "Thousands",
+      "millions": "Millions"
+    },
+    "rock": {
+      "category": "Technology · Experiences · Social impact",
+      "title": "Rock World.",
+      "lead": "Digital experiences, surveys and insights for major events.",
+      "delivery": "We created Leitura Delas and Papo que Protege at Rock in Rio, with Casa Brasil and Educa Brasis. Our work for Rock World also includes surveys conducted through Cognita and customized final reports developed by Tingle.",
+      "metric0Label": "readings at Rock in Rio 2026",
+      "metric1Label": "conversations in Papo que Protege",
+      "alt": "Visitors and the activation space at Espaço Plural, Rock in Rio",
+      "caption": "Espaço Plural · Rock in Rio 2026 · project archive",
+      "cta": "Explore our work",
+      "festivalsLabel": "Rock World festivals"
+    },
+    "circuito": {
+      "category": "Culture · Event production",
+      "title": "Circuito Musical das Águas.",
+      "lead": "Music, culture and on-site delivery.",
+      "delivery": "We produced a free concert circuit across seven cities in Rio de Janeiro, sponsored by Setur-RJ. From curation to production and operations, we connected artists, audiences and communities.",
+      "metric0Value": "7 cities",
+      "metric0Label": "across Rio de Janeiro state",
+      "metric1Value": "Free",
+      "metric1Label": "access to cultural programming",
+      "alt": "Pique Novo performing at Circuito Musical das Águas in São Pedro da Aldeia",
+      "caption": "Pique Novo · São Pedro da Aldeia · photo: Cleydson Alan/PMSPA"
+    },
+    "qbanho": {
+      "category": "Energy · Business development",
+      "title": "QBANHO + Equatorial.",
+      "lead": "A technology that found its market.",
+      "delivery": "We connected QBANHO with Equatorial and led the commercial engagement to introduce heat exchangers into the group’s solutions portfolio. Turning strategy and relationships into business.",
+      "metric0Label": "of heat exchangers sold",
+      "metric1Label": "in revenue generated (BRL)",
+      "alt": "QBANHO +30 floor-mounted heat exchanger platform in neutral tones",
+      "caption": "QBANHO +30 heat exchanger · stylized image"
+    },
+    "thousandPlus": "k+",
+    "cognita": {
+      "category": "Our product · Education and management",
+      "title": "Cognita.",
+      "lead": "Technology for people making a difference through education.",
+      "delivery": "Our platform brings together students, classes, attendance and accountability. Running at EPES since 2023, it connects education management with a survey engine used across different projects.",
+      "metric0Label": "enrollments managed",
+      "metric1Label": "responses collected by the survey engine",
+      "alt": "Official Cognita icon",
+      "caption": "Cognita · Tingle’s education management platform",
+      "cta": "Discover Cognita"
+    },
+    "eter": {
+      "category": "Our product · Communication and privacy",
+      "title": "Eter.",
+      "lead": "Private conversations. Software we build.",
+      "delivery": "A messenger with end-to-end encryption based on the Signal Protocol. Username-based sign-up, disappearing messages and encrypted calls. Published on the App Store and Google Play.",
+      "metric0Value": "iOS",
+      "metric0Label": "App Store",
+      "metric1Value": "Android",
+      "metric1Label": "Google Play",
+      "alt": "Official Eter icon",
+      "caption": "Eter · private messenger built by Tingle",
+      "cta": "Discover Eter"
+    }
+  },
+  "homeServices": {
+    "eyebrow": "What we do",
+    "title": "How we can work with you.",
+    "technology": {
+      "title": "Products and technology",
+      "description": "Apps, platforms and digital experiences. From idea to operation, with technology built for your project.",
+      "cta": "Discuss your project"
+    },
+    "energy": {
+      "title": "Energy and business",
+      "description": "Commercial strategy, market connections and project design in the energy sector. Explore Tingle’s work with QBANHO heat exchangers.",
+      "cta": "Explore our energy expertise"
+    },
+    "strategy": {
+      "title": "Strategy and delivery",
+      "description": "Management and delivery of education, culture and social impact projects. From planning to on-site operations, as in Circuito Musical das Águas.",
+      "cta": "Explore our consulting services"
+    }
+  },
+  "partners": {
+    "eyebrow": "Partners",
+    "title": "Connections that help us deliver more.",
+    "visit": "Visit {name} (opens in a new tab)"
+  },
+  "faq": {
+    "eyebrow": "Frequently asked questions",
+    "title": "Direct answers about how we work.",
+    "items": [
+      {
+        "question": "What does Tingle Digital build?",
+        "answer": "We build our own software, including Cognita (education management and surveys) and Eter (end-to-end encrypted messenger), as well as platforms, games and digital experiences for clients and events."
+      },
+      {
+        "question": "How do I request a proposal and what is the response time?",
+        "answer": "You can share your project details through our contact page form, by e-mail (dreyfus@tingledigital.com) or via WhatsApp (+55 21 99695-3940). We reply within 5 business days with scope, timeline and pricing."
+      },
+      {
+        "question": "How does Tingle work in Consulting and Utilities?",
+        "answer": "In Consulting, we support companies and organizations in management, technology, education, culture and social impact, from strategy to operations. In Utilities, we work on business development, energy efficiency, AI, IoT, hyperautomation and structuring regulated R&D projects."
+      },
+      {
+        "question": "Which Tingle products are live or published?",
+        "answer": "Cognita has been operating since 2023 for education management and surveys, serving five organizations. Eter and Sentinelas da Guanabara are published on the App Store and Google Play, and The Candidate is also available in both stores."
+      },
+      {
+        "question": "Where is Tingle located and how do you work with clients?",
+        "answer": "Our headquarters are in Ipanema, Rio de Janeiro (Rua Visconde de Pirajá, 414, Suite 718). We work remotely across Brazil and hold in-person meetings or on-site visits by appointment, according to each project's needs."
+      }
+    ]
   }
 }

@@ -5,6 +5,10 @@ import { Container } from "@/components/primitives/container";
 import { HomeHero } from "@/components/sections/home/home-hero";
 import { TestimonialMarquee } from "@/components/sections/home/testimonial-marquee";
 import { DisplayCards } from "@/components/sections/home/display-cards";
+import { HomeFeaturedProjects } from "@/components/sections/home/home-featured-projects";
+import { HomeServices } from "@/components/sections/home/home-services";
+import { HomePartners } from "@/components/sections/home/home-partners";
+import { HomeFaq } from "@/components/sections/home/home-faq";
 import { AnimatedNumber } from "@/components/motion/animated-number";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { ShinyButton } from "@/components/ui/shiny-button";
@@ -34,6 +38,9 @@ export default async function Home() {
       {/* Section 1b: quem já confiou (logos reais) */}
       <ValidationStrip />
 
+      <HomeFeaturedProjects />
+      <HomeServices />
+
       {/* Section 2: aplicações no ar, cada uma uma vez (apps.ts) */}
       <HomeAppsLive />
 
@@ -43,8 +50,12 @@ export default async function Home() {
       {/* Section 5: Numbers */}
       <NumbersSection />
 
+      <HomePartners />
+
       {/* Section 6: Testimonial marquee */}
       <TestimonialMarquee />
+
+      <HomeFaq />
 
       {/* Section 7: CTA */}
       <FinalCtaSection />

@@ -97,5 +97,123 @@
       "contato": "Contato"
     },
     "copyright": "Tingle Digital. Todos os direitos reservados."
+  },
+  "featuredProjects": {
+    "eyebrow": "Tecnologia em uso",
+    "title": "Produtos próprios. Experiências que conectam.",
+    "cta": "Conheça a atuação da Tingle",
+    "scale": {
+      "thousands": "Milhares",
+      "millions": "Milhões"
+    },
+    "rock": {
+      "category": "Tecnologia · Experiências · Impacto social",
+      "title": "Rock World.",
+      "lead": "Experiências digitais, pesquisas e inteligência para grandes eventos.",
+      "delivery": "Criamos Leitura Delas e Papo que Protege no Rock in Rio, com a Casa Brasil e a Educa Brasis. Nossa entrega para a Rock World inclui também pesquisas realizadas pelo Cognita e relatórios finais personalizados, desenvolvidos pela Tingle.",
+      "metric0Label": "leituras no Rock in Rio 2026",
+      "metric1Label": "conversas no Papo que Protege",
+      "alt": "Espaço Plural no Rock in Rio, com visitantes e a estrutura das ativações",
+      "caption": "Espaço Plural · Rock in Rio 2026 · acervo do projeto",
+      "cta": "Conhecer as entregas",
+      "festivalsLabel": "Festivais da Rock World"
+    },
+    "circuito": {
+      "category": "Cultura · Produção de eventos",
+      "title": "Circuito Musical das Águas.",
+      "lead": "Música, cultura e execução em campo.",
+      "delivery": "Realizamos um circuito de shows gratuitos em sete cidades do Rio de Janeiro, com patrocínio da Setur-RJ. Da curadoria à produção e operação, conectamos artistas, público e território.",
+      "metric0Value": "7 cidades",
+      "metric0Label": "no circuito fluminense",
+      "metric1Value": "Gratuito",
+      "metric1Label": "acesso à programação cultural",
+      "alt": "Show do Pique Novo no Circuito Musical das Águas em São Pedro da Aldeia",
+      "caption": "Pique Novo · São Pedro da Aldeia · foto: Cleydson Alan/PMSPA"
+    },
+    "qbanho": {
+      "category": "Energia · Desenvolvimento de negócios",
+      "title": "QBANHO + Equatorial.",
+      "lead": "Uma tecnologia que encontrou mercado.",
+      "delivery": "Conectamos a QBANHO à Equatorial e conduzimos a articulação comercial para introduzir os trocadores de calor no portfólio de soluções do grupo. Estratégia e relacionamento convertidos em negócios.",
+      "metric0Label": "de trocadores vendidos",
+      "metric1Label": "em receita gerada",
+      "alt": "Plataforma do trocador de calor QBANHO +30, com acabamento em tons neutros",
+      "caption": "Trocador de calor QBANHO +30 · imagem estilizada"
+    },
+    "thousandPlus": " mil+",
+    "cognita": {
+      "category": "Produto próprio · Educação e gestão",
+      "title": "Cognita.",
+      "lead": "Tecnologia para quem transforma pela educação.",
+      "delivery": "Nossa plataforma reúne alunos, turmas, frequência e prestação de contas. Em operação na EPES desde 2023, conecta a gestão educacional a um motor de pesquisas usado em diferentes projetos.",
+      "metric0Label": "matrículas gerenciadas",
+      "metric1Label": "respostas pelo motor de pesquisas",
+      "alt": "Ícone oficial do Cognita",
+      "caption": "Cognita · plataforma de gestão educacional da Tingle",
+      "cta": "Conhecer o Cognita"
+    },
+    "eter": {
+      "category": "Produto próprio · Comunicação e privacidade",
+      "title": "Eter.",
+      "lead": "Conversas privadas. Tecnologia própria.",
+      "delivery": "Mensageiro com criptografia de ponta a ponta baseada no Signal Protocol. Cadastro por nome de usuário, mensagens que se dissipam e chamadas cifradas. Publicado na App Store e no Google Play.",
+      "metric0Value": "iOS",
+      "metric0Label": "App Store",
+      "metric1Value": "Android",
+      "metric1Label": "Google Play",
+      "alt": "Ícone oficial do Eter",
+      "caption": "Eter · mensageiro privado desenvolvido pela Tingle",
+      "cta": "Conhecer o Eter"
+    }
+  },
+  "homeServices": {
+    "eyebrow": "Áreas de atuação",
+    "title": "Como podemos trabalhar com você.",
+    "technology": {
+      "title": "Produtos e tecnologia",
+      "description": "Desenvolvimento de aplicativos, plataformas e experiências digitais. Da ideia à operação, com tecnologia feita para o seu projeto.",
+      "cta": "Converse sobre seu projeto"
+    },
+    "energy": {
+      "title": "Energia e negócios",
+      "description": "Estratégia comercial, conexões de mercado e estruturação de projetos no setor de energia. Conheça a atuação da Tingle com os trocadores de calor da QBANHO.",
+      "cta": "Conheça nossa atuação em energia"
+    },
+    "strategy": {
+      "title": "Estratégia e execução",
+      "description": "Gestão e execução de projetos de educação, cultura e impacto social. Do planejamento à operação, como no Circuito Musical das Águas.",
+      "cta": "Conheça nossa consultoria"
+    }
+  },
+  "partners": {
+    "eyebrow": "Parceiros",
+    "title": "Conexões que ampliam nossa entrega.",
+    "visit": "Visitar {name} (abre em nova aba)"
+  },
+  "faq": {
+    "eyebrow": "Dúvidas frequentes",
+    "title": "Perguntas diretas sobre como trabalhamos.",
+    "items": [
+      {
+        "question": "O que a Tingle Digital desenvolve?",
+        "answer": "Desenvolvemos software próprio, como o Cognita (gestão educacional e pesquisas) e o Eter (mensageiro com criptografia ponta a ponta), além de plataformas, jogos e experiências digitais para clientes e eventos."
+      },
+      {
+        "question": "Como solicitar uma proposta e qual o prazo de resposta?",
+        "answer": "Você pode enviar o contexto do seu projeto pelo formulário da página de contato, por e-mail (dreyfus@tingledigital.com) ou pelo WhatsApp (+55 21 99695-3940). Respondemos em até 5 dias úteis com proposta de escopo, prazo e valor."
+      },
+      {
+        "question": "Como a Tingle atua em Consultoria e Utilities?",
+        "answer": "Em Consultoria, apoiamos empresas e organizações em gestão, tecnologia, educação, cultura e impacto social, da estratégia à operação. Em Utilities, atuamos com desenvolvimento de negócios, eficiência energética, AI, IoT, hiperautomação e estruturação de projetos de P&D regulatório."
+      },
+      {
+        "question": "Quais produtos próprios da Tingle estão em uso ou publicados?",
+        "answer": "O Cognita opera desde 2023 na gestão educacional e no motor de pesquisas, atendendo cinco organizações. O Eter e o Sentinelas da Guanabara estão publicados na App Store e no Google Play, e o The Candidate também está disponível nas duas lojas."
+      },
+      {
+        "question": "Onde a Tingle fica localizada e como funciona o atendimento?",
+        "answer": "Nossa sede fica em Ipanema, no Rio de Janeiro (Rua Visconde de Pirajá, 414, Sala 718). Atuamos de forma remota para todo o Brasil e realizamos reuniões presenciais ou visitas de campo mediante agendamento, conforme a necessidade de cada projeto."
+      }
+    ]
   }
 }
