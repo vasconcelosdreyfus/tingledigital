@@ -1,8 +1,6 @@
 {
   "header": {
     "nav": {
-      "cognita": "Cognita",
-      "eter": "Eter",
       "consultoria": "Consultoria",
       "utilities": "Utilities",
       "cases": "Cases",
@@ -11,92 +9,19 @@
     "cta": "Começar projeto"
   },
   "hero": {
-    "pill": "Rock in Rio 2026: veja o Leitura Delas",
+    "pill": "Produtos próprios e experiências digitais: conheça",
     "title": "Transformamos ideias em",
-    "rotatingWords": ["experiências.", "produtos.", "futuros.", "impacto."],
-    "subtitle": "Inovação em energia, educação e soluções que transformam mercados. Do interior do Rio aos centros de decisão do setor elétrico — da concepção à entrega.",
-    "primaryCta": "Conheça nossos produtos",
-    "secondaryCta": "Fale com a gente"
-  },
-  "validation": {
-    "eyebrow": "Quem já confiou na Tingle"
-  },
-  "products": {
-    "eyebrow": "O que construímos",
-    "title": "Produtos próprios, no ar e em uso.",
-    "cognita": {
-      "category": "Educação · Gestão Social",
-      "status": "No ar · {count} organizações usando",
-      "name": "Cognita",
-      "description": "Plataforma educacional + ERP multi-tenant para projetos sociais. Construída com Casa Brasil para a EPES — Escola de Programação e Empreendedorismo de Saquarema.",
-      "cta": "Conhecer Cognita"
-    },
-    "eter": {
-      "category": "Comunicação · Privacidade",
-      "status": "Publicado na App Store e no Google Play",
-      "name": "Eter",
-      "description": "Mensageiro privado com Signal Protocol, cadastro só por username (sem telefone, sem e-mail), mensagens que se dissipam e chamadas cifradas.",
-      "cta": "Conhecer Eter",
-      "footerText": "CRIPTOGRAFIA PONTA-A-PONTA"
-    },
-    "alsoOffer": "Além dos produtos, prestamos <consultoriaLink>consultoria estratégica</consultoriaLink> e atuamos em <utilitiesLink>utilities + energia + P&D</utilitiesLink>."
-  },
-  "capabilities": {
-    "eyebrow": "Além dos produtos",
-    "title": "Consultoria, energia, AI. Onde sua ideia precisar de braço técnico.",
-    "consultoria": {
-      "title": "Consultoria",
-      "description": "Estratégia + execução com método",
-      "date": "Casa Brasil · EPES"
-    },
-    "utilities": {
-      "title": "Utilities",
-      "description": "P&D + Hyperautomation em energia",
-      "date": "Hubz · Equatorial"
-    },
-    "ai": {
-      "title": "AI + IoT",
-      "description": "Tecnologia aplicada a problemas reais",
-      "date": "1º P&D · 2024"
-    }
-  },
-  "appsLive": {
-    "eyebrow": "Aplicações no ar",
-    "title": "Aplicações e experiências que já saíram do papel.",
-    "cta": "Ver todas as aplicações"
-  },
-  "stats": {
-    "years": "Anos de mercado",
-    "storeApps": "Apps publicados nas lojas",
-    "cognitaOrgs": "Organizações usando o Cognita",
-    "surveyResponses": "Respostas de pesquisa no Rock in Rio 2026"
-  },
-  "testimonials": {
-    "eyebrow": "Quem confia",
-    "title": "Parceiros que crescem com a gente."
-  },
-  "finalCta": {
-    "title": "Pronto para construir algo que importe?",
-    "body": "De projetos de P&D em energia a plataformas educacionais — vamos transformar sua ideia em algo que ninguém esquece.",
-    "primaryCta": "Começar conversa"
-  },
-  "footer": {
-    "tagline": "Tecnologia com alma criativa. Construímos produtos, consultamos com impacto e modernizamos utilities.",
-    "columns": {
-      "products": "Produtos",
-      "services": "Serviços",
-      "company": "Empresa"
-    },
-    "links": {
-      "cognita": "Cognita",
-      "eter": "Eter",
-      "consultoria": "Consultoria",
-      "utilities": "Utilities",
-      "cases": "Cases",
-      "sobre": "Sobre",
-      "contato": "Contato"
-    },
-    "copyright": "Tingle Digital. Todos os direitos reservados."
+    "rotatingWords": [
+      "experiências.",
+      "produtos.",
+      "futuros.",
+      "impacto."
+    ],
+    "subtitle": "Somos uma startup de produto. Desenvolvemos software próprio e criamos plataformas e experiências digitais para transformar ideias em soluções em uso.",
+    "primaryCta": "Conheça nossas entregas",
+    "secondaryCta": "Fale com a gente",
+    "pause": "Pausar animação",
+    "resume": "Retomar animação"
   },
   "featuredProjects": {
     "eyebrow": "Tecnologia em uso",
@@ -190,6 +115,76 @@
     "title": "Conexões que ampliam nossa entrega.",
     "visit": "Visitar {name} (abre em nova aba)"
   },
+  "validation": {
+    "eyebrow": "Quem já confiou na Tingle"
+  },
+  "products": {
+    "eyebrow": "O que construímos",
+    "title": "Produtos próprios, no ar e em uso.",
+    "cognita": {
+      "category": "Educação · Gestão Social",
+      "status": "No ar · gestão de alunos e pesquisas",
+      "name": "Cognita",
+      "description": "Plataforma educacional + ERP multi-tenant para projetos sociais. Construída com Casa Brasil para a EPES — Escola de Programação e Empreendedorismo de Saquarema.",
+      "cta": "Conhecer Cognita"
+    },
+    "eter": {
+      "category": "Comunicação · Privacidade",
+      "status": "Publicado na App Store e no Google Play",
+      "name": "Eter",
+      "description": "Mensageiro privado com Signal Protocol, cadastro só por username (sem telefone, sem e-mail), mensagens que se dissipam e chamadas cifradas.",
+      "cta": "Conhecer Eter",
+      "footerText": "CRIPTOGRAFIA PONTA-A-PONTA"
+    },
+    "alsoOffer": "Além dos produtos, prestamos <consultoriaLink>consultoria estratégica</consultoriaLink> e atuamos em <utilitiesLink>utilities + energia + P&D</utilitiesLink>."
+  },
+  "capabilities": {
+    "eyebrow": "Além dos produtos",
+    "title": "Consultoria, energia, AI. Onde sua ideia precisar de braço técnico.",
+    "consultoria": {
+      "title": "Consultoria",
+      "description": "Estratégia + execução com método",
+      "date": "Casa Brasil · EPES"
+    },
+    "utilities": {
+      "title": "Utilities",
+      "description": "P&D + Hyperautomation em energia",
+      "date": "Estruturação de P&D"
+    },
+    "ai": {
+      "title": "AI + IoT",
+      "description": "Tecnologia aplicada a problemas reais",
+      "date": "1º P&D · 2024"
+    }
+  },
+  "appsLive": {
+    "eyebrow": "Aplicações no ar",
+    "title": "Aplicações e experiências que já saíram do papel.",
+    "cta": "Ver todas as aplicações"
+  },
+  "stats": {
+    "years": "Anos de mercado",
+    "developedApps": "Apps e plataformas desenvolvidos",
+    "storeApps": "Apps publicados nas lojas",
+    "cognitaOrgs": "Organizações usando o Cognita",
+    "surveyResponses": "Respostas de pesquisa no Rock in Rio 2026",
+    "cognitaEnrollments": "Matrículas gerenciadas no Cognita",
+    "thousandPlus": " mil+"
+  },
+  "testimonials": {
+    "eyebrow": "Quem confia",
+    "title": "Parceiros que crescem com a gente.",
+    "pause": "Pausar",
+    "resume": "Retomar",
+    "readAll": "Ler todos os depoimentos",
+    "collapse": "Recolher depoimentos"
+  },
+  "finalCta": {
+    "title": "Pronto para construir algo que importe?",
+    "body": "De projetos de P&D em energia a plataformas educacionais — vamos transformar sua ideia em algo que ninguém esquece.",
+    "primaryCta": "Começar conversa",
+    "responseTime": "Resposta em até 5 dias úteis."
+  },
   "faq": {
     "eyebrow": "Dúvidas frequentes",
     "title": "Perguntas diretas sobre como trabalhamos.",
@@ -215,5 +210,55 @@
         "answer": "Nossa sede fica em Ipanema, no Rio de Janeiro (Rua Visconde de Pirajá, 414, Sala 718). Atuamos de forma remota para todo o Brasil e realizamos reuniões presenciais ou visitas de campo mediante agendamento, conforme a necessidade de cada projeto."
       }
     ]
+  },
+  "footer": {
+    "tagline": "Tecnologia com alma criativa. Construímos produtos, consultamos com impacto e modernizamos utilities.",
+    "columns": {
+      "products": "Produtos",
+      "services": "Serviços",
+      "company": "Empresa"
+    },
+    "links": {
+      "apps": "Todas as aplicações",
+      "consultoria": "Consultoria",
+      "utilities": "Utilities",
+      "cases": "Cases",
+      "sobre": "Sobre",
+      "contato": "Contato",
+      "privacidade": "Política de Privacidade"
+    },
+    "copyright": "Tingle Digital. Todos os direitos reservados."
+  },
+  "portfolio": {
+    "eyebrow": "Aplicações e cases",
+    "title": "Tecnologia que criamos. Experiência que amplia nossa entrega.",
+    "subtitle": "Conheça nossos produtos e experiências digitais e, em cada área, os projetos de energia, cultura e impacto social.",
+    "navLabel": "Áreas do portfólio",
+    "products": {
+      "label": "Produtos e plataformas",
+      "title": "Software que desenvolvemos para estar em uso.",
+      "description": "Produtos próprios e plataformas para clientes, com o estágio de cada aplicação."
+    },
+    "experiences": {
+      "label": "Experiências digitais",
+      "title": "Tecnologia para eventos, aprendizagem e comunicação.",
+      "description": "Jogos educacionais, ativações e projetos digitais construídos para contextos reais."
+    },
+    "energy": {
+      "label": "Energia e negócios",
+      "title": "Conhecimento do setor que conecta oportunidades."
+    },
+    "culture": {
+      "label": "Cultura e impacto social",
+      "title": "Projetos que aproximam pessoas e transformam comunidades."
+    }
+  },
+  "appFilters": {
+    "label": "Filtrar aplicações por status",
+    "todos": "Todos",
+    "publicados": "Publicados",
+    "eventos": "Em eventos (realizado)",
+    "teste": "Em teste e desenvolvimento",
+    "count": "{count, plural, one {# aplicação exibida} other {# aplicações exibidas}}"
   }
 }

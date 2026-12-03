@@ -1,9 +1,13 @@
+import { team } from "./team";
+
 export const sobre = {
   hero: {
     eyebrow: "Sobre a Tingle",
     title: "Do Maranhão ao Rio. Tecnologia com alma criativa.",
     subtitle:
       "Nascemos em 2019 em São Luís, Maranhão, com a missão de digitalizar pequenos negócios. Em 2022 mudamos pro Rio — e descobrimos o que queremos ser quando crescer.",
+    productStatement:
+      "Somos uma startup de produto. Desenvolvemos e publicamos software próprio: o Eter, mensageiro com criptografia de ponta a ponta, e o Sentinelas da Guanabara, jogo de educação ambiental, estão na App Store e no Google Play; o The Candidate, simulador de campanha eleitoral, está no Google Play. O Cognita, nossa plataforma de gestão educacional, opera desde 2023 na Escola de Programação e Empreendedorismo de Saquarema e atende cinco organizações.",
   },
   values: {
     eyebrow: "O que nos move",
@@ -33,12 +37,8 @@ export const sobre = {
   },
   team: {
     eyebrow: "Quem está por trás",
-    title: "Sócios com experiência em energia, tecnologia e gestão.",
-    members: [
-      { name: "Dreyfus Vasconcelos", role: "Sócio-Fundador · Estratégia & Energia" },
-      { name: "Marcelo Fernandes", role: "Sócio · Tecnologia & Software" },
-      { name: "Alexandre Behrens", role: "Sócio · Gestão de Projetos & Setor Elétrico" },
-    ],
+    title: "Sócios e parceiros com experiência em energia, tecnologia e gestão.",
+    members: team,
   },
   milestones: {
     eyebrow: "Linha do tempo",
@@ -54,7 +54,7 @@ export const sobre = {
         year: 2022,
         title: "Novo Propósito — Rio de Janeiro",
         description:
-          "No Rio, unimos talentos e demos um propósito maior à Tingle. Conhecemos Casa Brasil, iniciamos EPES, e fechamos parcerias com QBANHO, 5EC e Equatorial.",
+          "No Rio, unimos talentos e demos um propósito maior à Tingle. Conhecemos Casa Brasil, iniciamos EPES, e fechamos parcerias com QBANHO e 5EC.",
       },
       {
         year: 2023,
@@ -64,15 +64,23 @@ export const sobre = {
       },
       {
         year: 2024,
-        title: "Primeiro P&D Aprovado",
+        title: "Primeiro P&D Estruturado",
         description:
-          "Marco histórico: 1º projeto de P&D aprovado com Hubz para a Equatorial Energia. Automatizar tratamento de água da Companhia de Águas do Amapá.",
+          "Estruturamos o desenho e a abordagem do primeiro projeto de P&D aprovado no setor elétrico, para automatizar o tratamento de água da Companhia de Águas do Amapá.",
       },
       {
         year: 2025,
         title: "Expansão e Novos Horizontes",
         description:
           "Transforma Nova Iguaçu, Circuito Musical das Águas (7 cidades, Gov RJ), lançamento do Cognita e do Ebook Maker, parceria com FIXER.",
+      },
+      {
+        // Entregas: relato de Dreyfus em 06/11/2026. Votação: Câmara (2022)
+        // e Congresso em Foco (2026); fontes no relatório de revisão.
+        year: 2026,
+        title: "Rock World, novos projetos e expansão do portfólio",
+        description:
+          "Assinamos nosso primeiro contrato com a Rock World e entregamos Leitura Delas e Papo que Protege no Rock in Rio. Também realizamos pesquisas por meio do Cognita e desenvolvemos relatórios finais personalizados para a Rock World.\n\nO Cognita passou a gerir o Tropa do Esporte, fortalecendo a comunicação institucional e a gestão do projeto social.\n\nO portfólio cresceu com o The Candidate (no Google Play), o Eter, o Sentinelas da Guanabara, o Lineup Battle, o Vesti, o Prime Healthcare e o DreamPhi — entre lançamentos nas lojas, protótipos e produtos em teste.",
       },
     ],
   },

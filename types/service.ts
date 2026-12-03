@@ -1,4 +1,3 @@
-import type { CasePreview } from "./case";
 import type { Testimonial } from "./testimonial";
 
 export type ServicePillar = "consultoria" | "utilities";
@@ -28,7 +27,9 @@ export interface ServicePageData {
   spotlightEyebrow: string;
   spotlightTitle: string;
   spotlightBody: string;
-  spotlightImageUrl: string;
+  spotlightImage?: { src: string; alt: string; width: number; height: number };
+  spotlightPhoto?: { src: string; creditHref: string; kind: "qbanho" | "circuito" };
+  spotlightPartners?: { name: string; role: string }[];
   spotlightStats: { value: string; label: string }[];
   topicsEyebrow: string;
   topicsTitle: string;
