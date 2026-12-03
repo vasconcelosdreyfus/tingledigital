@@ -78,10 +78,10 @@ export async function HomeFaq() {
                 key={item.question}
                 className="group rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] transition-colors open:border-[var(--border-strong)]"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left text-base font-semibold text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] [&::-webkit-details-marker]:hidden">
+                <summary className="press-ink flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left text-base font-semibold text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--status-published)] [&::-webkit-details-marker]:hidden">
                   <span>{item.question}</span>
                   <ChevronDown
-                    className="h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-transform duration-200 group-open:rotate-180"
+                    className="h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-transform duration-150 ease-[var(--ease-out)] group-open:rotate-180 motion-reduce:transition-none"
                     aria-hidden="true"
                   />
                 </summary>

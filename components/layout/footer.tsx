@@ -47,7 +47,7 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[2fr_3fr]">
           <div className="space-y-4">
             <p
-              className="inline-flex items-center gap-2 text-2xl font-bold tracking-tight"
+              className="text-wordmark inline-flex items-center gap-2 text-2xl font-bold"
               style={{ color: "var(--text)" }}
             >
               <TingleMark className="h-9 w-auto" />
@@ -64,7 +64,7 @@ export function Footer() {
             {columns.map((col) => (
               <div key={col.title}>
                 <h3
-                  className="text-xs font-medium uppercase tracking-wider mb-4"
+                  className="mb-4 text-xs font-semibold uppercase tracking-[0.06em]"
                   style={{ color: "var(--text-muted)" }}
                 >
                   {col.title}
@@ -74,7 +74,7 @@ export function Footer() {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="text-sm transition-colors"
+                        className="press-ink text-sm"
                         style={{ color: "var(--text)" }}
                       >
                         {item.label}

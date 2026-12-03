@@ -176,7 +176,7 @@ async function NumbersSection() {
           {stats.map((s) => (
             <RevealItem key={s.label} className="text-center">
               <div
-                className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight"
+                className="text-4xl leading-[1.02] font-semibold tracking-tight sm:text-5xl lg:text-6xl"
                 style={{ color: "var(--text)" }}
               >
                 <AnimatedNumber value={s.value} />

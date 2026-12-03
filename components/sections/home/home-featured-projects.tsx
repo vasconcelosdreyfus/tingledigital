@@ -86,7 +86,7 @@ export async function HomeFeaturedProjects() {
                   <p className="text-eyebrow mb-3 text-[var(--text-secondary)]">
                     {t(`${project.key}.category`)}
                   </p>
-                  <h3 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+                  <h3 className="text-3xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-4xl">
                     {t(`${project.key}.title`)}
                   </h3>
                 </div>
@@ -118,7 +118,7 @@ export async function HomeFeaturedProjects() {
                       <dt className="order-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                         {t(`${project.key}.metric${metric}Label`)}
                       </dt>
-                      <dd className="text-3xl font-semibold tracking-tight whitespace-nowrap tabular-nums sm:text-4xl">
+                      <dd className="text-3xl font-semibold leading-[1.05] tracking-tight whitespace-nowrap tabular-nums sm:text-4xl">
                         {project.key === "rock"
                           ? format.number(
                               Number(project.values[metric]?.replace(/\./g, ""))

@@ -54,7 +54,7 @@ export function TingleMark({ className }: { className?: string }) {
 /** Original brand, assembled once through CSS; identical markup for reduced motion. */
 export function AnimatedTingleMark({ className }: { className?: string }) {
   return (
-    <div className="hero-mark">
+    <div className="hero-mark motion-fade">
       <TingleMark className={className} />
     </div>
   );

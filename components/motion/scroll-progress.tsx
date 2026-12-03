@@ -5,9 +5,11 @@ import { motion, useScroll, useSpring } from "framer-motion";
 
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
+  // Critically damped: damping ≈ 2·√(stiffness·mass), so the bar settles without overshoot.
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
+    stiffness: 260,
+    damping: 34,
+    mass: 1,
     restDelta: 0.001,
   });
   return (

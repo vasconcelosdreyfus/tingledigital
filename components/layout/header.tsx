@@ -36,20 +36,14 @@ export function Header() {
   ];
 
   return (
-    <header
-      className="fixed inset-x-0 top-0 z-50 backdrop-blur-xl"
-      style={{
-        borderBottom: "1px solid var(--border)",
-        backgroundColor: "color-mix(in srgb, var(--bg) 80%, transparent)",
-      }}
-    >
+    <header className="chrome-bar fixed inset-x-0 top-0 z-50">
       <ScrollProgress />
       <Container size="xl" className="flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
           onClick={() => setOpen(false)}
           aria-label="Tingle Digital — home"
-          className="inline-flex items-center gap-2 text-lg font-bold tracking-tight"
+          className="press-ink text-wordmark inline-flex items-center gap-2 text-lg font-bold"
           style={{ color: "var(--text)" }}
         >
           <TingleMark className="h-7 w-auto" />
@@ -62,8 +56,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               aria-current={pathname === item.href ? "page" : undefined}
-              className="text-sm transition-colors"
-              style={{ color: "var(--text-secondary)" }}
+              className="chrome-link press-ink"
             >
               {item.label}
             </Link>
@@ -83,7 +76,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-navigation"
             onClick={() => setOpen(!open)}
-            className="rounded-md p-2 transition-colors lg:hidden"
+            className="pressable rounded-md p-2 lg:hidden"
             style={{ color: "var(--text)" }}
             aria-label={open ? "Fechar menu" : "Abrir menu"}
           >
@@ -94,8 +87,8 @@ export function Header() {
 
       {open && (
         <div
-          className="border-t lg:hidden"
-          style={{ borderColor: "var(--border)", backgroundColor: "var(--bg)" }}
+          className="chrome-sheet border-t lg:hidden"
+          style={{ borderColor: "var(--border)" }}
         >
           <Container size="xl" className="py-4">
             <nav
@@ -108,7 +101,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-md px-2 py-2.5 text-base"
+                  className="press-ink block rounded-md px-2 py-2.5 text-base"
                   style={{ color: "var(--text)" }}
                 >
                   {item.label}

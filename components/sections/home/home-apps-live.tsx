@@ -13,7 +13,7 @@ function AppTile({ app }: { app: AppEntry }) {
   return (
     <Link
       href={app.page ?? `/cases#${app.slug}`}
-      className="app-tile group flex h-full flex-col rounded-2xl p-6 transition-colors hover:bg-[var(--surface-elevated)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+      className="app-tile group flex h-full flex-col rounded-2xl p-6 transition-colors hover:bg-[var(--surface-elevated)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--status-published)] active:opacity-80"
       style={{ border: "1px solid var(--border)", backgroundColor: "var(--bg)" }}
     >
       <AppIcon app={app} size={56} className="w-14" decorative />
@@ -38,7 +38,7 @@ function AppTile({ app }: { app: AppEntry }) {
         metric && (
           <p className="mt-auto flex items-baseline gap-2 pt-5">
             <span
-              className="text-2xl font-semibold tabular-nums"
+              className="text-2xl font-semibold leading-none tracking-[-0.014em] tabular-nums"
               style={{ color: "var(--text)" }}
             >
               {metric.value}

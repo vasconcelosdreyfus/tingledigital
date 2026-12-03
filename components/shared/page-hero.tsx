@@ -34,14 +34,14 @@ export function PageHero({
             </h1>
           </Reveal>
           {subtitle && (
-            <Reveal delay={0.15}>
+            <Reveal delay={0.05}>
             <p className="mt-8 mx-auto max-w-2xl text-lg sm:text-xl text-pretty leading-relaxed" style={{ color: "var(--text-secondary)" }}>
               {subtitle}
             </p>
             </Reveal>
           )}
           {(primaryCta || secondaryCta) && (
-            <Reveal delay={0.25} className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <Reveal delay={0.1} className="mt-10 flex flex-wrap items-center justify-center gap-3">
               {primaryCta && (
                 <Button size="lg" asChild>
                   <Link href={primaryCta.href}>{primaryCta.label}</Link>
