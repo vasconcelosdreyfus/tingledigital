@@ -172,7 +172,7 @@ export function ContactForm({
           }}
         >
           Não foi possível enviar: {state.message}. Você pode escrever direto para
-          dreyfus@tingledigital.com.
+          contato@tingledigital.com.
         </p>
       )}
 
