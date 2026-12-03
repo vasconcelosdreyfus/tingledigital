@@ -66,7 +66,7 @@ export default async function PrivacidadePage() {
           title: "7. Your rights under LGPD",
           body: [
             "Under Article 18 of Law No. 13.709/2018, you may request confirmation of processing, access, correction of incomplete or outdated data, anonymization, deletion of unnecessary data, or information about data sharing at any time.",
-            "To exercise your rights or clarify questions about privacy, write to our contact channel at dreyfus@tingledigital.com.",
+            "To exercise your rights or clarify questions about privacy, write to our contact channel at contato@tingledigital.com.",
           ],
         },
       ]
@@ -113,7 +113,7 @@ export default async function PrivacidadePage() {
           title: "7. Direitos do titular e canal de contato",
           body: [
             "Nos termos do art. 18 da LGPD, você pode solicitar a qualquer momento a confirmação da existência de tratamento, o acesso aos dados, a correção de informações incompletas ou desatualizadas, a eliminação de dados desnecessários ou informações sobre eventual compartilhamento.",
-            "Para exercer seus direitos ou tirar dúvidas sobre privacidade, entre em contato pelo e-mail dreyfus@tingledigital.com.",
+            "Para exercer seus direitos ou tirar dúvidas sobre privacidade, entre em contato pelo e-mail contato@tingledigital.com.",
           ],
         },
       ];
@@ -156,10 +156,10 @@ export default async function PrivacidadePage() {
             <p className="mt-1">
               {english ? "Privacy contact:" : "Contato de privacidade:"}{" "}
               <a
-                href="mailto:dreyfus@tingledigital.com"
+                href="mailto:contato@tingledigital.com"
                 className="font-medium text-[var(--text)] underline underline-offset-4"
               >
-                dreyfus@tingledigital.com
+                contato@tingledigital.com
               </a>
             </p>
             <p className="mt-3 text-xs text-[var(--text-muted)]">

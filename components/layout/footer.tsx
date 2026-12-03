@@ -96,7 +96,7 @@ export function Footer() {
           <p>
             © {year} {t("copyright")}
           </p>
-          <p>CNPJ 33.486.049/0001-55 · dreyfus@tingledigital.com</p>
+          <p>CNPJ 33.486.049/0001-55 · contato@tingledigital.com</p>
         </div>
       </Container>
     </footer>

@@ -10,7 +10,7 @@ export function OrganizationJsonLd() {
     taxID: "33.486.049/0001-55",
     url: SITE_URL,
     logo: `${SITE_URL}/opengraph-image.png`,
-    email: "dreyfus@tingledigital.com",
+    email: "contato@tingledigital.com",
     telephone: "+55-21-99695-3940",
     foundingDate: "2019-04-29",
     address: {

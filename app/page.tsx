@@ -207,10 +207,10 @@ async function FinalCtaSection() {
               <ShinyButton>{t("primaryCta")}</ShinyButton>
             </Link>
             <Link
-              href="mailto:dreyfus@tingledigital.com"
+              href="mailto:contato@tingledigital.com"
               className="inline-flex items-center gap-2 text-sm font-medium text-white hover:underline"
             >
-              dreyfus@tingledigital.com
+              contato@tingledigital.com
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

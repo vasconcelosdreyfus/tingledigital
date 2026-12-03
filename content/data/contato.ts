@@ -11,8 +11,8 @@ export const contato = {
     items: [
       {
         label: "Email",
-        value: "dreyfus@tingledigital.com",
-        href: "mailto:dreyfus@tingledigital.com",
+        value: "contato@tingledigital.com",
+        href: "mailto:contato@tingledigital.com",
       },
       {
         label: "Telefone / WhatsApp",
