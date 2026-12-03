@@ -2,7 +2,7 @@ import type { AppEntry, AppImage } from "@/types/app";
 
 /**
  * Fonte única das aplicações exibidas no site.
- * Status e números conferidos em 25/09/2026; a origem de cada número está no comentário ao lado.
+ * A origem e a data de conferência dos números estão nos comentários de cada aplicação.
  * Imagem: só o ícone oficial de cada aplicação (512×512), para a vitrine ficar uniforme e sem telas de teste.
  */
 export const apps: AppEntry[] = [
@@ -20,7 +20,10 @@ export const apps: AppEntry[] = [
     platforms: ["iOS", "Android", "macOS (beta)"],
     links: [
       { label: "App Store", href: "https://apps.apple.com/br/app/eter/id6759132602" },
-      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.eter.eter" },
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.eter.eter",
+      },
       { label: "eter.social", href: "https://eter.social" },
     ],
     page: "/eter",
@@ -34,11 +37,19 @@ export const apps: AppEntry[] = [
     owner: "Produto Tingle",
     category: "Jogos",
     // Google Play com.bevoted.thecandidate (HTTP 200); iOS 1.2.2 REJECTED na ASC API (conferido 07/10/2026): não citar iOS
-    status: { kind: "publicado", label: "No Google Play" },
-    icon: { src: "/apps/icons/the-candidate.webp", width: 512, height: 512, alt: "Ícone do The Candidate" },
+    status: { kind: "publicado", label: "No Google Play", labelEn: "On Google Play" },
+    icon: {
+      src: "/apps/icons/the-candidate.webp",
+      width: 512,
+      height: 512,
+      alt: "Ícone do The Candidate",
+    },
     platforms: ["Android"],
     links: [
-      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.bevoted.thecandidate" },
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.bevoted.thecandidate",
+      },
       { label: "thecandidate.app", href: "https://thecandidate.app" },
     ],
     // meta description do site e descrição da loja
@@ -53,14 +64,21 @@ export const apps: AppEntry[] = [
     name: "Cognita",
     tagline: "Gestão educacional e de projetos sociais.",
     description:
-      "Plataforma multi-cliente para alunos, turmas, frequência, aulas, gamificação, eventos e prestação de contas, com um app de campo para pesquisas presenciais em grandes festivais. Construída com a Casa Brasil para a EPES.",
+      "Plataforma multi-cliente para alunos, turmas, frequência, aulas, gamificação, eventos e prestação de contas, com um motor de pesquisas para coleta digital e em campo, usado em diferentes projetos. Construída com a Casa Brasil para a EPES.",
     owner: "Produto Tingle",
     category: "Educação e gestão social",
     // cognita.tingledigital.com HTTP 200; coleção projetos em produção: EPES, Tropa do Esporte, Educa Brasis, Rede Vida Animal Brasil, Casa Tech
     status: { kind: "publicado", label: "No ar · web · app de campo em beta" },
-    icon: { src: "/apps/icons/cognita.webp", width: 512, height: 512, alt: "Ícone do Cognita" },
+    icon: {
+      src: "/apps/icons/cognita.webp",
+      width: 512,
+      height: 512,
+      alt: "Ícone do Cognita",
+    },
     platforms: ["Web", "iOS (beta)", "Android (beta)"],
-    links: [{ label: "cognita.tingledigital.com", href: "https://cognita.tingledigital.com" }],
+    links: [
+      { label: "cognita.tingledigital.com", href: "https://cognita.tingledigital.com" },
+    ],
     page: "/cognita",
     // 5 organizações: coleção projetos em produção. Respostas: runAggregationQuery em projetos/kMkuKf3QYPx5He4gL0hA/respostasPesquisas (25/09/2026)
     metrics: [
@@ -78,11 +96,22 @@ export const apps: AppEntry[] = [
     category: "Educação ambiental",
     // Google Play br.org.sentinelas.sentinelas (HTTP 200); App Store 1.0.0 publicada em 26/09/2026 (iTunes lookup, conferido 07/10/2026)
     status: { kind: "publicado", label: "Publicado na App Store e no Google Play" },
-    icon: { src: "/apps/icons/sentinelas.webp", width: 512, height: 512, alt: "Ícone do Sentinelas da Guanabara" },
+    icon: {
+      src: "/apps/icons/sentinelas.webp",
+      width: 512,
+      height: 512,
+      alt: "Ícone do Sentinelas da Guanabara",
+    },
     platforms: ["iOS", "Android"],
     links: [
-      { label: "App Store", href: "https://apps.apple.com/br/app/sentinelas-da-guanabara/id6787792211" },
-      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=br.org.sentinelas.sentinelas" },
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/br/app/sentinelas-da-guanabara/id6787792211",
+      },
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=br.org.sentinelas.sentinelas",
+      },
     ],
   },
   {
@@ -105,12 +134,18 @@ export const apps: AppEntry[] = [
     name: "Leitura Delas e Papo que Protege",
     tagline: "Rock in Rio 2026, Espaço Plural.",
     description:
-      "Dois totens e um telão ao vivo: um quiz que entrega uma leitura pessoal no celular e uma conversa sobre relações que termina no canal 180. Feito para a Rock World com a Casa Brasil e a Educa Brasis.",
+      "Dois totens e um telão ao vivo: um quiz que entrega uma leitura pessoal no celular e uma conversa sobre relações que termina no canal 180. Feito para a Rock World com a Casa Brasil e a Educa Brasis. Além de Leitura Delas e Papo que Protege, realizamos pesquisas por meio do Cognita e desenvolvemos relatórios finais personalizados pela Tingle.",
+    descriptionEn: "Two kiosks and a live screen: a quiz that delivers a personal reading to visitors’ phones and a conversation about relationships that points to Brazil’s 180 helpline. Built for Rock World with Casa Brasil and Educa Brasis. Beyond Leitura Delas and Papo que Protege, we conducted surveys through Cognita and developed customized final reports at Tingle.",
     owner: "Para Rock World · Casa Brasil",
     category: "Experiências em eventos",
     // relatório RELATORIO.md (Rock World 2026): festival de 4 a 13/09/2026
     status: { kind: "realizado", label: "Realizado · Rock in Rio, set/2026" },
-    icon: { src: "/apps/icons/leitura-delas.svg", width: 512, height: 512, alt: "Ícone do Leitura Delas e Papo que Protege" },
+    icon: {
+      src: "/apps/icons/leitura-delas.svg",
+      width: 512,
+      height: 512,
+      alt: "Ícone do Leitura Delas e Papo que Protege",
+    },
     platforms: ["Totem", "Celular", "Telão"],
     links: [],
     // ~/dev/RWD/docs/rockworld/relatorio-2026/RELATORIO.md (dias de show)
@@ -130,7 +165,12 @@ export const apps: AppEntry[] = [
     category: "Jogos educacionais",
     // docs/relatorio/dados_final.json (31/08/2026) e abertura_cerimonia.md
     status: { kind: "realizado", label: "Realizado · 22 a 31/ago/2026" },
-    icon: { src: "/apps/icons/studio-tycoon.webp", width: 512, height: 512, alt: "Ícone do Studio Tycoon" },
+    icon: {
+      src: "/apps/icons/studio-tycoon.webp",
+      width: 512,
+      height: 512,
+      alt: "Ícone do Studio Tycoon",
+    },
     platforms: ["Web", "Telão"],
     links: [],
     metrics: [
@@ -149,13 +189,68 @@ export const apps: AppEntry[] = [
     category: "Jogos educacionais",
     // evento RtG14LzuO7plbOYKWvKU encerrado (25 a 27/06/2026); respostas no projeto breakingcodes-6a973
     status: { kind: "realizado", label: "Realizado · jun/2026" },
-    icon: { src: "/apps/icons/breaking-codes.webp", width: 512, height: 512, alt: "Ícone do Breaking Codes 26" },
+    icon: {
+      src: "/apps/icons/breaking-codes.webp",
+      width: 512,
+      height: 512,
+      alt: "Ícone do Breaking Codes 26",
+    },
     platforms: ["Web"],
     links: [],
     metrics: [
       { value: "39", label: "equipes" },
       { value: "15", label: "fases concluídas por todas" },
     ],
+  },
+  {
+    slug: "soma-studio",
+    name: "SOMA Studio",
+    tagline: "Do briefing à entrega, a agência inteira no mesmo lugar.",
+    description:
+      "Desenvolvido pela Tingle para reunir demandas, agenda e planejamentos mensais em um painel. Prazos em cascata e transições automáticas conectam as etapas; cada ação fica registrada com nome e hora. A gestão controla quem entra e com qual função, com acesso por link no e-mail ou Google. A agência personaliza a marca e o fluxo sem suporte técnico, preservando as datas dos planejamentos em andamento. No celular, instala como aplicativo.",
+    owner: "Para Agência Soma",
+    category: "Gestão de agências",
+    // Entrega e resultados confirmados pelo responsável em 06/11/2026.
+    // Site público e ícone do manifest conferidos em https://somastudio.app/.
+    status: { kind: "publicado", label: "Entregue · em operação" },
+    icon: {
+      src: "/apps/icons/soma-studio.webp",
+      width: 512,
+      height: 512,
+      alt: "Ícone do SOMA Studio",
+    },
+    platforms: ["Web", "App instalável"],
+    links: [{ label: "Acessar o SOMA Studio", href: "https://somastudio.app/" }],
+    // Retrato informado em 06/11/2026, não são contadores em tempo real.
+    metrics: [
+      { value: "22", label: "clientes ativos na agência" },
+      { value: "39", label: "planejamentos" },
+      { value: "207", label: "etapas concluídas" },
+      { value: "1.737", label: "alterações registradas" },
+    ],
+  },
+  {
+    slug: "epes-summit",
+    name: "EPES Summit 26",
+    tagline: "Da ideia à defesa, uma jornada com IA.",
+    description:
+      "Realizada de 6 a 29 de outubro de 2026, a jornada de empreendedorismo da EPES foi entregue com sucesso: oito missões para transformar o aprendizado em um projeto coletivo. A IA organizou contribuições e orientou decisões, enquanto cada aluno registrou sua participação e a turma preparou a defesa da ideia. Integrado ao Cognita.",
+    owner: "Para Casa Brasil · EPES",
+    category: "Educação e inteligência artificial",
+    // Entrega e período confirmados pelo responsável em 06/11/2026.
+    status: { kind: "realizado", label: "Realizado · 6 a 29/out/2026" },
+    icon: {
+      src: "/apps/icons/epes-summit.svg",
+      width: 512,
+      height: 512,
+      alt: "Símbolo do EPES Summit 26",
+    },
+    platforms: ["Web"],
+    links: [
+      { label: "Acesso da EPES", href: "https://epes-summit26-dev.web.app" },
+    ],
+    // Oito definições de missão em shared/config/missions/mission-0N.v1.json.
+    metrics: [{ value: "8", label: "missões de criação" }],
   },
   {
     slug: "lineup-battle",
@@ -167,7 +262,12 @@ export const apps: AppEntry[] = [
     category: "Jogos",
     // lineupbattle.vercel.app HTTP 200 (vertical slice)
     status: { kind: "desenvolvimento", label: "Protótipo jogável no ar" },
-    icon: { src: "/apps/icons/lineup-battle.webp", width: 512, height: 512, alt: "Ícone do Lineup Battle" },
+    icon: {
+      src: "/apps/icons/lineup-battle.webp",
+      width: 512,
+      height: 512,
+      alt: "Ícone do Lineup Battle",
+    },
     platforms: ["Web"],
     links: [{ label: "Ver protótipo", href: "https://lineupbattle.vercel.app" }],
   },
@@ -181,9 +281,18 @@ export const apps: AppEntry[] = [
     category: "Sites",
     // coronelchrisostomo.com.br servido pela Vercel, HTTP 200
     status: { kind: "publicado", label: "No ar" },
-    icon: { src: "/apps/icons/coronel.webp", width: 512, height: 512, alt: "Ícone do Site Coronel Chrisóstomo" },
+    icon: {
+      src: "/apps/icons/coronel.webp",
+      width: 512,
+      height: 512,
+      alt: "Ícone do Site Coronel Chrisóstomo",
+      // Original WebP loads correctly; runtime WebP re-encoding stalls for this asset.
+      unoptimized: true,
+    },
     platforms: ["Web"],
-    links: [{ label: "coronelchrisostomo.com.br", href: "https://coronelchrisostomo.com.br" }],
+    links: [
+      { label: "coronelchrisostomo.com.br", href: "https://coronelchrisostomo.com.br" },
+    ],
   },
   {
     slug: "vesti",
@@ -195,7 +304,12 @@ export const apps: AppEntry[] = [
     category: "Moda e IA",
     // ASC: build 12 VALID, só grupo interno; versão 1.0 PREPARE_FOR_SUBMISSION
     status: { kind: "teste", label: "Em teste fechado" },
-    icon: { src: "/apps/icons/vesti.webp", width: 512, height: 512, alt: "Ícone do Vesti" },
+    icon: {
+      src: "/apps/icons/vesti.webp",
+      width: 512,
+      height: 512,
+      alt: "Ícone do Vesti",
+    },
     platforms: ["iOS", "Android"],
     links: [],
   },
@@ -209,7 +323,12 @@ export const apps: AppEntry[] = [
     category: "Saúde",
     // ASC: build 2 VALID (TestFlight); ambiente de produção ainda não publicado
     status: { kind: "teste", label: "Em teste fechado" },
-    icon: { src: "/apps/icons/prime.webp", width: 512, height: 512, alt: "Ícone do Prime Healthcare" },
+    icon: {
+      src: "/apps/icons/prime.webp",
+      width: 512,
+      height: 512,
+      alt: "Ícone do Prime Healthcare",
+    },
     platforms: ["iOS", "Web"],
     links: [],
   },
@@ -223,7 +342,12 @@ export const apps: AppEntry[] = [
     category: "Bem-estar",
     // ASC: builds 35 a 37 VALID (TestFlight); não publicado
     status: { kind: "teste", label: "Em teste fechado" },
-    icon: { src: "/apps/icons/dreamphi.webp", width: 512, height: 512, alt: "Ícone do DreamPhi" },
+    icon: {
+      src: "/apps/icons/dreamphi.webp",
+      width: 512,
+      height: 512,
+      alt: "Ícone do DreamPhi",
+    },
     platforms: ["iOS"],
     links: [],
   },
@@ -231,8 +355,32 @@ export const apps: AppEntry[] = [
 
 /** Faixa de validação: logos reais, exibidos em uma cor só (o componente aplica o tom do tema). */
 export const validationLogos: (AppImage & { name: string })[] = [
-  { name: "Rock World", src: "/apps/logos/rock-world.webp", width: 589, height: 150, alt: "Rock World" },
-  { name: "Rock in Rio", src: "/apps/logos/rock-in-rio.webp", width: 600, height: 232, alt: "Rock in Rio" },
-  { name: "Casa Brasil", src: "/apps/logos/casa-brasil.webp", width: 276, height: 114, alt: "Casa Brasil" },
-  { name: "Educa Brasis", src: "/apps/logos/educa-brasis.webp", width: 600, height: 437, alt: "Educa Brasis" },
+  {
+    name: "Rock World",
+    src: "/apps/logos/rock-world.webp",
+    width: 589,
+    height: 150,
+    alt: "Rock World",
+  },
+  {
+    name: "Rock in Rio",
+    src: "/apps/logos/rock-in-rio.webp",
+    width: 600,
+    height: 232,
+    alt: "Rock in Rio",
+  },
+  {
+    name: "Casa Brasil",
+    src: "/apps/logos/casa-brasil.webp",
+    width: 276,
+    height: 114,
+    alt: "Casa Brasil",
+  },
+  {
+    name: "Educa Brasis",
+    src: "/apps/logos/educa-brasis.webp",
+    width: 600,
+    height: 437,
+    alt: "Educa Brasis",
+  },
 ];

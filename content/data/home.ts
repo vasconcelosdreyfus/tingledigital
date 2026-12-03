@@ -1,4 +1,5 @@
 import { clients } from "./clients";
+import { cognitaImpactThousands } from "./cognita-impact";
 import type { CasePillar } from "@/types/case";
 
 /** Abertura da Tingle Digital: CNPJ 33.486.049/0001-55, data de início de atividade (BrasilAPI, consultado em 25/09/2026). */
@@ -20,8 +21,14 @@ export const homeData = {
       // Números com fonte: data de abertura (CNPJ) e content/data/apps.ts.
       { label: "7 ANOS NO MERCADO", accent: "yellow" as const },
       { label: "3 APPS PUBLICADOS NAS LOJAS", accent: "cyan" as const },
-      { label: "5 ORGANIZAÇÕES USANDO O COGNITA", accent: "pink" as const },
-      { label: "11.632 RESPOSTAS NO ROCK IN RIO 2026", accent: "lime" as const },
+      {
+        label: `${cognitaImpactThousands.enrollments} MIL+ MATRÍCULAS NO COGNITA`,
+        accent: "pink" as const,
+      },
+      {
+        label: `${cognitaImpactThousands.surveyResponses} MIL+ RESPOSTAS PELO MOTOR DE PESQUISAS`,
+        accent: "lime" as const,
+      },
     ],
   },
   pillars: {
@@ -44,7 +51,7 @@ export const homeData = {
         title: "Eter",
         description:
           "Mensageiro com privacidade radical. WhatsApp na facilidade, Signal Protocol na profundidade. Para jornalistas, advogados e quem leva privacidade a sério.",
-        href: "/eter",
+        href: "https://eter.social",
         ctaLabel: "Conhecer Eter",
       },
       {
@@ -61,7 +68,7 @@ export const homeData = {
         eyebrow: "Utilities",
         title: "Energia + AI + IoT",
         description:
-          "P&D pioneiro com IA, IoT e Blockchain. Hiperautomação e melhorias operacionais para o setor de utilities. 1º P&D aprovado com Equatorial em 2024.",
+          "P&D pioneiro com IA, IoT e Blockchain. Hiperautomação e melhorias operacionais para o setor de utilities. Desenho e abordagem do primeiro P&D estruturado pela Tingle, aprovado em 2024.",
         href: "/utilities",
         ctaLabel: "Ver utilities",
         size: "wide" as const,
@@ -98,7 +105,7 @@ export const homeData = {
           "Familiar como WhatsApp, profundo como Signal",
           "Luxo silencioso: micro-interações polidas, detalhes que importam",
         ],
-        cta: { label: "Conhecer Eter", href: "/eter" },
+        cta: { label: "Conhecer Eter", href: "https://eter.social" },
       },
     ],
   },

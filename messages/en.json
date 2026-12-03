@@ -1,8 +1,6 @@
 {
   "header": {
     "nav": {
-      "cognita": "Cognita",
-      "eter": "Eter",
       "consultoria": "Consulting",
       "utilities": "Utilities",
       "cases": "Cases",
@@ -11,92 +9,19 @@
     "cta": "Start project"
   },
   "hero": {
-    "pill": "Rock in Rio 2026: see Leitura Delas",
+    "pill": "Our products and digital experiences: explore",
     "title": "We turn ideas into",
-    "rotatingWords": ["experiences.", "products.", "futures.", "impact."],
-    "subtitle": "Innovation in energy, education and solutions that transform markets. From the interior of Rio to the decision centers of the electrical sector — from conception to delivery.",
-    "primaryCta": "See our products",
-    "secondaryCta": "Talk to us"
-  },
-  "validation": {
-    "eyebrow": "Who has trusted Tingle"
-  },
-  "products": {
-    "eyebrow": "What we build",
-    "title": "Our own products, live and in use.",
-    "cognita": {
-      "category": "Education · Social Management",
-      "status": "Live · {count} organizations using it",
-      "name": "Cognita",
-      "description": "Multi-tenant educational + ERP platform for social projects. Built with Casa Brasil for EPES — Saquarema Programming and Entrepreneurship School.",
-      "cta": "Discover Cognita"
-    },
-    "eter": {
-      "category": "Communication · Privacy",
-      "status": "Available on the App Store and Google Play",
-      "name": "Eter",
-      "description": "Private messenger built on the Signal Protocol, sign-up with a username only (no phone, no e-mail), messages that fade away and encrypted calls.",
-      "cta": "Discover Eter",
-      "footerText": "END-TO-END ENCRYPTION"
-    },
-    "alsoOffer": "Beyond products, we offer <consultoriaLink>strategic consulting</consultoriaLink> and act in <utilitiesLink>utilities + energy + R&D</utilitiesLink>."
-  },
-  "capabilities": {
-    "eyebrow": "Beyond products",
-    "title": "Consulting, energy, AI. Wherever your idea needs technical hands.",
-    "consultoria": {
-      "title": "Consulting",
-      "description": "Strategy + execution with method",
-      "date": "Casa Brasil · EPES"
-    },
-    "utilities": {
-      "title": "Utilities",
-      "description": "R&D + Hyperautomation in energy",
-      "date": "Hubz · Equatorial"
-    },
-    "ai": {
-      "title": "AI + IoT",
-      "description": "Technology applied to real problems",
-      "date": "1st R&D · 2024"
-    }
-  },
-  "appsLive": {
-    "eyebrow": "Live applications",
-    "title": "Apps and experiences already out in the world.",
-    "cta": "See all applications"
-  },
-  "stats": {
-    "years": "Years in business",
-    "storeApps": "Apps live on the app stores",
-    "cognitaOrgs": "Organizations using Cognita",
-    "surveyResponses": "Survey responses at Rock in Rio 2026"
-  },
-  "testimonials": {
-    "eyebrow": "Who trusts us",
-    "title": "Partners who grow with us."
-  },
-  "finalCta": {
-    "title": "Ready to build something that matters?",
-    "body": "From R&D energy projects to educational platforms — let's turn your idea into something nobody forgets.",
-    "primaryCta": "Start conversation"
-  },
-  "footer": {
-    "tagline": "Technology with creative soul. We build products, consult with impact and modernize utilities.",
-    "columns": {
-      "products": "Products",
-      "services": "Services",
-      "company": "Company"
-    },
-    "links": {
-      "cognita": "Cognita",
-      "eter": "Eter",
-      "consultoria": "Consulting",
-      "utilities": "Utilities",
-      "cases": "Cases",
-      "sobre": "About",
-      "contato": "Contact"
-    },
-    "copyright": "Tingle Digital. All rights reserved."
+    "rotatingWords": [
+      "experiences.",
+      "products.",
+      "futures.",
+      "impact."
+    ],
+    "subtitle": "We are a product startup. We build our own software and create platforms and digital experiences that turn ideas into solutions people use.",
+    "primaryCta": "Explore our work",
+    "secondaryCta": "Talk to us",
+    "pause": "Pause animation",
+    "resume": "Resume animation"
   },
   "featuredProjects": {
     "eyebrow": "Technology in use",
@@ -190,6 +115,76 @@
     "title": "Connections that help us deliver more.",
     "visit": "Visit {name} (opens in a new tab)"
   },
+  "validation": {
+    "eyebrow": "Who has trusted Tingle"
+  },
+  "products": {
+    "eyebrow": "What we build",
+    "title": "Our own products, live and in use.",
+    "cognita": {
+      "category": "Education · Social Management",
+      "status": "Live · student management and surveys",
+      "name": "Cognita",
+      "description": "Multi-tenant educational + ERP platform for social projects. Built with Casa Brasil for EPES — Saquarema Programming and Entrepreneurship School.",
+      "cta": "Discover Cognita"
+    },
+    "eter": {
+      "category": "Communication · Privacy",
+      "status": "Available on the App Store and Google Play",
+      "name": "Eter",
+      "description": "Private messenger built on the Signal Protocol, sign-up with a username only (no phone, no e-mail), messages that fade away and encrypted calls.",
+      "cta": "Discover Eter",
+      "footerText": "END-TO-END ENCRYPTION"
+    },
+    "alsoOffer": "Beyond products, we offer <consultoriaLink>strategic consulting</consultoriaLink> and act in <utilitiesLink>utilities + energy + R&D</utilitiesLink>."
+  },
+  "capabilities": {
+    "eyebrow": "Beyond products",
+    "title": "Consulting, energy, AI. Wherever your idea needs technical hands.",
+    "consultoria": {
+      "title": "Consulting",
+      "description": "Strategy + execution with method",
+      "date": "Casa Brasil · EPES"
+    },
+    "utilities": {
+      "title": "Utilities",
+      "description": "R&D + Hyperautomation in energy",
+      "date": "R&D project design"
+    },
+    "ai": {
+      "title": "AI + IoT",
+      "description": "Technology applied to real problems",
+      "date": "1st R&D · 2024"
+    }
+  },
+  "appsLive": {
+    "eyebrow": "Live applications",
+    "title": "Apps and experiences already out in the world.",
+    "cta": "See all applications"
+  },
+  "stats": {
+    "years": "Years in business",
+    "developedApps": "Apps and platforms developed",
+    "storeApps": "Apps live on the app stores",
+    "cognitaOrgs": "Organizations using Cognita",
+    "surveyResponses": "Survey responses at Rock in Rio 2026",
+    "cognitaEnrollments": "Enrollments managed in Cognita",
+    "thousandPlus": "k+"
+  },
+  "testimonials": {
+    "eyebrow": "Who trusts us",
+    "title": "Partners who grow with us.",
+    "pause": "Pause",
+    "resume": "Resume",
+    "readAll": "Read all testimonials",
+    "collapse": "Collapse testimonials"
+  },
+  "finalCta": {
+    "title": "Ready to build something that matters?",
+    "body": "From R&D energy projects to educational platforms — let's turn your idea into something nobody forgets.",
+    "primaryCta": "Start conversation",
+    "responseTime": "Reply within 5 business days."
+  },
   "faq": {
     "eyebrow": "Frequently asked questions",
     "title": "Direct answers about how we work.",
@@ -215,5 +210,55 @@
         "answer": "Our headquarters are in Ipanema, Rio de Janeiro (Rua Visconde de Pirajá, 414, Suite 718). We work remotely across Brazil and hold in-person meetings or on-site visits by appointment, according to each project's needs."
       }
     ]
+  },
+  "footer": {
+    "tagline": "Technology with creative soul. We build products, consult with impact and modernize utilities.",
+    "columns": {
+      "products": "Products",
+      "services": "Services",
+      "company": "Company"
+    },
+    "links": {
+      "apps": "All applications",
+      "consultoria": "Consulting",
+      "utilities": "Utilities",
+      "cases": "Cases",
+      "sobre": "About",
+      "contato": "Contact",
+      "privacidade": "Privacy Policy"
+    },
+    "copyright": "Tingle Digital. All rights reserved."
+  },
+  "portfolio": {
+    "eyebrow": "Applications and case studies",
+    "title": "Technology we build. Experience that broadens what we deliver.",
+    "subtitle": "Explore our products and digital experiences, alongside projects in energy, culture and social impact.",
+    "navLabel": "Portfolio areas",
+    "products": {
+      "label": "Products and platforms",
+      "title": "Software we build to be used.",
+      "description": "Our own products and platforms for clients, with the current stage of each application."
+    },
+    "experiences": {
+      "label": "Digital experiences",
+      "title": "Technology for events, learning and communication.",
+      "description": "Educational games, activations and digital projects built for real-world settings."
+    },
+    "energy": {
+      "label": "Energy and business",
+      "title": "Sector expertise that connects opportunities."
+    },
+    "culture": {
+      "label": "Culture and social impact",
+      "title": "Projects that bring people together and transform communities."
+    }
+  },
+  "appFilters": {
+    "label": "Filter applications by status",
+    "todos": "All",
+    "publicados": "Published",
+    "eventos": "Delivered at events",
+    "teste": "In testing and development",
+    "count": "{count, plural, one {# application shown} other {# applications shown}}"
   }
 }

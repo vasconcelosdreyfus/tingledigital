@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Container } from "@/components/primitives/container";
 import { HomeHero } from "@/components/sections/home/home-hero";
 import { TestimonialMarquee } from "@/components/sections/home/testimonial-marquee";
@@ -16,18 +16,22 @@ import { ValidationLogos } from "@/components/shared/validation-logos";
 import { HomeAppsLive } from "@/components/sections/home/home-apps-live";
 import { apps } from "@/content/data/apps";
 import { TINGLE_FOUNDED } from "@/content/data/home";
+import { SITE_URL, buildPageMetadata } from "@/lib/social-metadata";
 import { ArrowRight, Lightbulb, Zap, Network } from "lucide-react";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const locale = (await getLocale()) === "en" ? "en" : "pt";
   const t = await getTranslations("hero");
-  return {
+  return buildPageMetadata({
+    title:
+      locale === "en"
+        ? "Tingle Digital: technology with creative soul"
+        : "Tingle Digital: tecnologia com alma criativa",
     description: t("subtitle"),
-    openGraph: {
-      title: "Tingle Digital — Tecnologia com alma criativa",
-      description: t("subtitle"),
-      type: "website",
-    },
-  };
+    canonical: `${SITE_URL}/`,
+    locale,
+    absoluteTitle: true,
+  });
 }
 
 export default async function Home() {
@@ -82,6 +86,7 @@ async function CapabilitiesSection() {
       description: t("consultoria.description"),
       date: t("consultoria.date"),
       iconColor: "var(--text)",
+      href: "/consultoria",
     },
     {
       icon: <Zap className="size-4" />,
@@ -89,6 +94,7 @@ async function CapabilitiesSection() {
       description: t("utilities.description"),
       date: t("utilities.date"),
       iconColor: "var(--text)",
+      href: "/utilities",
     },
     {
       icon: <Network className="size-4" />,
@@ -96,6 +102,7 @@ async function CapabilitiesSection() {
       description: t("ai.description"),
       date: t("ai.date"),
       iconColor: "var(--text)",
+      href: "/utilities",
     },
   ];
 
