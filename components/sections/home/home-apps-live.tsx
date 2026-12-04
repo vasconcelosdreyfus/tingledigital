@@ -56,10 +56,11 @@ function AppTile({ app }: { app: AppEntry }) {
 /** Uma única seção de aplicações na home: cada app aparece uma vez, representado pelo ícone oficial. */
 export async function HomeAppsLive() {
   const t = await getTranslations("appsLive");
-  // 8 = grade 4×2 completa; a vitrine em /cases mostra todas.
+  // 9 cabe o Prealva logo após o VotIA e mantém a grade anterior.
+  // A vitrine em /cases mostra todas.
   const live = apps
     .filter((a) => a.status.kind === "publicado" || a.status.kind === "realizado")
-    .slice(0, 8);
+    .slice(0, 9);
 
   return (
     <section
