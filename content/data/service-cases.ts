@@ -16,6 +16,20 @@ export interface ServiceCase {
 // docs/reviews/2026-11-06/service-cases/sources.md.
 export const serviceCases: ServiceCase[] = [
   {
+    slug: "prealva",
+    pillar: "utilities",
+    category: "Energia · Satisfação do consumidor",
+    partners: "Tingle Digital · Prealva",
+    title: "Estimar o efeito no IASC antes de ir a campo.",
+    context: "A distribuidora precisa saber, antes da pesquisa anual da ANEEL, se uma iniciativa tem chance de refletir na nota do IASC.",
+    delivery: "A Tingle desenvolve o Prealva. A equipe descreve a iniciativa; o produto estima o efeito provável no IASC e aponta ajustes no plano, antes da execução. Não substitui a pesquisa oficial da ANEEL.",
+    results: [
+      { value: "Pré-campo", label: "a estimativa sai antes da pesquisa" },
+      { value: "Plano", label: "a iniciativa pode ser ajustada antes de executar" },
+    ],
+    link: { label: "Conheça o Prealva", href: "https://prealva.com.br" },
+  },
+  {
     slug: "trocadores-de-calor",
     pillar: "utilities",
     category: "Eficiência energética · Desenvolvimento de negócios",
@@ -98,19 +112,5 @@ export const serviceCases: ServiceCase[] = [
       { value: "Telecom", label: "desenvolvimento de solução para infraestrutura" },
     ],
     link: { label: "Converse sobre infraestrutura", href: "/contato?servico=utilities" },
-  },
-  {
-    slug: "prealva",
-    pillar: "utilities",
-    category: "Energia · Satisfação do consumidor",
-    partners: "Tingle Digital · Prealva",
-    title: "Estimar o efeito no IASC antes de ir a campo.",
-    context: "A distribuidora precisa saber, antes da pesquisa anual da ANEEL, se uma iniciativa tem chance de refletir na nota do IASC.",
-    delivery: "A Tingle desenvolve o Prealva. A equipe descreve a iniciativa; o produto estima o efeito provável no IASC e aponta ajustes no plano, antes da execução. Não substitui a pesquisa oficial da ANEEL.",
-    results: [
-      { value: "Pré-campo", label: "a estimativa sai antes da pesquisa" },
-      { value: "Plano", label: "a iniciativa pode ser ajustada antes de executar" },
-    ],
-    link: { label: "Conheça o Prealva", href: "https://prealva.com.br" },
   },
 ];

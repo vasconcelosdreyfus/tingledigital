@@ -117,17 +117,33 @@ export const apps: AppEntry[] = [
   {
     slug: "votia",
     name: "VotIA",
-    tagline: "Análises eleitorais com a evidência à mostra.",
+    tagline: "Da evidência à ação.",
     description:
-      "Organiza a pergunta, a fonte e o cálculo para a equipe conferir. Não é pesquisa eleitoral e não promete resultado de eleição.",
+      "Inteligência eleitoral municipal. Entenda a eleição, organize as decisões e conecte a equipe, os materiais e os compromissos. Não é pesquisa eleitoral e não promete resultado de eleição.",
+    descriptionEn:
+      "Municipal electoral intelligence. Understand the election, organize the decisions, and connect the team, the materials, and the commitments. It is not an electoral poll and it does not promise an election result.",
     owner: "Produto Tingle",
     category: "Dados e IA",
-    // https://votia.live respondeu 404 DEPLOYMENT_NOT_FOUND em 2026-12-04. Sem link público.
     status: { kind: "publicado", label: "Produto Tingle", labelEn: "Tingle product" },
-    icon: { src: "/apps/icons/votia.webp", width: 512, height: 512, alt: "Ícone do VotIA" },
+    icon: { src: "/apps/icons/votia.webp", width: 512, height: 512, alt: "Símbolo do VotIA" },
     platforms: ["Web"],
     links: [],
     notice: "Não é pesquisa eleitoral (Lei nº 9.504/97, art. 33).",
+  },
+  {
+    slug: "prealva",
+    name: "Prealva",
+    tagline: "Estimar o efeito no IASC antes de ir a campo.",
+    description:
+      "A distribuidora descreve a iniciativa. O Prealva estima o efeito provável no IASC e aponta ajustes no plano, antes da execução. Não substitui a pesquisa oficial da ANEEL.",
+    descriptionEn:
+      "The utility describes the initiative. Prealva estimates the likely IASC effect and suggests plan changes before execution. It does not replace ANEEL's official survey.",
+    owner: "Produto Tingle",
+    category: "Energia",
+    status: { kind: "publicado", label: "Produto Tingle", labelEn: "Tingle product" },
+    platforms: ["Web"],
+    links: [{ label: "prealva.com.br", href: "https://prealva.com.br" }],
+    icon: { src: "/apps/icons/prealva.svg", width: 512, height: 512, alt: "Símbolo do Prealva" },
   },
   {
     slug: "leitura-delas",
