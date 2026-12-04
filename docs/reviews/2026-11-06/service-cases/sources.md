@@ -11,6 +11,8 @@ Recuperados em 06/11/2026 de `https://tingledigital.com/cases/` no servidor Word
 - **Transforma Nova Iguaçu:** participação com Casa Brasil em 2025. Recuperado sem o superlativo “maior” ou a quantificação vaga de impacto do site anterior.
 - **FIXER:** parceria iniciada em 2025 para desenvolvimento da solução de organização de cabos. Não apresentada como implantação nacional concluída.
 
+O card do Prealva usa a descrição pública do produto em https://prealva.com.br e omite os números de demonstração.
+
 ## Experiência dos sócios
 
 Experiências anteriores são atribuídas às pessoas, não tratadas como contratos executados pela Tingle.
