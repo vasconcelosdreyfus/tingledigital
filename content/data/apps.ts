@@ -119,25 +119,24 @@ export const apps: AppEntry[] = [
     name: "VotIA",
     tagline: "Da evidência à ação.",
     description:
-      "Inteligência eleitoral municipal. Entenda a eleição, organize as decisões e conecte a equipe, os materiais e os compromissos. Não é pesquisa eleitoral e não promete resultado de eleição.",
+      "Inteligência eleitoral municipal. Entenda a eleição, organize as decisões e conecte a equipe, os materiais e os compromissos.",
     descriptionEn:
-      "Municipal electoral intelligence. Understand the election, organize the decisions, and connect the team, the materials, and the commitments. It is not an electoral poll and it does not promise an election result.",
+      "Municipal electoral intelligence. Understand the election, organize the decisions, and connect the team, the materials, and the commitments.",
     owner: "Produto Tingle",
     category: "Dados e IA",
     status: { kind: "publicado", label: "Produto Tingle", labelEn: "Tingle product" },
     icon: { src: "/apps/icons/votia.webp", width: 512, height: 512, alt: "Símbolo do VotIA" },
     platforms: ["Web"],
     links: [],
-    notice: "Não é pesquisa eleitoral (Lei nº 9.504/97, art. 33).",
   },
   {
     slug: "prealva",
     name: "Prealva",
     tagline: "Estimar o efeito no IASC antes de ir a campo.",
     description:
-      "A distribuidora descreve a iniciativa. O Prealva estima o efeito provável no IASC e aponta ajustes no plano, antes da execução. Não substitui a pesquisa oficial da ANEEL.",
+      "A distribuidora descreve a iniciativa. O Prealva estima o efeito provável no IASC e aponta ajustes no plano, antes da execução.",
     descriptionEn:
-      "The utility describes the initiative. Prealva estimates the likely IASC effect and suggests plan changes before execution. It does not replace ANEEL's official survey.",
+      "The utility describes the initiative. Prealva estimates the likely IASC effect and suggests plan changes before execution.",
     owner: "Produto Tingle",
     category: "Energia",
     status: { kind: "publicado", label: "Produto Tingle", labelEn: "Tingle product" },
