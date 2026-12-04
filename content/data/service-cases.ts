@@ -22,7 +22,7 @@ export const serviceCases: ServiceCase[] = [
     partners: "Tingle Digital · Prealva",
     title: "Estimar o efeito no IASC antes de ir a campo.",
     context: "A distribuidora precisa saber, antes da pesquisa anual da ANEEL, se uma iniciativa tem chance de refletir na nota do IASC.",
-    delivery: "A Tingle desenvolve o Prealva. A equipe descreve a iniciativa; o produto estima o efeito provável no IASC e aponta ajustes no plano, antes da execução. Não substitui a pesquisa oficial da ANEEL.",
+    delivery: "A Tingle desenvolve o Prealva. A equipe descreve a iniciativa; o produto estima o efeito provável no IASC e aponta ajustes no plano, antes da execução.",
     results: [
       { value: "Pré-campo", label: "a estimativa sai antes da pesquisa" },
       { value: "Plano", label: "a iniciativa pode ser ajustada antes de executar" },
