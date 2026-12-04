@@ -23,7 +23,7 @@ export function AnimatedNumber({
   useEffect(() => {
     if (!visible || reduce !== false) return;
     const control = animate(0, value, {
-      duration: 1.2,
+      duration: 0.4,
       ease: [0.23, 1, 0.32, 1],
       onUpdate: setCurrent,
     });

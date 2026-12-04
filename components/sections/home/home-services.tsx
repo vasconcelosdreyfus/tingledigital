@@ -30,10 +30,10 @@ export async function HomeServices() {
             <RevealItem key={key} className="h-full">
               <Link
                 href={href}
-                className="group flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-7 transition-colors hover:border-[var(--text-muted)]"
+                className="group flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-7 transition-colors hover:border-[var(--text-muted)] active:opacity-80"
               >
                 <Icon className="mb-7 size-6 text-[var(--text-secondary)]" aria-hidden />
-                <h3 className="text-xl font-semibold tracking-tight">
+                <h3 className="text-xl font-semibold">
                   {t(`${key}.title`)}
                 </h3>
                 <p className="mt-4 leading-relaxed text-[var(--text-secondary)]">

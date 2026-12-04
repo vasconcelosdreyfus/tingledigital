@@ -11,7 +11,7 @@ export function ShinyButton({ children, className, ...props }: ShinyButtonProps)
   return (
     <button
       className={cn(
-        "relative isolate inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 font-medium overflow-hidden cursor-pointer transition-all duration-300 shiny-cta",
+        "shiny-cta button-feedback relative isolate inline-flex cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full px-8 py-3.5 font-medium",
         className
       )}
       {...props}

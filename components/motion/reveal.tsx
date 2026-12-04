@@ -11,11 +11,15 @@ const VIEWPORT = { once: true, margin: "0px 0px -100px 0px" } as const;
 function itemVariants(reduce: boolean | null, delay = 0): Variants {
   // Reduced motion: só fade, sem deslocamento.
   return {
-    hidden: reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(16px)" },
+    hidden: reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(8px)" },
     visible: {
       opacity: 1,
       ...(reduce ? {} : { transform: "translateY(0px)" }),
-      transition: { duration: 0.5, ease: EASE_OUT, delay },
+      transition: {
+        duration: reduce ? 0.18 : 0.26,
+        ease: EASE_OUT,
+        delay: reduce ? 0 : delay,
+      },
     },
   };
 }

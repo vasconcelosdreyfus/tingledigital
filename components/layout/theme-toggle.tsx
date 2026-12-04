@@ -9,7 +9,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-[var(--surface)]"
+      className="pressable flex h-10 w-10 items-center justify-center rounded-full hover:bg-[var(--surface)]"
       aria-label="Alternar tema claro e escuro"
     >
       <Sun className="h-4 w-4 dark:hidden" aria-hidden />

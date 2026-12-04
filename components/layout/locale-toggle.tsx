@@ -22,7 +22,7 @@ export function LocaleToggle() {
         });
         startTransition(() => router.refresh());
       }}
-      className="inline-flex min-h-10 items-center gap-1 rounded-full px-2 text-xs font-medium disabled:opacity-50"
+      className="pressable inline-flex min-h-10 items-center gap-1 rounded-full px-2 text-xs font-medium tracking-[0.04em] disabled:opacity-50"
       style={{ color: "var(--text-secondary)" }}
     >
       <span style={{ color: locale === "pt" ? "var(--text)" : "var(--text-muted)" }}>

@@ -61,7 +61,7 @@ export async function HomePartners() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t("visit", { name: partner.name })}
-                  className="group flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 transition-colors hover:border-[var(--text-muted)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)]"
+                  className="group flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 transition-colors hover:border-[var(--text-muted)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)] active:opacity-80"
                 >
                   <div className="flex h-28 items-center justify-center rounded-lg bg-white px-5">
                     {partner.logo ? (
@@ -75,7 +75,7 @@ export async function HomePartners() {
                         className="h-auto max-h-20 w-auto max-w-full object-contain"
                       />
                     ) : (
-                      <span className="text-center text-2xl font-semibold tracking-tight text-neutral-900">
+                      <span className="text-center text-2xl font-semibold leading-none tracking-[-0.014em] text-neutral-900">
                         {partner.name}
                       </span>
                     )}

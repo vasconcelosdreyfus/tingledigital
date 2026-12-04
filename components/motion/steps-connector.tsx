@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { EASE_IN_OUT, EASE_OUT } from "./reveal";
+import { EASE_OUT } from "./reveal";
 
 const VIEWPORT = { once: true, margin: "0px 0px -100px 0px" } as const;
 
@@ -15,10 +15,10 @@ export function StepsConnector() {
         <motion.div
           className="h-full origin-left"
           style={{ backgroundColor: "var(--text)" }}
-          initial={reduce ? { opacity: 0 } : { transform: "scaleX(0)" }}
-          whileInView={reduce ? { opacity: 1 } : { transform: "scaleX(1)" }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={VIEWPORT}
-          transition={{ duration: 0.6, ease: EASE_IN_OUT }}
+          transition={{ duration: reduce ? 0.18 : 0.26, ease: EASE_OUT }}
         />
       </div>
       {[0, 1, 2].map((i) => (
@@ -26,10 +26,10 @@ export function StepsConnector() {
           key={i}
           className="relative mx-auto h-3 w-3 rounded-full"
           style={{ backgroundColor: "var(--text)" }}
-          initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "scale(0.6)" }}
+          initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "scale(0.96)" }}
           whileInView={reduce ? { opacity: 1 } : { opacity: 1, transform: "scale(1)" }}
           viewport={VIEWPORT}
-          transition={{ duration: 0.3, ease: EASE_OUT, delay: i * 0.25 }}
+          transition={{ duration: reduce ? 0.18 : 0.22, ease: EASE_OUT, delay: reduce ? 0 : i * 0.05 }}
         />
       ))}
     </div>

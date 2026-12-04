@@ -267,7 +267,7 @@ export function BentoCard({
     <Link
       href={href}
       className={cn(
-        "group relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-3xl border border-[#2A2A35] bg-[#15151f]/60 p-8 transition-all duration-300 hover:border-[#3A3A48]",
+        "group relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-3xl border border-[#2A2A35] bg-[#15151f]/60 p-8 transition-[border-color] duration-200 ease-[var(--ease-out)] hover:border-[#3A3A48]",
         sizeMap[size],
         className
       )}

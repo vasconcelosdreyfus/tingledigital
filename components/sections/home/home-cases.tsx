@@ -35,7 +35,7 @@ export function HomeCases({ eyebrow, title, subtitle, cases }: HomeCasesProps) {
             <Link
               key={c.slug}
               href={`/cases/${c.slug}`}
-              className="group flex flex-col rounded-2xl border border-[#E5E5E3] bg-[#FAFAF9] p-7 hover:border-[#D4D4D2] hover:bg-white transition-all"
+              className="group flex flex-col rounded-2xl border border-[#E5E5E3] bg-[#FAFAF9] p-7 transition-[border-color,background-color] duration-200 ease-[var(--ease-out)] hover:border-[#D4D4D2] hover:bg-white"
             >
               <div className="flex items-center justify-between mb-6">
                 <span className="text-xs font-medium text-[#6B6B6B] uppercase tracking-wider">
