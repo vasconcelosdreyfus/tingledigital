@@ -117,17 +117,17 @@ export const apps: AppEntry[] = [
   {
     slug: "votia",
     name: "VotIA",
-    tagline: "Projeções eleitorais 2026 com IA.",
+    tagline: "Análises eleitorais com a evidência à mostra.",
     description:
-      "Projeções estatísticas para presidente, governadores e senadores, atualizadas todo dia a partir das pesquisas registradas, com a própria taxa de acerto publicada.",
+      "Organiza a pergunta, a fonte e o cálculo para a equipe conferir. Não é pesquisa eleitoral e não promete resultado de eleição.",
     owner: "Produto Tingle",
     category: "Dados e IA",
-    // votia.live HTTP 200, corte de 24/09/2026
-    status: { kind: "publicado", label: "No ar · atualizado diariamente" },
+    // https://votia.live respondeu 404 DEPLOYMENT_NOT_FOUND em 2026-12-04. Sem link público.
+    status: { kind: "publicado", label: "Produto Tingle", labelEn: "Tingle product" },
     icon: { src: "/apps/icons/votia.webp", width: 512, height: 512, alt: "Ícone do VotIA" },
     platforms: ["Web"],
-    links: [{ label: "votia.live", href: "https://votia.live" }],
-    notice: "Projeção estatística, não é pesquisa eleitoral (Lei nº 9.504/97, art. 33). VotIA · votia.live",
+    links: [],
+    notice: "Não é pesquisa eleitoral (Lei nº 9.504/97, art. 33).",
   },
   {
     slug: "leitura-delas",
