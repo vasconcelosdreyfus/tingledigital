@@ -99,4 +99,18 @@ export const serviceCases: ServiceCase[] = [
     ],
     link: { label: "Converse sobre infraestrutura", href: "/contato?servico=utilities" },
   },
+  {
+    slug: "prealva",
+    pillar: "utilities",
+    category: "Energia · Satisfação do consumidor",
+    partners: "Tingle Digital · Prealva",
+    title: "Estimar o efeito no IASC antes de ir a campo.",
+    context: "A distribuidora precisa saber, antes da pesquisa anual da ANEEL, se uma iniciativa tem chance de refletir na nota do IASC.",
+    delivery: "A Tingle desenvolve o Prealva. A equipe descreve a iniciativa; o produto estima o efeito provável no IASC e aponta ajustes no plano, antes da execução. Não substitui a pesquisa oficial da ANEEL.",
+    results: [
+      { value: "Pré-campo", label: "a estimativa sai antes da pesquisa" },
+      { value: "Plano", label: "a iniciativa pode ser ajustada antes de executar" },
+    ],
+    link: { label: "Conheça o Prealva", href: "https://prealva.com.br" },
+  },
 ];
