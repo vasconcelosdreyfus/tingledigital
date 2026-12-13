@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useInView } from "framer-motion";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { Container } from "@/components/primitives/container";
 import { Button } from "@/components/ui/button";
@@ -13,19 +13,26 @@ import { AnimatedTingleMark } from "@/components/brand/tingle-mark";
 export function HomeHero() {
   const t = useTranslations("hero");
   const words = t.raw("rotatingWords") as string[];
-  const [wordIdx, setWordIdx] = useState(0);
+  const [{ current: wordIdx, previous: prevWordIdx }, setWordState] = useState<{
+    current: number;
+    previous: number | null;
+  }>({ current: 0, previous: null });
   const [paused, setPaused] = useState(false);
   const section = useRef<HTMLElement>(null);
   const visible = useInView(section);
-  const reduce = useReducedMotion();
 
   useEffect(() => {
-    if (reduce !== false || paused || !visible) return;
+    if (paused || !visible) return;
     const timer = setInterval(() => {
-      if (!document.hidden) setWordIdx((i) => (i + 1) % words.length);
+      if (!document.hidden) {
+        setWordState((s) => ({
+          current: (s.current + 1) % words.length,
+          previous: s.current,
+        }));
+      }
     }, 3600);
     return () => clearInterval(timer);
-  }, [words.length, reduce, paused, visible]);
+  }, [words.length, paused, visible]);
 
   return (
     <section
@@ -53,7 +60,11 @@ export function HomeHero() {
             <span>{t("title")}</span> <span className="sr-only">{words[0]}</span>
             <span className="hero-rotator" aria-hidden>
               {words.map((word, i) => (
-                <span key={word} data-active={i === wordIdx}>
+                <span
+                  key={word}
+                  data-active={i === wordIdx}
+                  data-leaving={i === prevWordIdx}
+                >
                   {word}
                 </span>
               ))}
