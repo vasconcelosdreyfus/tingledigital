@@ -2,9 +2,10 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/primitives/container";
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
 import { StatusBadge } from "@/components/apps/status-badge";
 import { AppIcon } from "@/components/apps/app-icon";
+import { AppsLivePlane } from "@/components/sections/home/apps-live-plane";
 import { apps } from "@/content/data/apps";
 import type { AppEntry } from "@/types/app";
 
@@ -13,10 +14,9 @@ function AppTile({ app }: { app: AppEntry }) {
   return (
     <Link
       href={app.page ?? `/cases#${app.slug}`}
-      className="app-tile group flex h-full flex-col rounded-2xl p-6 transition-colors hover:bg-[var(--surface-elevated)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--status-published)] active:opacity-80"
-      style={{ border: "1px solid var(--border)", backgroundColor: "var(--bg)" }}
+      className="app-tile group flex h-full flex-col rounded-2xl p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--status-published)]"
     >
-      <AppIcon app={app} size={56} className="w-14" decorative />
+      <AppIcon app={app} size={56} className="app-tile-icon w-14" decorative />
       <h3 className="mt-5 text-lg font-semibold" style={{ color: "var(--text)" }}>
         {app.name}
       </h3>
@@ -81,16 +81,13 @@ export async function HomeAppsLive() {
             {t("title")}
           </h2>
         </Reveal>
-        <RevealGroup
-          stagger={0.05}
-          className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {live.map((app) => (
-            <RevealItem key={app.slug} className="h-full">
-              <AppTile app={app} />
-            </RevealItem>
-          ))}
-        </RevealGroup>
+        <Reveal>
+          <AppsLivePlane>
+            {live.map((app) => (
+              <AppTile key={app.slug} app={app} />
+            ))}
+          </AppsLivePlane>
+        </Reveal>
         <Reveal className="mt-12 flex justify-center">
           <Link
             href="/cases"

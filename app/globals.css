@@ -286,18 +286,31 @@
   text-align: left;
   display: inline-grid;
   vertical-align: baseline;
+  perspective: 600px;
 }
 .hero-rotator > span {
   grid-area: 1 / 1;
   opacity: 0;
-  transform: translateY(-8px);
+  transform-origin: 50% 80%;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, -28px) rotateX(0deg);
+  transition: none;
+  pointer-events: none;
+}
+.hero-rotator > span[data-leaving="true"] {
+  opacity: 0;
+  transform: translate3d(0, 0, 0) rotateX(60deg);
   transition:
-    opacity var(--duration-enter) var(--ease-out),
-    transform var(--duration-enter) var(--ease-out);
+    opacity 200ms var(--ease-out),
+    transform 220ms var(--ease-out);
 }
 .hero-rotator > span[data-active="true"] {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) rotateX(0deg);
+  transition:
+    opacity 230ms var(--ease-out) 220ms,
+    transform 230ms var(--ease-out) 220ms;
+  pointer-events: auto;
 }
 .hero-motion-control {
   display: inline-flex;
@@ -324,15 +337,46 @@
 .final-contact-link:active {
   transform: scale(0.97);
 }
+.apps-live-stage {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  perspective: 900px;
+}
+.apps-live-plane {
+  transform: none;
+}
 .app-tile {
   position: relative;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  transform-style: preserve-3d;
   transition:
-    transform 220ms var(--ease-out),
-    box-shadow 220ms ease,
-    border-color 220ms ease;
+    transform 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    border-color 180ms var(--ease-out);
 }
 .app-tile:focus-visible {
   box-shadow: 0 8px 24px #00000008;
+}
+.app-tile-icon {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  transition:
+    transform 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+@media (hover: none), (pointer: coarse) {
+  .apps-live-plane {
+    transform-style: preserve-3d;
+  }
+  .app-tile:active {
+    transform: translateZ(6px);
+  }
+  .app-tile:active .app-tile-icon {
+    transform: translateZ(6px);
+  }
 }
 .service-card-stack {
   display: grid;
@@ -534,11 +578,38 @@
   }
 }
 @media (hover: hover) and (pointer: fine) {
+  .apps-live-stage {
+    perspective: 1400px;
+  }
+  .apps-live-plane {
+    --plane-rx: 6deg;
+    --plane-ry: 0deg;
+    transform-style: preserve-3d;
+    transform-origin: 50% 50%;
+    transform: translateZ(112px) scale3d(0.92, 0.92, 1) rotateX(var(--plane-rx))
+      rotateY(var(--plane-ry));
+    transition: transform 180ms var(--ease-out);
+  }
+  .app-tile {
+    transform: translateZ(1px);
+  }
+  .app-tile-icon {
+    transform: translateZ(1px);
+  }
   .app-tile:hover {
-    transform: translateY(-5px);
+    background-color: var(--surface-elevated);
+    border-color: var(--border-strong);
     box-shadow:
       0 4px 8px #00000003,
       0 16px 32px -12px #0000001a;
+  }
+  .app-tile:hover .app-tile-icon,
+  .app-tile:focus-visible .app-tile-icon {
+    transform: translateZ(13px);
+    box-shadow: 0 12px 24px -8px #0000002b;
+  }
+  .app-tile:active .app-tile-icon {
+    transform: translateZ(9px);
   }
   .hero-news:hover {
     border-color: var(--border-strong);
@@ -603,14 +674,39 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-rotator > span {
+  .hero-rotator {
+    perspective: none;
+  }
+  .hero-rotator > span,
+  .hero-rotator > span[data-leaving="true"],
+  .hero-rotator > span[data-active="true"] {
     transform: none;
-    transition: opacity var(--duration-fade) var(--ease-out);
+  }
+  .hero-rotator > span[data-leaving="true"] {
+    transition: opacity 200ms var(--ease-out);
+  }
+  .hero-rotator > span[data-active="true"] {
+    transition: opacity 230ms var(--ease-out) 220ms;
+  }
+  .apps-live-stage {
+    perspective: none;
+  }
+  .apps-live-plane,
+  .app-tile {
+    transform-style: flat;
   }
   .button-feedback:active,
   .pressable:active,
   .final-contact-link:active,
+  .apps-live-plane,
+  .apps-live-plane:hover,
+  .app-tile,
   .app-tile:hover,
+  .app-tile:active,
+  .app-tile-icon,
+  .app-tile:hover .app-tile-icon,
+  .app-tile:focus-visible .app-tile-icon,
+  .app-tile:active .app-tile-icon,
   .service-display-card,
   .service-card-stack:hover .service-display-card,
   .final-contact-link:hover,
@@ -618,10 +714,10 @@
     transform: none !important;
   }
   .button-feedback:active,
-  .pressable:active {
+  .pressable:active,
+  .app-tile:active {
     opacity: 0.72;
   }
-  .hero-motion-control,
   .quote-controls {
     display: none;
   }
@@ -635,7 +731,6 @@
   .quote-viewport [data-duplicate="true"] {
     display: none;
   }
-  .app-tile:hover,
   .final-contact-link:hover {
     transform: none;
   }
