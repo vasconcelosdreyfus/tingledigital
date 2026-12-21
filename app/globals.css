@@ -320,6 +320,7 @@
   text-underline-offset: 0.12em;
   text-decoration-skip-ink: none;
   display: inline-block;
+  white-space: normal;
   transform-origin: 50% 80%;
 }
 /* O giro da antiga palavra rotativa, uma vez só, em cada setor. */

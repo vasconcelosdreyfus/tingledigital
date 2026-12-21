@@ -16,7 +16,7 @@
     "switchLocale": "Switch to English"
   },
   "hero": {
-    "title": "Criamos software próprio e projetos digitais para <education>educação</education>, <energy>energia</energy> e <events>grandes eventos</events>.",
+    "title": "Criamos software próprio e projetos digitais para <keep><education>educação</education>,</keep> <energy>energia</energy> e <keep><events>grandes eventos</events>.</keep>",
     "subtitle": "Somos uma startup de produto. O Cognita opera na EPES desde 2023, o Eter está na App Store e no Google Play, e nossas experiências estiveram no Rock in Rio 2026.",
     "primaryCta": "Conheça nossas entregas",
     "secondaryCta": "Fale com a gente"
