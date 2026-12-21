@@ -29,16 +29,18 @@ export function startAnalytics() {
     ad_user_data: "denied",
     ad_personalization: "denied",
   });
-  window.gtag("js", new Date());
-  // O próprio `config` conta a página atual (medido: `send_page_view: false` não impede o envio).
-  countedPath = window.location.pathname;
-  previousUrl = window.location.href;
-  window.gtag("config", GA_MEASUREMENT_ID, {
+  // Por `set`, não pelo `config`: medido em 21/12/2026, este gtag ignora as opções do `config`.
+  window.gtag("set", {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
-    // Cookie só deste domínio: não vale nos subdomínios (Cognita, Sentinelas) nem apaga os deles.
+    // Cookie só deste domínio: em .tingledigital.com ele se misturaria ao do Cognita, e a
+    // revogação não conseguiria apagá-lo sem afetar o outro site.
     cookie_domain: "none",
+    // Toda visita, inclusive a primeira, sai de trackPageView.
+    send_page_view: false,
   });
+  window.gtag("js", new Date());
+  window.gtag("config", GA_MEASUREMENT_ID);
 
   const script = document.createElement("script");
   script.async = true;
