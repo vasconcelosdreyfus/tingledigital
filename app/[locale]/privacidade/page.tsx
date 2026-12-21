@@ -1,39 +1,32 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { getLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { setRequestLocale } from "next-intl/server";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { PageHero } from "@/components/shared/page-hero";
 import { Container } from "@/components/primitives/container";
-import { SITE_URL, buildPageMetadata } from "@/lib/social-metadata";
+import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/page-locale";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const locale = (await getLocale()) === "en" ? "en" : "pt";
-  return buildPageMetadata({
-    title: locale === "en" ? "Privacy Policy" : "Política de Privacidade",
-    description:
-      locale === "en"
-        ? "Learn how Tingle Digital handles personal data, cookies, theme storage and contact forms in compliance with LGPD."
-        : "Saiba como a Tingle Digital trata dados pessoais, cookies, tema e formulário de contato em conformidade com a LGPD.",
-    canonical: `${SITE_URL}/privacidade`,
-    locale,
-  });
+export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
+  return pageMetadata(await resolveLocale(params), "privacidade", "/privacidade");
 }
 
-export default async function PrivacidadePage() {
-  const english = (await getLocale()) === "en";
+export default async function PrivacidadePage({ params }: LocaleParams) {
+  const locale = await resolveLocale(params);
+  setRequestLocale(locale);
+  const english = locale === "en";
 
   const sections = english
     ? [
         {
           title: "1. Data Controller",
           body: [
-            "This Privacy Policy describes how Tingle Digital LTDA (CNPJ 33.486.049/0001-55), headquartered at Rua Visconde de Pirajá, 414, Sala 718, Ipanema, Rio de Janeiro/RJ, CEP 22410-002, Brazil, processes personal data on the website https://tingledigital.com in compliance with the Brazilian General Data Protection Law (LGPD, Law No. 13.709/2018).",
+            "This Privacy Policy describes how Tingle Digital LTDA (CNPJ 33.486.049/0001-55), headquartered at Rua Visconde de Pirajá, 414, Suite 718, Ipanema, Rio de Janeiro/RJ, 22410-002, Brazil, processes personal data on the website https://tingledigital.com in compliance with the Brazilian General Data Protection Law (LGPD, Law No. 13.709/2018).",
           ],
         },
         {
-          title: "2. Language cookie (locale)",
+          title: "2. Site language",
           body: [
-            "We use a single functional cookie named locale to remember your selected language (Portuguese or English). It is stored in your browser for up to 365 days with SameSite=Lax and does not track your activity across other websites.",
+            "The language is part of the page address: Portuguese at tingledigital.com and English at tingledigital.com/en. We do not store cookies to remember your language. The locale cookie used by an earlier version of the site is no longer read and expires on its own within 365 days.",
           ],
         },
         {
@@ -78,9 +71,9 @@ export default async function PrivacidadePage() {
           ],
         },
         {
-          title: "2. Cookie de idioma (locale)",
+          title: "2. Idioma do site",
           body: [
-            "Utilizamos apenas um cookie funcional chamado locale para registrar sua preferência de idioma (português ou inglês). Ele permanece no navegador por até 365 dias, com atributo SameSite=Lax, e não é usado para rastrear sua navegação em outros sites.",
+            "O idioma faz parte do endereço da página: português em tingledigital.com e inglês em tingledigital.com/en. Não gravamos cookie para guardar o idioma. O cookie locale, usado por uma versão anterior do site, deixou de ser lido e expira sozinho em até 365 dias.",
           ],
         },
         {
@@ -151,7 +144,9 @@ export default async function PrivacidadePage() {
             <p className="font-semibold text-[var(--text)]">Tingle Digital LTDA</p>
             <p className="mt-1">CNPJ: 33.486.049/0001-55</p>
             <p className="mt-1">
-              Rua Visconde de Pirajá, 414, Sala 718, Ipanema, Rio de Janeiro/RJ, CEP 22410-002
+              {english
+                ? "Rua Visconde de Pirajá, 414, Suite 718, Ipanema, Rio de Janeiro/RJ, 22410-002, Brazil"
+                : "Rua Visconde de Pirajá, 414, Sala 718, Ipanema, Rio de Janeiro/RJ, CEP 22410-002"}
             </p>
             <p className="mt-1">
               {english ? "Privacy contact:" : "Contato de privacidade:"}{" "}
@@ -164,8 +159,8 @@ export default async function PrivacidadePage() {
             </p>
             <p className="mt-3 text-xs text-[var(--text-muted)]">
               {english
-                ? "Last updated: November 21, 2026."
-                : "Última atualização: 21 de novembro de 2026."}
+                ? "Last updated: December 21, 2026."
+                : "Última atualização: 21 de dezembro de 2026."}
             </p>
           </div>
 

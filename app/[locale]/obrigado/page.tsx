@@ -1,28 +1,20 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { getLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { setRequestLocale } from "next-intl/server";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Container } from "@/components/primitives/container";
 import { Button } from "@/components/ui/button";
 import { LeadConversionTracker } from "@/components/seo/lead-conversion-tracker";
-import { SITE_URL, buildPageMetadata } from "@/lib/social-metadata";
+import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/page-locale";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const locale = (await getLocale()) === "en" ? "en" : "pt";
-  return buildPageMetadata({
-    title: locale === "en" ? "Message received" : "Mensagem recebida",
-    description:
-      locale === "en"
-        ? "We received your message. Our team replies within 5 business days."
-        : "Recebemos sua mensagem. Nossa equipe retorna em até 5 dias úteis.",
-    canonical: `${SITE_URL}/obrigado`,
-    locale,
-    robots: { index: false, follow: false },
-  });
+export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
+  return pageMetadata(await resolveLocale(params), "obrigado", "/obrigado", { index: false, follow: false });
 }
 
-export default async function ObrigadoPage() {
-  const english = (await getLocale()) === "en";
+export default async function ObrigadoPage({ params }: LocaleParams) {
+  const locale = await resolveLocale(params);
+  setRequestLocale(locale);
+  const english = locale === "en";
 
   return (
     <section
@@ -77,7 +69,7 @@ export default async function ObrigadoPage() {
               </a>
             </Button>
             <Button size="lg" variant="ghost" asChild>
-              <Link href="/">{english ? "Back to Home" : "Voltar à Home"}</Link>
+              <Link href="/">{english ? "Back to Home" : "Voltar para o início"}</Link>
             </Button>
           </div>
         </div>

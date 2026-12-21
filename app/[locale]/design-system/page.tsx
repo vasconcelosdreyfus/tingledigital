@@ -1,5 +1,8 @@
 import { cognitaImpactThousands } from "@/content/data/cognita-impact";
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { resolveLocale, type LocaleParams } from "@/lib/page-locale";
 import { Container } from "@/components/primitives/container";
 import { Section } from "@/components/primitives/section";
 import { Eyebrow } from "@/components/primitives/eyebrow";
@@ -14,7 +17,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function DesignSystemPage() {
+export default async function DesignSystemPage({ params }: LocaleParams) {
+  const locale = await resolveLocale(params);
+  // Página interna, só em português.
+  if (locale !== "pt") notFound();
+  setRequestLocale(locale);
+
   return (
     <>
       <Section spacing="lg">

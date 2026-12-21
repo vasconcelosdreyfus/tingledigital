@@ -22,7 +22,7 @@ export const consultoria: ServicePageData = {
       number: 2,
       title: "Estratégia",
       description:
-        "Co-criamos a tese de solução com sua equipe. Definimos hipóteses, KPIs e risco — antes de qualquer linha de código.",
+        "Co-criamos a tese de solução com sua equipe. Definimos hipóteses, KPIs e risco antes de qualquer linha de código.",
     },
     {
       number: 3,
@@ -34,7 +34,7 @@ export const consultoria: ServicePageData = {
       number: 4,
       title: "Sustentação",
       description:
-        "Não largamos no go-live. Operação assistida e transferência de conhecimento pra equipe interna continuar.",
+        "Não largamos no go-live. Operação assistida e transferência de conhecimento para equipe interna continuar.",
     },
   ],
   spotlightEyebrow: "Cultura · Produção de eventos",

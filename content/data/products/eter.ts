@@ -30,13 +30,13 @@ export const eter: ProductPageData = {
     {
       title: "Sem metadados retidos",
       description:
-        "Quem fala com quem, quando e por quanto tempo — nada disso vira histórico no servidor.",
+        "Quem fala com quem, quando e por quanto tempo: nada disso vira histórico no servidor.",
       iconName: "shield",
     },
     {
       title: "Familiar como WhatsApp",
       description:
-        "Navegação, bolhas, contatos — superfície que você já conhece. Curva de aprendizado zero.",
+        "Navegação, bolhas, contatos: a superfície que você já conhece. Curva de aprendizado zero.",
       iconName: "messageSquare",
     },
     {

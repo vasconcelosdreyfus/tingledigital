@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { getLocale } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/primitives/container";
@@ -12,20 +12,20 @@ export default async function NotFound() {
         { href: "/", label: "Home" },
         { href: "/cases", label: "Cases" },
         { href: "/consultoria", label: "Consulting" },
-        { href: "/utilities", label: "Utilities" },
+        { href: "/utilities", label: "Energy and water" },
         { href: "/sobre", label: "About" },
       ]
     : [
-        { href: "/", label: "Home" },
+        { href: "/", label: "Início" },
         { href: "/cases", label: "Cases" },
         { href: "/consultoria", label: "Consultoria" },
-        { href: "/utilities", label: "Utilities" },
+        { href: "/utilities", label: "Energia e água" },
         { href: "/sobre", label: "Sobre" },
       ];
 
   return (
     <section
-      className="py-24 lg:py-36"
+      className="py-16 lg:py-28"
       style={{ backgroundColor: "var(--bg)", color: "var(--text)" }}
     >
       <Container size="md">
@@ -48,12 +48,12 @@ export default async function NotFound() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Button size="lg" asChild>
               <Link href="/contato">
-                {english ? "Go to Contact" : "Ir para Contato"}
+                {english ? "Go to Contact" : "Ir para o contato"}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
             <Button size="lg" variant="secondary" asChild>
-              <Link href="/">{english ? "Back to Home" : "Voltar para Home"}</Link>
+              <Link href="/">{english ? "Back to Home" : "Voltar para o início"}</Link>
             </Button>
           </div>
 

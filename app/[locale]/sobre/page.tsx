@@ -1,37 +1,33 @@
 import type { Metadata } from "next";
-import { getLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { sobreEn } from "@/content/data/sobre-en";
-import { SITE_URL, buildPageMetadata } from "@/lib/social-metadata";
+import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/page-locale";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { PageHero } from "@/components/shared/page-hero";
 import { Container } from "@/components/primitives/container";
 import { TeamGrid } from "@/components/shared/team-grid";
 import { Milestones } from "@/components/shared/milestones";
+import { CompanyNumbers } from "@/components/shared/company-numbers";
+import { Partners } from "@/components/shared/partners";
 import { CtaSection } from "@/components/shared/cta-section";
 import { sobre as sobrePt } from "@/content/data/sobre";
 import styles from "../justified-copy.module.css";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const locale = (await getLocale()) === "en" ? "en" : "pt";
-  return buildPageMetadata({
-    title: locale === "en" ? "About: story and partners" : "Sobre: história e sócios",
-    description:
-      locale === "en"
-        ? "Discover Tingle Digital's journey from São Luís to Rio de Janeiro, our partners and what we build. Talk to our team."
-        : "Conheça a trajetória da Tingle Digital, de São Luís ao Rio de Janeiro, nossos sócios e nossa atuação. Fale com a equipe.",
-    canonical: `${SITE_URL}/sobre`,
-    locale,
-  });
+export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
+  return pageMetadata(await resolveLocale(params), "sobre", "/sobre");
 }
 
-export default async function SobrePage() {
-  const english = (await getLocale()) === "en";
+export default async function SobrePage({ params }: LocaleParams) {
+  const locale = await resolveLocale(params);
+  setRequestLocale(locale);
+  const english = locale === "en";
   const sobre = english ? sobreEn : sobrePt;
+  const t = await getTranslations("common");
   return (
     <div className={styles.page}>
       <Breadcrumbs
         items={[
-          { label: english ? "Home" : "Início", href: "/" },
+          { label: t("home"), href: "/" },
           { label: english ? "About" : "Sobre", href: "/sobre" },
         ]}
       />
@@ -39,13 +35,14 @@ export default async function SobrePage() {
         eyebrow={sobre.hero.eyebrow}
         title={sobre.hero.title}
         subtitle={sobre.hero.subtitle}
+        piece="all"
       >
-        <p className="mt-8 mx-auto max-w-2xl text-lg sm:text-xl text-pretty leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+        <p className="mt-5 max-w-2xl text-lg text-pretty leading-relaxed" style={{ color: "var(--text-secondary)" }}>
           {sobre.hero.productStatement}
         </p>
       </PageHero>
 
-      <section className="py-24 lg:py-32" style={{ borderTop: "1px solid var(--border)", backgroundColor: "var(--surface-elevated)" }}>
+      <section className="py-16 lg:py-24" style={{ borderTop: "1px solid var(--border)", backgroundColor: "var(--surface-elevated)" }}>
         <Container>
           <p className="text-eyebrow mb-4" style={{ color: "var(--text-secondary)" }}>{sobre.values.eyebrow}</p>
           <h2 className="text-display-2 mb-12 max-w-3xl text-balance" style={{ color: "var(--text)" }}>{sobre.values.title}</h2>
@@ -64,7 +61,10 @@ export default async function SobrePage() {
 
       <Milestones eyebrow={sobre.milestones.eyebrow} title={sobre.milestones.title} items={sobre.milestones.items} />
 
-      <section className="py-24 lg:py-32" style={{ borderTop: "1px solid var(--border)", backgroundColor: "var(--surface-elevated)" }}>
+      <CompanyNumbers />
+      <Partners />
+
+      <section className="py-16 lg:py-24" style={{ borderTop: "1px solid var(--border)", backgroundColor: "var(--surface-elevated)" }}>
         <Container size="md">
           <p className="text-eyebrow mb-4" style={{ color: "var(--text-secondary)" }}>{sobre.location.eyebrow}</p>
           <h2 className="text-display-2 text-balance" style={{ color: "var(--text)" }}>{sobre.location.title}</h2>

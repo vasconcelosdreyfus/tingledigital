@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Container } from "@/components/primitives/container";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { Testimonial } from "@/types/testimonial";
 
 interface TestimonialBlockProps {
@@ -7,10 +8,12 @@ interface TestimonialBlockProps {
   eyebrow?: string;
 }
 
-export function TestimonialBlock({ testimonial, eyebrow }: TestimonialBlockProps) {
+export async function TestimonialBlock({ testimonial, eyebrow }: TestimonialBlockProps) {
+  const english = (await getLocale()) === "en";
+  const t = await getTranslations("testimonials");
   return (
     <section
-      className="py-24 lg:py-32"
+      className="py-16 lg:py-24"
       style={{
         borderTop: "1px solid var(--border)",
         borderBottom: "1px solid var(--border)",
@@ -51,6 +54,7 @@ export function TestimonialBlock({ testimonial, eyebrow }: TestimonialBlockProps
               <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
                 {testimonial.role} · {testimonial.company}
               </p>
+              {english && <p className="mt-1 text-xs text-[var(--text-secondary)]">{t("translated")}</p>}
             </div>
           </footer>
         </blockquote>

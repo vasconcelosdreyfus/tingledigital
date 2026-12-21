@@ -1,14 +1,18 @@
-import Link from "next/link";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { ChevronRight } from "lucide-react";
 import { Container } from "@/components/primitives/container";
-import { SITE_URL } from "@/lib/social-metadata";
+import type { Locale } from "@/i18n/routing";
+import { localizedUrl } from "@/lib/social-metadata";
 
 export interface BreadcrumbItem {
   label: string;
   href: string;
 }
 
-export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+export async function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+  const locale = (await getLocale()) as Locale;
+  const t = await getTranslations("common");
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -16,14 +20,14 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
       "@type": "ListItem",
       position: index + 1,
       name: item.label,
-      item: item.href.startsWith("http") ? item.href : `${SITE_URL}${item.href}`,
+      item: localizedUrl(item.href, locale),
     })),
   };
 
   return (
-    <div className="relative z-10 -mb-16 pt-6 lg:-mb-20 lg:pt-8">
+    <div className="pt-6 lg:pt-8">
       <Container>
-        <nav aria-label="Breadcrumb">
+        <nav aria-label={t("breadcrumb")}>
           <ol
             className="flex flex-wrap items-center gap-1.5 text-xs"
             style={{ color: "var(--text-secondary)" }}
