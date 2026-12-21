@@ -6,7 +6,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { LenisProvider } from "@/components/providers/lenis-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
-import { GoogleAnalytics } from "@/components/seo/google-analytics";
+import { ConsentBanner } from "@/components/analytics/consent-banner";
 import { OrganizationJsonLd } from "@/components/seo/organization-jsonld";
 import { routing } from "@/i18n/routing";
 import { resolveLocale, type LocaleParams } from "@/lib/page-locale";
@@ -49,7 +49,6 @@ export default async function LocaleLayout({
           <style>{"[data-card-details]{display:block!important}[data-card-toggle]{display:none!important}"}</style>
         </noscript>
         <OrganizationJsonLd />
-        <GoogleAnalytics />
         <NextIntlClientProvider>
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
             <a
@@ -59,6 +58,8 @@ export default async function LocaleLayout({
               {t("skip")}
             </a>
             <LenisProvider>
+              {/* Logo após o "pular": quem usa teclado encontra a escolha antes do menu. */}
+              <ConsentBanner />
               <Header />
               <main id="main" className="pt-16">
                 {children}
