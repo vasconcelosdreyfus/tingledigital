@@ -4,7 +4,7 @@ export const sobreEn: typeof sobre = {
   hero: {
     eyebrow: "About Tingle",
     title: "From Maranhão to Rio. Technology with a creative soul.",
-    subtitle: "We started in 2019 in São Luís, Maranhão, with a mission to digitize small businesses. In 2022, we moved to Rio — and discovered what we want to become.",
+    subtitle: "We started in 2019 in São Luís, Maranhão, with a mission to digitize small businesses. In 2022, we moved to Rio and discovered what we want to become.",
     productStatement: "We are a product startup. We build and publish our own software: Eter, an end-to-end encrypted messenger, and Sentinelas da Guanabara, an environmental education game, are on the App Store and Google Play; The Candidate, an election campaign simulator, is on Google Play. Cognita, our education management platform, has been running since 2023 at the Saquarema School of Programming and Entrepreneurship and serves five organizations.",
   },
   values: {
@@ -13,7 +13,7 @@ export const sobreEn: typeof sobre = {
     items: [
       { title: "Purposeful Innovation", description: "We do not build technology for its own sake. Every solution starts with a real problem and aims to make a positive impact on people and organizations." },
       { title: "True Partnership", description: "We build lasting relationships. Our clients are partners who grow with us, and we celebrate every achievement as our own." },
-      { title: "Energy for Transformation", description: "From the energy sector to education, we bring energy — literally and figuratively — to transform realities and open up new possibilities." },
+      { title: "Energy for Transformation", description: "From the energy sector to education, we bring energy, literally and figuratively, to transform realities and open up new possibilities." },
       { title: "Commitment and Transparency", description: "Accountability, monitoring and measurable results. We work with full transparency on every project." },
     ],
   },
@@ -48,12 +48,12 @@ export const sobreEn: typeof sobre = {
     eyebrow: "Timeline",
     title: "A story of evolution.",
     items: [
-      { year: 2019, title: "The Beginning — São Luís, MA", description: "Tingle Digital was founded with a mission to digitize small businesses and bring accessible technology to those who need it most." },
-      { year: 2022, title: "A New Purpose — Rio de Janeiro", description: "In Rio, we brought our talents together and gave Tingle a broader purpose. We met Casa Brasil, started EPES and formed partnerships with QBANHO and 5EC." },
+      { year: 2019, title: "The Beginning: São Luís, MA", description: "Tingle Digital was founded with a mission to digitize small businesses and bring accessible technology to those who need it most." },
+      { year: 2022, title: "A New Purpose: Rio de Janeiro", description: "In Rio, we brought our talents together and gave Tingle a broader purpose. We met Casa Brasil, started EPES and formed partnerships with QBANHO and 5EC." },
       { year: 2023, title: "EPES in Action", description: "We developed Inova Talks (talks), Breaking Code (programming), Startup Challenge (entrepreneurship) and accountability reports for Casa Brasil." },
       { year: 2024, title: "First R&D Project Structured", description: "We structured the design and approach of the first R&D project approved in the electricity sector, aimed at automating water treatment at Companhia de Águas do Amapá." },
       { year: 2025, title: "Expansion and New Horizons", description: "Transforma Nova Iguaçu, Circuito Musical das Águas (7 cities, Rio de Janeiro state government), the launch of Cognita and Ebook Maker, and a partnership with FIXER." },
-      { year: 2026, title: "Rock World, new projects and a growing portfolio", description: "We signed our first contract with Rock World and delivered Leitura Delas and Papo que Protege at Rock in Rio. We also conducted surveys through Cognita and developed customized final reports for Rock World.\n\nCognita began managing Tropa do Esporte, strengthening institutional communication and social project management.\n\nThe portfolio grew with The Candidate (on Google Play), Eter, Sentinelas da Guanabara, Lineup Battle, Vesti, Prime Healthcare and DreamPhi — spanning store releases, prototypes and products in testing." },
+      { year: 2026, title: "Rock World, new projects and a growing portfolio", description: "We signed our first contract with Rock World and delivered Leitura Delas and Papo que Protege at Rock in Rio. We also conducted surveys through Cognita and developed customized final reports for Rock World.\n\nCognita began managing Tropa do Esporte, strengthening institutional communication and social project management.\n\nThe portfolio grew with The Candidate (on Google Play), Eter, Sentinelas da Guanabara, Lineup Battle, Vesti, Prime Healthcare and DreamPhi, spanning store releases, prototypes and products in testing." },
     ],
   },
   location: {
@@ -63,6 +63,6 @@ export const sobreEn: typeof sobre = {
   },
   finalCta: {
     title: "Want to be part of this story?",
-    body: "Whether you are an energy company, an educational institution or a business pursuing digital transformation — let’s talk.",
+    body: "Whether you are an energy company, an educational institution or a business pursuing digital transformation, let’s talk.",
   },
 };

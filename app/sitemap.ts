@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/social-metadata";
+import { routing } from "@/i18n/routing";
+import { languageAlternates, localizedUrl } from "@/lib/social-metadata";
 
+// /eter fica fora: o canonical dela é https://eter.social.
 const ROUTES = [
   { path: "/", priority: 1.0, changeFrequency: "weekly" as const },
   { path: "/cases", priority: 0.9, changeFrequency: "weekly" as const },
@@ -15,10 +17,13 @@ const ROUTES = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
-  return ROUTES.map((route) => ({
-    url: `${SITE_URL}${route.path}`,
-    lastModified,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
-  }));
+  return ROUTES.flatMap((route) =>
+    routing.locales.map((locale) => ({
+      url: localizedUrl(route.path, locale),
+      lastModified,
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
+      alternates: { languages: languageAlternates(route.path) },
+    })),
+  );
 }

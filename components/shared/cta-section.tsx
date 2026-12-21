@@ -1,5 +1,5 @@
 import * as React from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/primitives/container";
 import { Button } from "@/components/ui/button";
 
@@ -18,7 +18,7 @@ export function CtaSection({
   secondaryCta,
 }: CtaSectionProps) {
   return (
-    <section className="py-24 lg:py-32" style={{ borderTop: "1px solid var(--border)", backgroundColor: "var(--bg)" }}>
+    <section className="py-16 lg:py-24" style={{ borderTop: "1px solid var(--border)", backgroundColor: "var(--bg)" }}>
       <Container>
         <div
           className="rounded-3xl px-6 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-24 text-center"

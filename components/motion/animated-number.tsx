@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { animate, useInView, useReducedMotion } from "framer-motion";
 interface AnimatedNumberProps {
   value: number;
+  locale?: "pt" | "en";
   suffix?: string;
   prefix?: string;
   decimals?: number;
@@ -11,6 +12,7 @@ interface AnimatedNumberProps {
 }
 export function AnimatedNumber({
   value,
+  locale = "pt",
   suffix = "",
   prefix = "",
   decimals = 0,
@@ -30,7 +32,7 @@ export function AnimatedNumber({
     return () => control.stop();
   }, [visible, reduce, value]);
   const format = (n: number) =>
-    n.toLocaleString("pt-BR", {
+    n.toLocaleString(locale === "en" ? "en-US" : "pt-BR", {
       minimumFractionDigits: decimals,
       maximumFractionDigits: decimals,
     });

@@ -1,71 +1,45 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { useTranslations } from "next-intl";
-import { useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight, Pause, Play } from "lucide-react";
-import { Container } from "@/components/primitives/container";
-import { Button } from "@/components/ui/button";
+import type { CSSProperties, ReactNode } from "react";
+import { getTranslations } from "next-intl/server";
+import { ArrowRight } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { BackgroundPaths } from "@/components/motion/background-paths";
-import { AnimatedTingleMark } from "@/components/brand/tingle-mark";
+import { Container } from "@/components/primitives/container";
+import { HeroStage } from "@/components/sections/home/hero-stage";
+import { Button } from "@/components/ui/button";
 
-export function HomeHero() {
-  const t = useTranslations("hero");
-  const words = t.raw("rotatingWords") as string[];
-  const [wordIdx, setWordIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const section = useRef<HTMLElement>(null);
-  const visible = useInView(section);
-  const reduce = useReducedMotion();
+function sector(color: string, order: number) {
+  return function Sector(chunks: ReactNode) {
+    return (
+      <span
+        className="sector"
+        style={{ textDecorationColor: `var(--brand-${color})`, "--sector": order } as CSSProperties}
+      >
+        {chunks}
+      </span>
+    );
+  };
+}
 
-  useEffect(() => {
-    if (reduce !== false || paused || !visible) return;
-    const timer = setInterval(() => {
-      if (!document.hidden) setWordIdx((i) => (i + 1) % words.length);
-    }, 3600);
-    return () => clearInterval(timer);
-  }, [words.length, reduce, paused, visible]);
+export async function HomeHero() {
+  const t = await getTranslations("hero");
 
   return (
-    <section
-      ref={section}
-      className="original-hero relative overflow-hidden pt-5 pb-10 sm:pt-32 sm:pb-24 lg:pt-40"
-    >
-      <BackgroundPaths />
-      <Container className="relative z-10">
-        <div className="mx-auto max-w-4xl text-center">
-          <AnimatedTingleMark className="mx-auto mb-3 h-12 w-auto sm:mb-8 sm:h-24" />
-          <div className="hero-arrive mb-3 inline-flex sm:mb-8">
-            <Link
-              href="#projetos"
-              className="hero-news group inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm"
-            >
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-current" />
-              {t("pill")}
-              <ArrowRight size={14} aria-hidden />
-            </Link>
-          </div>
-          <h1
-            className="text-display-1 hero-arrive text-balance"
-            style={{ color: "var(--text)" }}
-          >
-            <span>{t("title")}</span> <span className="sr-only">{words[0]}</span>
-            <span className="hero-rotator" aria-hidden>
-              {words.map((word, i) => (
-                <span key={word} data-active={i === wordIdx}>
-                  {word}
-                </span>
-              ))}
-            </span>
+    <HeroStage background={<BackgroundPaths />}>
+      <Container className="relative">
+        <div className="mx-auto max-w-5xl text-center">
+          <h1 className="text-display-1 hero-title text-balance">
+            {t.rich("title", {
+              // A pontuação nunca se separa da palavra sublinhada.
+              keep: (chunks) => <span className="whitespace-nowrap">{chunks}</span>,
+              education: sector("teal", 0),
+              energy: sector("yellow", 1),
+              events: sector("red", 2),
+            })}
           </h1>
-          <p
-            className="hero-arrive mx-auto mt-3 max-w-2xl text-base leading-relaxed text-pretty sm:mt-6 sm:text-xl"
-            style={{ color: "var(--text-secondary)" }}
-          >
+          <p className="hero-arrive mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty text-[var(--text-secondary)] sm:mt-7 sm:text-xl">
             {t("subtitle")}
           </p>
-          <div className="hero-arrive mt-5 flex flex-wrap items-center justify-center gap-3 sm:mt-10">
+          <div className="hero-arrive mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-9">
             <Button size="lg" asChild>
               <Link href="#projetos">
                 {t("primaryCta")}
@@ -76,17 +50,8 @@ export function HomeHero() {
               <Link href="/contato">{t("secondaryCta")}</Link>
             </Button>
           </div>
-          <button
-            type="button"
-            className="hero-motion-control"
-            onClick={() => setPaused(!paused)}
-            aria-pressed={paused}
-          >
-            {paused ? <Play size={12} aria-hidden /> : <Pause size={12} aria-hidden />}
-            {t(paused ? "resume" : "pause")}
-          </button>
         </div>
       </Container>
-    </section>
+    </HeroStage>
   );
 }

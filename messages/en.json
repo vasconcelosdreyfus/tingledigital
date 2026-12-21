@@ -2,39 +2,34 @@
   "header": {
     "nav": {
       "consultoria": "Consulting",
-      "utilities": "Utilities",
+      "utilities": "Energy and water",
       "cases": "Cases",
-      "sobre": "About"
+      "sobre": "About",
+      "produtos": "Products"
     },
-    "cta": "Start project"
+    "cta": "Start project",
+    "label": "Main navigation",
+    "homeLabel": "Tingle Digital, home page",
+    "open": "Open menu",
+    "close": "Close menu",
+    "theme": "Switch between light and dark theme",
+    "switchLocale": "Mudar para português"
   },
   "hero": {
-    "pill": "Our products and digital experiences: explore",
-    "title": "We turn ideas into",
-    "rotatingWords": [
-      "experiences.",
-      "products.",
-      "futures.",
-      "impact."
-    ],
-    "subtitle": "We are a product startup. We build our own software and create platforms and digital experiences that turn ideas into solutions people use.",
+    "title": "We build our own software and digital projects for <keep><education>education</education>,</keep> <energy>energy</energy> and <keep><events>major events</events>.</keep>",
+    "subtitle": "We are a product startup. Cognita has been running at EPES since 2023, Eter is on the App Store and Google Play, and our experiences were part of Rock in Rio 2026.",
     "primaryCta": "Explore our work",
-    "secondaryCta": "Talk to us",
-    "pause": "Pause animation",
-    "resume": "Resume animation"
+    "secondaryCta": "Talk to us"
   },
   "featuredProjects": {
-    "eyebrow": "Technology in use",
     "title": "Our own products. Experiences that connect.",
-    "cta": "Explore Tingle’s role",
     "scale": {
       "thousands": "Thousands",
       "millions": "Millions"
     },
     "rock": {
-      "category": "Technology · Experiences · Social impact",
-      "title": "Rock World.",
-      "lead": "Digital experiences, surveys and insights for major events.",
+      "title": "Rock in Rio.",
+      "lead": "Digital experiences, surveys and insights for Rock World.",
       "delivery": "We created Leitura Delas and Papo que Protege at Rock in Rio, with Casa Brasil and Educa Brasis. Our work for Rock World also includes surveys conducted through Cognita and customized final reports developed by Tingle.",
       "metric0Label": "readings at Rock in Rio 2026",
       "metric1Label": "conversations in Papo que Protege",
@@ -67,18 +62,18 @@
     },
     "thousandPlus": "k+",
     "cognita": {
-      "category": "Our product · Education and management",
       "title": "Cognita.",
       "lead": "Technology for people making a difference through education.",
       "delivery": "Our platform brings together students, classes, attendance and accountability. Running at EPES since 2023, it connects education management with a survey engine used across different projects.",
       "metric0Label": "enrollments managed",
       "metric1Label": "responses collected by the survey engine",
-      "alt": "Official Cognita icon",
-      "caption": "Cognita · Tingle’s education management platform",
-      "cta": "Discover Cognita"
+      "alt": "Attendance report in Cognita: a morning robotics class with its student list and each student’s lessons and attendance (interface in Portuguese)",
+      "caption": "Cognita dashboard with fictional demo data",
+      "cta": "Discover Cognita",
+      "altPhone": "Attendance report on a phone: 84 students, 25 planned lessons, 377 attendances, 43 absences and 89.8% attendance in the period (interface in Portuguese)",
+      "captionCase": "Cognita dashboard with fictional demo data. This is not data from the school."
     },
     "eter": {
-      "category": "Our product · Communication and privacy",
       "title": "Eter.",
       "lead": "Private conversations. Software we build.",
       "delivery": "A messenger with end-to-end encryption based on the Signal Protocol. Username-based sign-up, disappearing messages and encrypted calls. Published on the App Store and Google Play.",
@@ -86,13 +81,24 @@
       "metric0Label": "App Store",
       "metric1Value": "Android",
       "metric1Label": "Google Play",
-      "alt": "Official Eter icon",
-      "caption": "Eter · private messenger built by Tingle",
-      "cta": "Discover Eter"
+      "alt": "A chat in Eter with messages that expire",
+      "caption": "Eter screens as published on the App Store",
+      "cta": "Discover Eter",
+      "altPhone": "An encrypted voice call in Eter"
+    },
+    "candidate": {
+      "title": "The Candidate.",
+      "lead": "From zero to the presidency.",
+      "delivery": "A Brazilian presidential campaign simulator for phones. Choose a party, build a platform and run a 35-day campaign against 9 opponents all the way to the vote count. In beta on Google Play.",
+      "metric0Label": "days on the campaign trail",
+      "metric1Label": "fictional parties",
+      "alt": "The Candidate opening screen, asking “Quer ser presidente?” (Do you want to be president?) over a map that highlights Brazil",
+      "altPhone": "Daily agenda in The Candidate with three moves: hold a rally, go viral on social media and speak in the square (interface in Portuguese)",
+      "caption": "The Candidate screens as published on Google Play",
+      "cta": "Discover The Candidate"
     }
   },
   "homeServices": {
-    "eyebrow": "What we do",
     "title": "How we can work with you.",
     "technology": {
       "title": "Products and technology",
@@ -108,85 +114,40 @@
       "title": "Strategy and delivery",
       "description": "Management and delivery of education, culture and social impact projects. From planning to on-site operations, as in Circuito Musical das Águas.",
       "cta": "Explore our consulting services"
-    }
+    },
+    "numbers": "See our numbers and partners"
   },
   "partners": {
-    "eyebrow": "Partners",
     "title": "Connections that help us deliver more.",
     "visit": "Visit {name} (opens in a new tab)"
   },
   "validation": {
     "eyebrow": "Who has trusted Tingle"
   },
-  "products": {
-    "eyebrow": "What we build",
-    "title": "Our own products, live and in use.",
-    "cognita": {
-      "category": "Education · Social Management",
-      "status": "Live · student management and surveys",
-      "name": "Cognita",
-      "description": "Multi-tenant educational + ERP platform for social projects. Built with Casa Brasil for EPES — Saquarema Programming and Entrepreneurship School.",
-      "cta": "Discover Cognita"
-    },
-    "eter": {
-      "category": "Communication · Privacy",
-      "status": "Available on the App Store and Google Play",
-      "name": "Eter",
-      "description": "Private messenger built on the Signal Protocol, sign-up with a username only (no phone, no e-mail), messages that fade away and encrypted calls.",
-      "cta": "Discover Eter",
-      "footerText": "END-TO-END ENCRYPTION"
-    },
-    "alsoOffer": "Beyond products, we offer <consultoriaLink>strategic consulting</consultoriaLink> and act in <utilitiesLink>utilities + energy + R&D</utilitiesLink>."
-  },
-  "capabilities": {
-    "eyebrow": "Beyond products",
-    "title": "Consulting, energy, AI. Wherever your idea needs technical hands.",
-    "consultoria": {
-      "title": "Consulting",
-      "description": "Strategy + execution with method",
-      "date": "Casa Brasil · EPES"
-    },
-    "utilities": {
-      "title": "Utilities",
-      "description": "R&D + Hyperautomation in energy",
-      "date": "R&D project design"
-    },
-    "ai": {
-      "title": "AI + IoT",
-      "description": "Technology applied to real problems",
-      "date": "1st R&D · 2024"
-    }
-  },
-  "appsLive": {
-    "eyebrow": "Live applications",
-    "title": "Apps and experiences already out in the world.",
-    "cta": "See all applications"
-  },
   "stats": {
     "years": "Years in business",
-    "developedApps": "Apps and platforms developed",
     "storeApps": "Apps live on the app stores",
     "cognitaOrgs": "Organizations using Cognita",
     "surveyResponses": "Survey responses at Rock in Rio 2026",
-    "cognitaEnrollments": "Enrollments managed in Cognita",
-    "thousandPlus": "k+"
+    "title": "Tingle in numbers."
   },
   "testimonials": {
-    "eyebrow": "Who trusts us",
     "title": "Partners who grow with us.",
-    "pause": "Pause",
-    "resume": "Resume",
-    "readAll": "Read all testimonials",
-    "collapse": "Collapse testimonials"
+    "region": "Partner testimonials",
+    "previous": "Previous testimonial",
+    "next": "Next testimonial",
+    "fieldEyebrow": "In the field",
+    "trustEyebrow": "Who trusts us",
+    "translated": "Translated from Portuguese."
   },
   "finalCta": {
     "title": "Ready to build something that matters?",
-    "body": "From R&D energy projects to educational platforms — let's turn your idea into something nobody forgets.",
+    "body": "From R&D energy projects to educational platforms, let's turn your idea into something nobody forgets.",
     "primaryCta": "Start conversation",
-    "responseTime": "Reply within 5 business days."
+    "responseTime": "Reply within 5 business days.",
+    "whatsapp": "Chat on WhatsApp"
   },
   "faq": {
-    "eyebrow": "Frequently asked questions",
     "title": "Direct answers about how we work.",
     "items": [
       {
@@ -198,8 +159,8 @@
         "answer": "You can share your project details through our contact page form, by e-mail (contato@tingledigital.com) or via WhatsApp (+55 21 99695-3940). We reply within 5 business days with scope, timeline and pricing."
       },
       {
-        "question": "How does Tingle work in Consulting and Utilities?",
-        "answer": "In Consulting, we support companies and organizations in management, technology, education, culture and social impact, from strategy to operations. In Utilities, we work on business development, energy efficiency, AI, IoT, hyperautomation and structuring regulated R&D projects."
+        "question": "How does Tingle work in consulting, energy and water?",
+        "answer": "In Consulting, we support companies and organizations in management, technology, education, culture and social impact, from strategy to operations. In energy and water, we work on business development, energy efficiency, AI, IoT, hyperautomation and structuring regulated R&D projects."
       },
       {
         "question": "Which Tingle products are live or published?",
@@ -212,7 +173,7 @@
     ]
   },
   "footer": {
-    "tagline": "Technology with creative soul. We build products, consult with impact and modernize utilities.",
+    "tagline": "Technology with a creative soul. We build products, consult with impact and modernize energy and water operations.",
     "columns": {
       "products": "Products",
       "services": "Services",
@@ -221,7 +182,7 @@
     "links": {
       "apps": "All applications",
       "consultoria": "Consulting",
-      "utilities": "Utilities",
+      "utilities": "Energy and water",
       "cases": "Cases",
       "sobre": "About",
       "contato": "Contact",
@@ -233,12 +194,12 @@
   "portfolio": {
     "eyebrow": "Applications and case studies",
     "title": "Technology we build. Experience that broadens what we deliver.",
-    "subtitle": "Explore our products and digital experiences, alongside projects in energy, culture and social impact.",
+    "subtitle": "First, a close look at three deliveries. Then everything in use, what we delivered at events and what is still being tested.",
     "navLabel": "Portfolio areas",
     "products": {
-      "label": "Products and platforms",
-      "title": "Software we build to be used.",
-      "description": "Our own products and platforms for clients, with the current stage of each application."
+      "label": "In use",
+      "title": "Products and platforms already in use.",
+      "description": "Our own products and platforms for clients, published or in operation."
     },
     "experiences": {
       "label": "Digital experiences",
@@ -252,14 +213,132 @@
     "culture": {
       "label": "Culture and social impact",
       "title": "Projects that bring people together and transform communities."
+    },
+    "featured": {
+      "label": "Featured work",
+      "title": "Three deliveries, from problem to result.",
+      "problem": "The problem",
+      "role": "What Tingle did",
+      "result": "The result"
+    },
+    "testing": {
+      "label": "Testing and prototypes",
+      "title": "What we are still testing.",
+      "description": "Applications in closed testing and prototypes. They are not launched products yet."
+    },
+    "serviceRole": "What Tingle did"
+  },
+  "common": {
+    "skip": "Skip to content",
+    "home": "Home",
+    "newTab": "(opens in a new tab)",
+    "discover": "Discover {name}",
+    "platforms": "Platforms",
+    "breadcrumb": "You are here",
+    "whatsapp": "Chat with Tingle Digital on WhatsApp (opens in a new tab)",
+    "showDetails": "Show details",
+    "hideDetails": "Hide details"
+  },
+  "meta": {
+    "home": {
+      "title": "Tingle Digital: software for education, energy and events",
+      "description": "We build our own software and digital projects for education, energy and major events. Explore Cognita, Eter and our work at Rock in Rio."
+    },
+    "cases": {
+      "title": "Cases and applications",
+      "description": "Explore our own products, digital experiences and projects in energy, culture and social impact. See every solution in use."
+    },
+    "consultoria": {
+      "title": "Management and technology consulting",
+      "description": "Tailored consulting in management, technology, and social and cultural projects. Request a diagnosis for your project."
+    },
+    "utilities": {
+      "title": "Energy and water: R&D, AI and IoT",
+      "description": "Regulated R&D, energy efficiency, AI, IoT and hyperautomation for energy and water. Schedule a technical conversation with our team."
+    },
+    "sobre": {
+      "title": "About: story and partners",
+      "description": "Discover Tingle Digital's journey from São Luís to Rio de Janeiro, our partners and what we build. Talk to our team."
+    },
+    "contato": {
+      "title": "Contact and quotes",
+      "description": "Send your challenge to Tingle Digital and receive a proposal with scope, timeline and price. Direct reply within 5 business days."
+    },
+    "cognita": {
+      "title": "Cognita: education and social management",
+      "description": "An education platform and ERP for social projects: students, classes, surveys and accountability. Request a demo."
+    },
+    "eter": {
+      "title": "Eter: private messenger with E2E",
+      "description": "A private messenger with the Signal Protocol, username-only sign-up and encrypted calls. Download it on the App Store or Google Play."
+    },
+    "privacidade": {
+      "title": "Privacy Policy",
+      "description": "Learn how Tingle Digital handles personal data, language, theme storage and contact forms in compliance with LGPD."
+    },
+    "obrigado": {
+      "title": "Message received",
+      "description": "We received your message. Our team replies within 5 business days."
     }
   },
-  "appFilters": {
-    "label": "Filter applications by status",
-    "todos": "All",
-    "publicados": "Published",
-    "eventos": "Delivered at events",
-    "teste": "In testing and development",
-    "count": "{count, plural, one {# application shown} other {# applications shown}}"
+  "servicePage": {
+    "cases": "View cases",
+    "allCases": "View all cases",
+    "talk": "Let's talk",
+    "casesEyebrow": "Projects and results",
+    "utilitiesCases": "Energy, water and infrastructure. Projects with real context.",
+    "consultoriaCases": "Education, sports and culture. From concept to operation.",
+    "experience": {
+      "eyebrow": "Experience that adds up",
+      "title": "Those who know the operation know where to transform it.",
+      "p1": "The experience behind Tingle brings together operations management, the digitization of customer service channels, energy efficiency and business development, built at power utilities and service companies.",
+      "p2": "That perspective connects to our work in digital products, education, culture and social impact. We combine strategy, technology and partner relationships to take projects from concept to operation.",
+      "cta": "Get to know Tingle"
+    }
+  },
+  "productPage": {
+    "sales": "Talk to sales",
+    "home": "Back to home",
+    "cases": "View cases"
+  },
+  "contactForm": {
+    "name": "Name",
+    "email": "E-mail",
+    "company": "Company (optional)",
+    "projectType": "Project type (optional)",
+    "select": "Select…",
+    "types": {
+      "produto": "Product (Cognita / Eter)",
+      "consultoria": "Consulting",
+      "utilities": "Energy and water",
+      "outro": "Other"
+    },
+    "message": "Message",
+    "placeholder": "Briefly tell us the context, the problem and the deadline, if there is one.",
+    "submit": "Send message",
+    "submitting": "Sending…",
+    "responseTime": "Reply within 5 business days.",
+    "errorSummary": "{count, plural, one {1 field needs attention:} other {# fields need attention:}}",
+    "sendError": "We could not send your message right now. Please try again in a moment or write to contato@tingledigital.com.",
+    "successEyebrow": "Received",
+    "successTitle": "Your message has arrived.",
+    "successBody": "Within 5 business days you will receive a direct reply at the e-mail provided.",
+    "errors": {
+      "nameRequired": "Enter your name.",
+      "nameShort": "Write your name with at least 2 letters.",
+      "nameLong": "Use up to 120 characters for the name.",
+      "emailRequired": "Enter your e-mail.",
+      "emailInvalid": "Check the e-mail. It should look like name@company.com.",
+      "companyLong": "Use up to 120 characters for the company.",
+      "projectTypeInvalid": "Select a project type.",
+      "messageRequired": "Write your message.",
+      "messageShort": "Tell us a little more: the message needs at least 20 characters.",
+      "messageLong": "The message is over the 4,000 character limit."
+    }
+  },
+  "appsLive": {
+    "eyebrow": "Live applications",
+    "title": "Apps and experiences already out in the world.",
+    "cta": "See all applications"
   }
 }

@@ -3,7 +3,7 @@ import type { AppEntry, AppImage } from "@/types/app";
 /**
  * Fonte única das aplicações exibidas no site.
  * A origem e a data de conferência dos números estão nos comentários de cada aplicação.
- * Imagem: só o ícone oficial de cada aplicação (512×512), para a vitrine ficar uniforme e sem telas de teste.
+ * Imagem: só o ícone oficial de cada aplicação (512×512), para a vitrine ficar uniforme
  */
 export const apps: AppEntry[] = [
   {
@@ -37,7 +37,7 @@ export const apps: AppEntry[] = [
     owner: "Produto Tingle",
     category: "Jogos",
     // Google Play com.bevoted.thecandidate (HTTP 200); iOS 1.2.2 REJECTED na ASC API (conferido 07/10/2026): não citar iOS
-    status: { kind: "publicado", label: "No Google Play", labelEn: "On Google Play" },
+    status: { kind: "publicado", label: "Beta no Google Play" },
     icon: {
       src: "/apps/icons/the-candidate.webp",
       width: 512,
@@ -112,6 +112,10 @@ export const apps: AppEntry[] = [
         label: "Google Play",
         href: "https://play.google.com/store/apps/details?id=br.org.sentinelas.sentinelas",
       },
+      {
+        label: "sentinelas.tingledigital.com",
+        href: "https://sentinelas.tingledigital.com",
+      },
     ],
   },
   {
@@ -120,13 +124,12 @@ export const apps: AppEntry[] = [
     tagline: "Da evidência à ação.",
     description:
       "Inteligência eleitoral municipal. Entenda a eleição, organize as decisões e conecte a equipe, os materiais e os compromissos.",
-    descriptionEn:
-      "Municipal electoral intelligence. Understand the election, organize the decisions, and connect the team, the materials, and the commitments.",
     owner: "Produto Tingle",
     category: "Dados e IA",
-    status: { kind: "publicado", label: "Produto Tingle", labelEn: "Tingle product" },
+    status: { kind: "publicado", label: "Produto Tingle" },
     icon: { src: "/apps/icons/votia.webp", width: 512, height: 512, alt: "Símbolo do VotIA" },
     platforms: ["Web"],
+    // https://votia.live segue 404 DEPLOYMENT_NOT_FOUND (conferido em 21/12/2026): sem link público.
     links: [],
   },
   {
@@ -135,11 +138,9 @@ export const apps: AppEntry[] = [
     tagline: "Estimar o efeito no IASC antes de ir a campo.",
     description:
       "A distribuidora descreve a iniciativa. O Prealva estima o efeito provável no IASC e aponta ajustes no plano, antes da execução.",
-    descriptionEn:
-      "The utility describes the initiative. Prealva estimates the likely IASC effect and suggests plan changes before execution.",
     owner: "Produto Tingle",
     category: "Energia",
-    status: { kind: "publicado", label: "Produto Tingle", labelEn: "Tingle product" },
+    status: { kind: "publicado", label: "Produto Tingle" },
     platforms: ["Web"],
     links: [{ label: "prealva.com.br", href: "https://prealva.com.br" }],
     icon: { src: "/apps/icons/prealva.svg", width: 512, height: 512, alt: "Símbolo do Prealva" },
@@ -150,7 +151,6 @@ export const apps: AppEntry[] = [
     tagline: "Rock in Rio 2026, Espaço Plural.",
     description:
       "Dois totens e um telão ao vivo: um quiz que entrega uma leitura pessoal no celular e uma conversa sobre relações que termina no canal 180. Feito para a Rock World com a Casa Brasil e a Educa Brasis. Além de Leitura Delas e Papo que Protege, realizamos pesquisas por meio do Cognita e desenvolvemos relatórios finais personalizados pela Tingle.",
-    descriptionEn: "Two kiosks and a live screen: a quiz that delivers a personal reading to visitors’ phones and a conversation about relationships that points to Brazil’s 180 helpline. Built for Rock World with Casa Brasil and Educa Brasis. Beyond Leitura Delas and Papo que Protege, we conducted surveys through Cognita and developed customized final reports at Tingle.",
     owner: "Para Rock World · Casa Brasil",
     category: "Experiências em eventos",
     // relatório RELATORIO.md (Rock World 2026): festival de 4 a 13/09/2026

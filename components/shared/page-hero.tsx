@@ -1,47 +1,31 @@
-import * as React from "react";
-import Link from "next/link";
+import type { ReactNode } from "react";
+import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/primitives/container";
 import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/motion/reveal";
 
 interface PageHeroProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   subtitle?: string;
   primaryCta?: { label: string; href: string };
   secondaryCta?: { label: string; href: string };
-  children?: React.ReactNode;
+  children?: ReactNode;
 }
 
-export function PageHero({
-  eyebrow,
-  title,
-  subtitle,
-  primaryCta,
-  secondaryCta,
-  children,
-}: PageHeroProps) {
+export function PageHero({ eyebrow, title, subtitle, primaryCta, secondaryCta, children }: PageHeroProps) {
   return (
-    <section className="relative pt-32 pb-16 lg:pt-40 lg:pb-20">
+    <section className="hero-arrive pt-10 pb-14 lg:pt-16 lg:pb-20">
       <Container>
         <div className="mx-auto max-w-4xl text-center">
-          <Reveal>
-            <p className="text-eyebrow mb-6" style={{ color: "var(--text-secondary)" }}>
-              {eyebrow}
-            </p>
-            <h1 className="text-display-1 text-balance" style={{ color: "var(--text)" }}>
-              {title}
-            </h1>
-          </Reveal>
+          {eyebrow && <p className="text-eyebrow mb-5">{eyebrow}</p>}
+          <h1 className="text-display-1 text-balance">{title}</h1>
           {subtitle && (
-            <Reveal delay={0.05}>
-            <p className="mt-8 mx-auto max-w-2xl text-lg sm:text-xl text-pretty leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-[var(--text-secondary)] sm:text-xl">
               {subtitle}
             </p>
-            </Reveal>
           )}
           {(primaryCta || secondaryCta) && (
-            <Reveal delay={0.1} className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               {primaryCta && (
                 <Button size="lg" asChild>
                   <Link href={primaryCta.href}>{primaryCta.label}</Link>
@@ -52,7 +36,7 @@ export function PageHero({
                   <Link href={secondaryCta.href}>{secondaryCta.label}</Link>
                 </Button>
               )}
-            </Reveal>
+            </div>
           )}
           {children}
         </div>

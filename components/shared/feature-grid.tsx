@@ -34,9 +34,9 @@ const colsMap: Record<2 | 3 | 4, string> = {
 
 export function FeatureGrid({ eyebrow, title, items, columns = 3 }: FeatureGridProps) {
   return (
-    <section className="py-24 lg:py-32" style={{ borderTop: "1px solid var(--border)", backgroundColor: "var(--bg)" }}>
+    <section className="py-16 lg:py-24" style={{ borderTop: "1px solid var(--border)", backgroundColor: "var(--bg)" }}>
       <Container>
-        <div className="max-w-3xl mx-auto text-center mb-16">
+        <div className="max-w-3xl mb-10 lg:mb-14">
           {eyebrow && <p className="text-eyebrow mb-4" style={{ color: "var(--text-secondary)" }}>{eyebrow}</p>}
           {title && <h2 className="text-display-2 text-balance" style={{ color: "var(--text)" }}>{title}</h2>}
         </div>

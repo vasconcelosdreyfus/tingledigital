@@ -51,11 +51,31 @@ export function TingleMark({ className }: { className?: string }) {
   );
 }
 
-/** Original brand, assembled once through CSS; identical markup for reduced motion. */
-export function AnimatedTingleMark({ className }: { className?: string }) {
+/** Distância de cada peça até o olho, em px: a figura se separa do fundo quando o plano inclina. */
+const LAYERS: { piece: Piece; depth: number }[] = [
+  { piece: "teal", depth: 0 },
+  { piece: "orange", depth: 14 },
+  { piece: "green", depth: 14 },
+  { piece: "pink", depth: 30 },
+];
+const PIXELS_DEPTH = 44;
+
+/** O mesmo símbolo em camadas, para a abertura da home. Precisa de um pai `mark-stage` > `mark-plane`. */
+export function TingleMarkLayers() {
+  const id = React.useId();
   return (
-    <div className="hero-mark motion-fade">
-      <TingleMark className={className} />
-    </div>
+    <>
+      {LAYERS.map(({ piece, depth }) => (
+        <svg key={piece} viewBox="0 0 470 374" className="mark-layer" style={{ "--depth": depth } as React.CSSProperties} aria-hidden focusable="false">
+          <Defs id={`${id}-${piece}`} />
+          <path d={MARK_PATHS[piece]} fill={`url(#${id}-${piece}-${piece})`} fillRule="evenodd" />
+        </svg>
+      ))}
+      <svg viewBox="0 0 470 374" className="mark-layer" style={{ "--depth": PIXELS_DEPTH } as React.CSSProperties} aria-hidden focusable="false">
+        {MARK_PIXELS.map(([x, y, w, h]) => (
+          <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} fill={PIXEL_COLOR} />
+        ))}
+      </svg>
+    </>
   );
 }

@@ -5,7 +5,7 @@ export const sobre = {
     eyebrow: "Sobre a Tingle",
     title: "Do Maranhão ao Rio. Tecnologia com alma criativa.",
     subtitle:
-      "Nascemos em 2019 em São Luís, Maranhão, com a missão de digitalizar pequenos negócios. Em 2022 mudamos pro Rio — e descobrimos o que queremos ser quando crescer.",
+      "Nascemos em 2019 em São Luís, Maranhão, com a missão de digitalizar pequenos negócios. Em 2022 mudamos para o Rio e descobrimos o que queremos ser quando crescer.",
     productStatement:
       "Somos uma startup de produto. Desenvolvemos e publicamos software próprio: o Eter, mensageiro com criptografia de ponta a ponta, e o Sentinelas da Guanabara, jogo de educação ambiental, estão na App Store e no Google Play; o The Candidate, simulador de campanha eleitoral, está no Google Play. O Cognita, nossa plataforma de gestão educacional, opera desde 2023 na Escola de Programação e Empreendedorismo de Saquarema e atende cinco organizações.",
   },
@@ -26,7 +26,7 @@ export const sobre = {
       {
         title: "Energia para Transformar",
         description:
-          "Do setor elétrico à educação, trazemos energia — literal e figurada — para transformar realidades e abrir novas possibilidades.",
+          "Do setor elétrico à educação, trazemos energia, literal e figurada, para transformar realidades e abrir novas possibilidades.",
       },
       {
         title: "Compromisso e Transparência",
@@ -46,13 +46,13 @@ export const sobre = {
     items: [
       {
         year: 2019,
-        title: "O Início — São Luís, MA",
+        title: "O Início: São Luís, MA",
         description:
           "Nasce a Tingle Digital com a missão de digitalizar pequenos negócios e levar tecnologia acessível a quem mais precisa.",
       },
       {
         year: 2022,
-        title: "Novo Propósito — Rio de Janeiro",
+        title: "Novo Propósito: Rio de Janeiro",
         description:
           "No Rio, unimos talentos e demos um propósito maior à Tingle. Conhecemos Casa Brasil, iniciamos EPES, e fechamos parcerias com QBANHO e 5EC.",
       },
@@ -60,7 +60,7 @@ export const sobre = {
         year: 2023,
         title: "EPES em Ação",
         description:
-          "Desenvolvemos Inova Talks (palestras), Breaking Code (programação), Startup Challenge (empreendedorismo) e relatórios de prestação de contas pra Casa Brasil.",
+          "Desenvolvemos Inova Talks (palestras), Breaking Code (programação), Startup Challenge (empreendedorismo) e relatórios de prestação de contas para Casa Brasil.",
       },
       {
         year: 2024,
@@ -80,17 +80,17 @@ export const sobre = {
         year: 2026,
         title: "Rock World, novos projetos e expansão do portfólio",
         description:
-          "Assinamos nosso primeiro contrato com a Rock World e entregamos Leitura Delas e Papo que Protege no Rock in Rio. Também realizamos pesquisas por meio do Cognita e desenvolvemos relatórios finais personalizados para a Rock World.\n\nO Cognita passou a gerir o Tropa do Esporte, fortalecendo a comunicação institucional e a gestão do projeto social.\n\nO portfólio cresceu com o The Candidate (no Google Play), o Eter, o Sentinelas da Guanabara, o Lineup Battle, o Vesti, o Prime Healthcare e o DreamPhi — entre lançamentos nas lojas, protótipos e produtos em teste.",
+          "Assinamos nosso primeiro contrato com a Rock World e entregamos Leitura Delas e Papo que Protege no Rock in Rio. Também realizamos pesquisas por meio do Cognita e desenvolvemos relatórios finais personalizados para a Rock World.\n\nO Cognita passou a gerir o Tropa do Esporte, fortalecendo a comunicação institucional e a gestão do projeto social.\n\nO portfólio cresceu com o The Candidate (no Google Play), o Eter, o Sentinelas da Guanabara, o Lineup Battle, o Vesti, o Prime Healthcare e o DreamPhi, entre lançamentos nas lojas, protótipos e produtos em teste.",
       },
     ],
   },
   location: {
     eyebrow: "Onde estamos",
     title: "Rio de Janeiro · Atuamos em todo o Brasil.",
-    body: "Sede em Ipanema, com projetos do Maranhão ao Amapá, do interior do Rio à Saquarema. Reuniões presenciais quando faz diferença — remote first quando entrega mais.",
+    body: "Sede em Ipanema, com projetos do Maranhão ao Amapá, do interior do Rio a Saquarema. Reuniões presenciais quando fazem diferença, trabalho remoto quando entrega mais.",
   },
   finalCta: {
     title: "Quer fazer parte dessa história?",
-    body: "Seja você uma empresa do setor elétrico, uma instituição de ensino ou um negócio em busca de transformação digital — vamos conversar.",
+    body: "Seja você uma empresa do setor elétrico, uma instituição de ensino ou um negócio em busca de transformação digital, vamos conversar.",
   },
 };

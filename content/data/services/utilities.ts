@@ -3,11 +3,11 @@ import { testimonials } from "@/content/data/testimonials";
 
 export const utilities: ServicePageData = {
   pillar: "utilities",
-  heroEyebrow: "Utilities · AI · IoT · Hyperautomation",
+  heroEyebrow: "Energia e água · AI · IoT · Hyperautomation",
   heroTitle: "Pioneirismo em P&D. Hiperautomação que entrega resultado.",
   heroSubtitle:
     "Desenvolvimento de negócios, eficiência energética e inovação para energia, água e infraestrutura. Da articulação comercial dos trocadores de calor da QBANHO à estruturação do desenho e da abordagem de projetos de P&D, conectamos conhecimento do setor e estratégia.",
-  heroCtaLabel: "Falar com utilities",
+  heroCtaLabel: "Falar com a equipe de energia",
   heroCtaHref: "/contato?servico=utilities",
   methodEyebrow: "Quatro frentes de atuação",
   methodTitle: "Da pesquisa pioneira à operação otimizada.",
@@ -16,7 +16,7 @@ export const utilities: ServicePageData = {
       number: 1,
       title: "P&D Pioneiro",
       description:
-        "IA, IoT e Blockchain pra desafios em energia, água e serviços públicos. Projetos aprovados em programas de P&D regulatórios.",
+        "IA, IoT e Blockchain para desafios em energia, água e serviços públicos. Projetos aprovados em programas de P&D regulatórios.",
     },
     {
       number: 2,
@@ -69,7 +69,7 @@ export const utilities: ServicePageData = {
     {
       title: "Blockchain Seletivo",
       description:
-        "Aplicado onde rastreabilidade auditável agrega — emissão de créditos, certificações, registros de medidor.",
+        "Aplicado onde rastreabilidade auditável agrega: emissão de créditos, certificações, registros de medidor.",
       iconName: "lock",
     },
     {
