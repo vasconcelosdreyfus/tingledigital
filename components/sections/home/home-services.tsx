@@ -27,14 +27,14 @@ export async function HomeServices() {
             <li key={key} className="border-t border-[var(--border-strong)]">
               <Link
                 href={href}
-                className="link-arrow group grid gap-x-10 gap-y-2.5 py-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_auto] lg:items-baseline lg:py-8"
+                className="link-arrow group grid gap-x-10 gap-y-2.5 py-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_17rem] lg:items-baseline lg:py-8"
               >
                 <h3 className="flex items-center gap-3.5 text-2xl font-semibold lg:text-3xl">
                   <span aria-hidden className="size-3.5 shrink-0" style={{ backgroundColor: color }} />
                   {t(`${key}.title`)}
                 </h3>
                 <p className="leading-relaxed text-pretty text-[var(--text-secondary)]">{t(`${key}.description`)}</p>
-                <span className="inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 group-hover:underline lg:min-w-56 lg:justify-end">
+                <span className="inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 group-hover:underline lg:justify-end">
                   {t(`${key}.cta`)}
                   <ArrowRight className="size-4 shrink-0" aria-hidden />
                 </span>
