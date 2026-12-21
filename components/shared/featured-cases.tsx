@@ -29,7 +29,7 @@ export async function FeaturedCases() {
     },
     epes: {
       node: <CognitaScreens alt={project("cognita.alt")} altPhone={project("cognita.altPhone")} />,
-      caption: project("cognita.caption"),
+      caption: project("cognita.captionCase"),
     },
     qbanho: {
       node: (

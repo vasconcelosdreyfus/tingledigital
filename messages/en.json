@@ -67,10 +67,11 @@
       "delivery": "Our platform brings together students, classes, attendance and accountability. Running at EPES since 2023, it connects education management with a survey engine used across different projects.",
       "metric0Label": "enrollments managed",
       "metric1Label": "responses collected by the survey engine",
-      "alt": "EPES public enrollment portal on a computer, showing the Bacaxá site and its available classes (interface in Portuguese)",
-      "caption": "EPES public enrollment portal, managed with Cognita",
+      "alt": "Attendance report in Cognita: a morning robotics class with its student list and each student’s lessons and attendance (interface in Portuguese)",
+      "caption": "Cognita dashboard with fictional demo data",
       "cta": "Discover Cognita",
-      "altPhone": "The same EPES portal on a phone"
+      "altPhone": "Attendance report on a phone: 84 students, 25 planned lessons, 377 attendances, 43 absences and 89.8% attendance in the period (interface in Portuguese)",
+      "captionCase": "Cognita dashboard with fictional demo data. This is not data from the school."
     },
     "eter": {
       "title": "Eter.",

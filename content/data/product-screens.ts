@@ -5,13 +5,13 @@ export interface ScreenImage {
 }
 
 /**
- * Telas do Cognita na home, em /cases e em /cognita.
- * Para trocar: ponha o arquivo novo em public/products e mude só este objeto.
- * A moldura tem proporção fixa e mostra a parte de cima da imagem, então o layout não muda.
- * Textos alternativos e legenda: `featuredProjects.cognita` em messages/pt.json e en.json.
+ * Telas reais do painel do Cognita rodando com dados fictícios de demonstração.
+ * `desktop` é o canto superior esquerdo da tela, em tamanho natural: a tabela inteira ficaria
+ * pequena demais para ler. A porcentagem de presença aparece na tela de celular.
+ * Para trocar: ponha o arquivo novo em public/products e mude só este objeto; a moldura é fixa.
+ * Textos alternativos e legendas: `featuredProjects.cognita` em messages/pt.json e en.json.
  */
-export const cognitaScreens: { address: string; desktop: ScreenImage; phone: ScreenImage | null } = {
-  address: "epes.cloud",
-  desktop: { src: "/products/cognita-portal-epes.webp", width: 1600, height: 1207 },
-  phone: { src: "/products/cognita-portal-epes-celular.webp", width: 480, height: 997 },
+export const cognitaScreens: { desktop: ScreenImage; phone: ScreenImage } = {
+  desktop: { src: "/products/cognita-painel-frequencia.webp", width: 1188, height: 1480 },
+  phone: { src: "/products/cognita-painel-celular.webp", width: 780, height: 1688 },
 };

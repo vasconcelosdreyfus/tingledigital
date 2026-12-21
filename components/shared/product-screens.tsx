@@ -8,7 +8,15 @@ interface Screen extends ScreenImage {
 
 const PANEL = "relative isolate aspect-[5/4] w-full overflow-hidden rounded-2xl sm:aspect-[16/11]";
 
-function Phone({ screen, className }: { screen: Screen; className?: string }) {
+function Phone({
+  screen,
+  className,
+  sizes = "(min-width: 1024px) 220px, 40vw",
+}: {
+  screen: Screen;
+  className?: string;
+  sizes?: string;
+}) {
   return (
     <div
       className={cn(
@@ -16,28 +24,27 @@ function Phone({ screen, className }: { screen: Screen; className?: string }) {
         className,
       )}
     >
-      <Image {...screen} alt={screen.alt} sizes="(min-width: 1024px) 220px, 40vw" className="h-auto w-full rounded-[0.95rem] sm:rounded-[1.35rem]" />
+      <Image {...screen} alt={screen.alt} sizes={sizes} className="h-auto w-full rounded-[0.95rem] sm:rounded-[1.35rem]" />
     </div>
   );
 }
 
-/** Tela real no navegador e, se houver, a mesma no celular. Imagens em content/data/product-screens.ts. */
+/**
+ * Painel e celular lado a lado, sem um cobrir o outro. Abaixo de 640px a tabela não seria
+ * legível, então fica só a tela de celular, grande. Imagens em content/data/product-screens.ts.
+ */
 export function CognitaScreens({ alt, altPhone }: { alt: string; altPhone: string }) {
-  const { address, desktop, phone } = cognitaScreens;
+  const { desktop, phone } = cognitaScreens;
   return (
-    <div className={PANEL} style={{ backgroundColor: "var(--brand-teal)" }}>
-      <div className="absolute top-[10%] left-[6%] w-[88%] overflow-hidden rounded-t-lg border border-[#0a0a0a]/15 bg-white sm:w-[84%]">
-        <div className="flex h-6 items-center border-b border-black/10 bg-[#f3f3f1] px-3 text-[11px] leading-none text-[#55554f] sm:h-8 sm:text-xs">
-          {address}
-        </div>
-        <Image
-          {...desktop}
-          alt={alt}
-          sizes="(min-width: 1024px) 600px, 90vw"
-          className="aspect-[4/3] w-full object-cover object-top"
-        />
+    <div className={cn(PANEL, "max-sm:aspect-[4/5]")} style={{ backgroundColor: "var(--brand-teal)" }}>
+      <div className="absolute top-[8%] left-[4%] w-[54%] overflow-hidden rounded-xl border border-[#0a0a0a]/15 bg-white max-sm:hidden">
+        <Image {...desktop} alt={alt} sizes="(min-width: 1024px) 490px, 54vw" className="h-auto w-full" />
       </div>
-      {phone && <Phone screen={{ ...phone, alt: altPhone }} className="top-[34%] right-[4%] w-[26%]" />}
+      <Phone
+        screen={{ ...phone, alt: altPhone }}
+        sizes="(min-width: 640px) 310px, 66vw"
+        className="top-[7%] left-[17%] w-[66%] sm:right-[4%] sm:left-auto sm:w-[34%]"
+      />
     </div>
   );
 }

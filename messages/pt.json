@@ -67,10 +67,11 @@
       "delivery": "Nossa plataforma reúne alunos, turmas, frequência e prestação de contas. Em operação na EPES desde 2023, conecta a gestão educacional a um motor de pesquisas usado em diferentes projetos.",
       "metric0Label": "matrículas gerenciadas",
       "metric1Label": "respostas pelo motor de pesquisas",
-      "alt": "Portal público de inscrições da EPES no computador, com o núcleo de Bacaxá e as turmas disponíveis",
-      "caption": "Portal público de inscrições da EPES, com gestão pelo Cognita",
+      "alt": "Relatório de presença no Cognita: Turma Robótica, manhã, com a lista de alunos e as colunas de aulas e presenças de cada um",
+      "caption": "Painel do Cognita com dados fictícios de demonstração",
       "cta": "Conhecer o Cognita",
-      "altPhone": "O mesmo portal da EPES no celular"
+      "altPhone": "Relatório de presença no celular: 84 alunos, 25 aulas previstas, 377 presenças, 43 faltas e 89,8% de presença no período",
+      "captionCase": "Painel do Cognita com dados fictícios de demonstração. Não são dados da escola."
     },
     "eter": {
       "title": "Eter.",
