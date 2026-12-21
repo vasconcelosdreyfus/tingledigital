@@ -41,7 +41,7 @@ export async function HomeHero() {
           </p>
           <div className="hero-arrive mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-9">
             <Button size="lg" asChild>
-              <Link href="#projetos">
+              <Link href="#projetos" data-primary-cta>
                 {t("primaryCta")}
                 <ArrowRight size={16} aria-hidden />
               </Link>

@@ -30,9 +30,10 @@ export default async function PrivacidadePage({ params }: LocaleParams) {
           ],
         },
         {
-          title: "3. Theme preference (localStorage)",
+          title: "3. Theme and measurement choice (localStorage)",
           body: [
             "Your choice between light and dark theme is stored locally in your browser through localStorage. This information stays on your device and is not transmitted to our servers.",
+            "Your answer about visit measurement (accepted or declined) is stored in the same way, with its date and the version of the notice, so we do not ask again on every page.",
           ],
         },
         {
@@ -43,9 +44,12 @@ export default async function PrivacidadePage({ params }: LocaleParams) {
           ],
         },
         {
-          title: "5. Analytics and absence of third-party ads",
+          title: "5. Google Analytics and absence of third-party ads",
           body: [
-            "When Google Analytics 4 (GA4) is enabled in the production environment, aggregated navigation metrics (such as visited pages and device type) may be collected to improve site performance and content clarity. When not enabled, no analytics script is loaded.",
+            "We use Google Analytics 4, a Google service, to learn which pages are visited and improve the site. It is only loaded if you accept the notice shown on your first visit. Until you accept, or if you decline, no data is sent to Google Analytics and no cookies from it are created.",
+            "Once accepted, Google Analytics creates cookies whose names start with _ga, used to tell one visit from another, and receives data such as pages visited, device and browser type, approximate location and interactions such as scrolling, clicks on external links and use of the contact form. We do not send it what you type in the form.",
+            "You can change your mind at any time through “Privacy preferences” in the footer. When you decline, measurement stops and the _ga cookies from this site are deleted from your browser.",
+            "Google’s advertising signals and ad personalization are turned off.",
             "We do not display third-party advertisements and do not use retargeting pixels or advertising networks on this website.",
           ],
         },
@@ -77,9 +81,10 @@ export default async function PrivacidadePage({ params }: LocaleParams) {
           ],
         },
         {
-          title: "3. Preferência de tema (localStorage)",
+          title: "3. Tema e escolha sobre medição (localStorage)",
           body: [
             "A escolha entre modo claro e modo escuro fica salva localmente no seu navegador via localStorage. Essa informação permanece apenas no seu dispositivo e não é enviada para nossos servidores.",
+            "Sua resposta sobre a medição de visitas (aceita ou recusada) fica guardada do mesmo jeito, com a data e a versão do aviso, para não perguntarmos de novo a cada página.",
           ],
         },
         {
@@ -90,9 +95,12 @@ export default async function PrivacidadePage({ params }: LocaleParams) {
           ],
         },
         {
-          title: "5. Analytics e ausência de anúncios de terceiros",
+          title: "5. Google Analytics e ausência de anúncios de terceiros",
           body: [
-            "Quando o Google Analytics 4 (GA4) estiver habilitado no ambiente de produção, métricas agregadas de navegação (como páginas acessadas e tipo de dispositivo) podem ser coletadas para melhorar o desempenho e a clareza do site. Enquanto não estiver habilitado, nenhum script de analytics é carregado.",
+            "Usamos o Google Analytics 4, um serviço do Google, para saber quais páginas são visitadas e melhorar o site. Ele só é carregado se você aceitar o aviso exibido na primeira visita. Antes do aceite, ou se você recusar, nenhum dado é enviado ao Google Analytics e nenhum cookie dele é criado.",
+            "Depois do aceite, o Google Analytics cria cookies com nome iniciado por _ga, usados para distinguir uma visita da outra, e recebe dados como páginas acessadas, tipo de dispositivo e de navegador, localização aproximada e interações como rolagem, cliques em links externos e uso do formulário de contato. Não enviamos a ele o que você escreve no formulário.",
+            "Você pode mudar de ideia quando quiser em “Preferências de privacidade”, no rodapé. Ao recusar, a medição para e os cookies _ga deste site são apagados do seu navegador.",
+            "Os sinais de publicidade e a personalização de anúncios do Google ficam desligados.",
             "Não exibimos anúncios de terceiros nem utilizamos pixels de publicidade ou redes de retargeting neste site.",
           ],
         },

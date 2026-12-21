@@ -232,6 +232,31 @@
 .press-ink:active {
   opacity: 0.72;
 }
+/* Aviso de medição: o material da barra, mais denso para o texto continuar legível. */
+.consent-card {
+  background-color: color-mix(in srgb, var(--bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 32px -12px #00000040;
+}
+.consent-card[data-visible="false"] {
+  visibility: hidden;
+}
+.consent-card[data-visible="true"] {
+  animation: hero-enter 180ms var(--ease-out) both;
+}
+/* O foco do teclado nunca para escondido atrás do cartão. */
+html:has([data-consent-banner]) {
+  scroll-padding-bottom: 14rem;
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .consent-card {
+    background-color: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
 @media (prefers-reduced-transparency: reduce) {
   .chrome-bar {
     background-color: var(--bg);
@@ -480,6 +505,9 @@
 @media (prefers-reduced-motion: reduce) {
   .faq-item::details-content {
     transition: none;
+  }
+  .consent-card[data-visible="true"] {
+    animation: fade-in 180ms var(--ease-out) both !important;
   }
   .hero-arrive {
     animation: fade-in var(--duration-fade) var(--ease-out) both;
