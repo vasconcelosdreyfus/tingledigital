@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Container } from "@/components/primitives/container";
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { validationLogos } from "@/content/data/apps";
 import { cn } from "@/lib/utils";
 
@@ -26,24 +25,20 @@ export function ValidationLogos({ eyebrow, className }: ValidationLogosProps) {
   return (
     <section
       aria-label={eyebrow}
-      className={cn("py-12 lg:py-16", className)}
+      className={cn("py-9 lg:py-12", className)}
       style={{ backgroundColor: "var(--bg)", borderTop: "1px solid var(--border)" }}
     >
       <Container>
-        <Reveal>
-          <p className="text-eyebrow text-center mb-8" style={{ color: "var(--text-secondary)" }}>
+          <p className="text-eyebrow text-center mb-6" style={{ color: "var(--text-secondary)" }}>
             {eyebrow}
           </p>
-        </Reveal>
-        <RevealGroup
-          as="ol"
-          stagger={0.08}
-          className="flex flex-wrap items-center justify-center gap-x-10 gap-y-8 sm:gap-x-14"
+        <ul
+          className="flex flex-wrap items-center justify-center gap-x-9 gap-y-6 sm:gap-x-14"
         >
           {ordered.map((logo) => {
             const featured = logo.name === FEATURED;
             return (
-              <RevealItem as="li" key={logo.name} className="flex items-center">
+              <li key={logo.name} className="flex items-center">
                 <Image
                   src={logo.src}
                   width={logo.width}
@@ -55,10 +50,10 @@ export function ValidationLogos({ eyebrow, className }: ValidationLogosProps) {
                     featured ? "h-10 sm:h-12 opacity-90 dark:opacity-100" : "h-8 sm:h-9 opacity-70 dark:opacity-80",
                   )}
                 />
-              </RevealItem>
+              </li>
             );
           })}
-        </RevealGroup>
+        </ul>
       </Container>
     </section>
   );

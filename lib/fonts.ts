@@ -1,8 +1,9 @@
 import { Inter } from "next/font/google";
 
+/** Variável com eixo óptico: em corpo grande a Inter usa o desenho próprio para títulos. */
 export const inter = Inter({
   subsets: ["latin", "latin-ext"],
   variable: "--font-inter",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800", "900"],
+  axes: ["opsz"],
 });

@@ -14,7 +14,7 @@ export const cognita: ProductPageData = {
   problemEyebrow: "O problema",
   problemTitle: "Projeto social não devia se afogar em planilha.",
   problemBody:
-    "Coordenação de projeto educacional social no Brasil normalmente se divide entre N sistemas: planilhas pra controle de aluno, WhatsApp pra família, PDF pra relatório, e-mail pra prestação de contas. Resultado: gestores que deviam estar fazendo gestão pedagógica ficam fazendo CTRL+C / CTRL+V.",
+    "Coordenação de projeto educacional social no Brasil normalmente se divide entre N sistemas: planilhas para controle de aluno, WhatsApp para família, PDF para relatório, e-mail para prestação de contas. Resultado: gestores que deviam estar fazendo gestão pedagógica ficam fazendo CTRL+C / CTRL+V.",
   // Matrículas agregadas entre os projetos, verificadas em cognita-impact.ts.
   problemStat: {
     value: `${cognitaImpactThousands.enrollments} mil+`,
@@ -22,7 +22,7 @@ export const cognita: ProductPageData = {
       "matrículas gerenciadas no Cognita, conectando alunos, turmas e equipes pedagógicas",
   },
   solutionEyebrow: "Como ajudamos",
-  solutionTitle: "Centraliza tudo. Libera o coordenador pro pedagógico.",
+  solutionTitle: "Centraliza tudo. Libera o coordenador para o pedagógico.",
   features: [
     {
       title: "Gestão completa de projetos sociais",
@@ -39,7 +39,7 @@ export const cognita: ProductPageData = {
     {
       title: "Relatórios e prestação de contas automatizados",
       description:
-        "Relatórios obrigatórios pra patrocinadores e órgãos públicos gerados com um clique. Auditoria amigável.",
+        "Relatórios obrigatórios para patrocinadores e órgãos públicos gerados com um clique. Auditoria amigável.",
       iconName: "shield",
     },
     {
@@ -51,13 +51,13 @@ export const cognita: ProductPageData = {
     {
       title: "Construída com a Casa Brasil",
       description:
-        "Não nasceu em laboratório. Nasceu em projeto rodando — EPES, em Saquarema. Cada feature foi pedida pelo terreno.",
+        "Não nasceu em laboratório. Nasceu em projeto rodando: a EPES, em Saquarema. Cada feature foi pedida pelo terreno.",
       iconName: "lightbulb",
     },
     {
       title: "Acessível a quem mais precisa",
       description:
-        "Pensada pra realidade de redes com infraestrutura variável. Funciona em hardware modesto, conexão limitada.",
+        "Pensada para realidade de redes com infraestrutura variável. Funciona em hardware modesto, conexão limitada.",
       iconName: "network",
     },
   ],

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, BookOpen, MessageCircle, Lightbulb, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";

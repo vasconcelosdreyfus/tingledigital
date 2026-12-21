@@ -1,23 +1,37 @@
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
+  gap: 12px;
 }
 
 .card {
   min-width: 0;
   display: grid;
-  row-gap: 24px;
   align-content: start;
+  row-gap: 8px;
 }
 
 @media (min-width: 768px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
   }
 
   .card {
     grid-row: span 6;
     grid-template-rows: subgrid;
+    row-gap: 24px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grid[data-columns="3"] > .card:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid[data-columns="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

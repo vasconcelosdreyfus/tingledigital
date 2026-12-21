@@ -15,7 +15,7 @@ interface MilestonesProps {
 
 export function Milestones({ eyebrow, title, items }: MilestonesProps) {
   return (
-    <section className="py-24 lg:py-32" style={{ borderTop: "1px solid var(--border)", backgroundColor: "var(--bg)" }}>
+    <section className="py-16 lg:py-24" style={{ borderTop: "1px solid var(--border)", backgroundColor: "var(--bg)" }}>
       <Container>
         <p className="text-eyebrow mb-4" style={{ color: "var(--text-secondary)" }}>{eyebrow}</p>
         <h2 className="text-display-2 mb-16 max-w-3xl text-balance" style={{ color: "var(--text)" }}>{title}</h2>

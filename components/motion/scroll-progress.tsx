@@ -17,7 +17,7 @@ export function ScrollProgress() {
       className="fixed top-0 right-0 left-0 z-[60] h-0.5 origin-left"
       style={{
         scaleX,
-        backgroundColor: "var(--brand-accent)",
+        backgroundColor: "var(--brand-red)",
       }}
     />
   );

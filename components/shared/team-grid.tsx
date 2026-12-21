@@ -21,7 +21,7 @@ export async function TeamGrid({ eyebrow, title, members }: TeamGridProps) {
   const english = (await getLocale()) === "en";
 
   return (
-    <section id="socios" className="scroll-mt-24 py-24 lg:py-32" style={{ borderTop: "1px solid var(--border)", backgroundColor: "var(--surface-elevated)" }}>
+    <section id="socios" className="scroll-mt-24 py-16 lg:py-24" style={{ borderTop: "1px solid var(--border)", backgroundColor: "var(--surface-elevated)" }}>
       <Container>
         <p className="text-eyebrow mb-4" style={{ color: "var(--text-secondary)" }}>{eyebrow}</p>
         <h2 className="text-display-2 mb-12 max-w-3xl text-balance" style={{ color: "var(--text)" }}>{title}</h2>

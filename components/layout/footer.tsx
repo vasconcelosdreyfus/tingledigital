@@ -1,7 +1,4 @@
-"use client";
-
-import * as React from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { TingleMark } from "@/components/brand/tingle-mark";
 import { Container } from "@/components/primitives/container";
@@ -14,7 +11,7 @@ export function Footer() {
     {
       title: t("columns.products"),
       items: [
-        { href: "/cases", label: t("links.apps") },
+        { href: "/cases#aplicacoes", label: t("links.apps") },
       ],
     },
     {
@@ -37,13 +34,12 @@ export function Footer() {
 
   return (
     <footer
-      className="pb-20 md:pb-0"
       style={{
         borderTop: "1px solid var(--border)",
         backgroundColor: "var(--surface-elevated)",
       }}
     >
-      <Container size="xl" className="py-20">
+      <Container size="xl" className="py-14 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[2fr_3fr]">
           <div className="space-y-4">
             <p
@@ -60,11 +56,11 @@ export function Footer() {
               {t("tagline")}
             </p>
           </div>
-          <div className="grid gap-8 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {columns.map((col) => (
               <div key={col.title}>
                 <h3
-                  className="mb-4 text-xs font-semibold uppercase tracking-[0.06em]"
+                  className="mb-4 text-sm font-semibold"
                   style={{ color: "var(--text-muted)" }}
                 >
                   {col.title}
@@ -74,7 +70,7 @@ export function Footer() {
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="press-ink text-sm"
+                        className="press-ink inline-flex min-h-6 items-center text-sm underline-offset-4 hover:underline"
                         style={{ color: "var(--text)" }}
                       >
                         {item.label}

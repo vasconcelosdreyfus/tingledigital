@@ -1,0 +1,12 @@
+/* Only prose uses these styles; headings, labels and metrics retain their alignment. */
+.page p:where([class~="leading-relaxed"], [class~="text-lg"]),
+.page div[class~="leading-relaxed"] > p {
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Sob um título central, o texto acompanha o centro. */
+.page [class~="text-center"] > p[class] {
+  text-align: center;
+  hyphens: manual;
+}

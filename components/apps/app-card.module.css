@@ -52,6 +52,16 @@
   display: grid;
   align-items: start;
   gap: 16px 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.metrics[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.metrics[data-count="2"],
+.metrics[data-count="4"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .metric {
@@ -113,8 +123,40 @@
   }
 }
 
+@media (min-width: 768px) and (max-width: 1023px) {
+  .item:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+}
+
+/* Seis colunas; quantas cada cartão ocupa vem de lib/grid-span.ts. */
 @media (min-width: 1024px) {
   .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .item {
+    grid-column: span var(--span, 2);
+  }
+  /* Cartão de linha inteira: os quatro números cabem lado a lado. */
+  .item[data-wide="true"] .metrics[data-count="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .item[data-wide="true"] .value {
+    font-size: 1.875rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .grid {
+    gap: 12px;
+  }
+  .status,
+  .tagline {
+    margin-top: 10px;
+  }
+  .metrics,
+  .platforms,
+  .actions {
+    margin-top: 18px;
   }
 }

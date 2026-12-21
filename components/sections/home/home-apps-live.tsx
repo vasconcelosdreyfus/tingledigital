@@ -1,86 +1,59 @@
-import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
 import { Container } from "@/components/primitives/container";
 import { Reveal } from "@/components/motion/reveal";
 import { StatusBadge } from "@/components/apps/status-badge";
 import { AppIcon } from "@/components/apps/app-icon";
 import { AppsLivePlane } from "@/components/sections/home/apps-live-plane";
-import { apps } from "@/content/data/apps";
+import { getApps } from "@/content/data/portfolio";
 import type { AppEntry } from "@/types/app";
+
+/** 4×2 no desktop e 2×4 no celular: sempre linhas completas. */
+const TILES = 8;
 
 function AppTile({ app }: { app: AppEntry }) {
   const metric = app.metrics?.[0];
   return (
-    <Link
-      href={app.page ?? `/cases#${app.slug}`}
-      className="app-tile group flex h-full flex-col rounded-2xl p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--status-published)]"
-    >
-      <AppIcon app={app} size={56} className="app-tile-icon w-14" decorative />
-      <h3 className="mt-5 text-lg font-semibold" style={{ color: "var(--text)" }}>
-        {app.name}
-      </h3>
-      <p
-        className="mt-1 text-sm leading-relaxed"
-        style={{ color: "var(--text-secondary)" }}
-      >
+    <Link href={app.page ?? `/cases#${app.slug}`} className="app-tile flex h-full flex-col rounded-2xl p-4 sm:p-6">
+      <AppIcon app={app} size={56} className="app-tile-icon w-11 sm:w-14" decorative />
+      <h3 className="mt-3.5 leading-tight font-semibold sm:mt-5 sm:text-lg">{app.name}</h3>
+      <p className="mt-1 text-[0.8125rem] leading-snug text-[var(--text-secondary)] sm:text-sm sm:leading-relaxed">
         {app.tagline}
       </p>
-      <StatusBadge kind={app.status.kind} label={app.status.label} labelEn={app.status.labelEn} className="mt-4" />
-      {app.highlight ? (
-        <p
-          className="mt-auto pt-5 text-sm leading-relaxed font-medium"
-          style={{ color: "var(--text)" }}
-        >
-          {app.highlight}
-        </p>
-      ) : (
-        metric && (
-          <p className="mt-auto flex items-baseline gap-2 pt-5">
-            <span
-              className="text-2xl font-semibold leading-none tracking-[-0.014em] tabular-nums"
-              style={{ color: "var(--text)" }}
-            >
-              {metric.value}
-            </span>
-            <span className="text-xs" style={{ color: "var(--text-secondary)" }}>
-              {metric.label}
-            </span>
+      {/* No celular o cartão fica no essencial; estágio e números continuam em /cases. */}
+      <div className="mt-auto hidden pt-4 sm:block">
+        <StatusBadge kind={app.status.kind} label={app.status.label} />
+        {metric && (
+          <p className="mt-4 flex items-baseline gap-2">
+            <span className="text-2xl leading-none font-semibold tracking-[-0.014em] tabular-nums">{metric.value}</span>
+            <span className="text-xs text-[var(--text-secondary)]">{metric.label}</span>
           </p>
-        )
-      )}
+        )}
+      </div>
     </Link>
   );
 }
 
-/** Uma única seção de aplicações na home: cada app aparece uma vez, representado pelo ícone oficial. */
 export async function HomeAppsLive() {
   const t = await getTranslations("appsLive");
-  // 9 cabe o Prealva logo após o VotIA e mantém a grade anterior.
-  // A vitrine em /cases mostra todas.
-  const live = apps
-    .filter((a) => a.status.kind === "publicado" || a.status.kind === "realizado")
-    .slice(0, 9);
+  const locale = (await getLocale()) as Locale;
+  const live = getApps(locale)
+    .filter((app) => app.status.kind === "publicado" || app.status.kind === "realizado")
+    .slice(0, TILES);
 
   return (
     <section
       id="produtos"
-      className="py-24 lg:py-32"
-      style={{
-        backgroundColor: "var(--surface-elevated)",
-        borderTop: "1px solid var(--border)",
-        borderBottom: "1px solid var(--border)",
-      }}
+      aria-labelledby="apps-live-title"
+      className="scroll-mt-16 overflow-x-clip border-t border-[var(--border)] py-14 lg:py-24"
     >
       <Container>
-        <Reveal className="mx-auto mb-16 max-w-2xl text-center">
-          <p className="text-eyebrow mb-4" style={{ color: "var(--text-secondary)" }}>
-            {t("eyebrow")}
-          </p>
-          <h2 className="text-display-2 text-balance" style={{ color: "var(--text)" }}>
-            {t("title")}
-          </h2>
-        </Reveal>
+        <div className="mx-auto mb-8 max-w-2xl text-center lg:mb-14">
+          <p className="text-eyebrow mb-3">{t("eyebrow")}</p>
+          <h2 id="apps-live-title" className="text-display-2 text-balance">{t("title")}</h2>
+        </div>
         <Reveal>
           <AppsLivePlane>
             {live.map((app) => (
@@ -88,19 +61,12 @@ export async function HomeAppsLive() {
             ))}
           </AppsLivePlane>
         </Reveal>
-        <Reveal className="mt-12 flex justify-center">
-          <Link
-            href="/cases"
-            className="group inline-flex items-center gap-2 text-sm font-medium hover:underline"
-            style={{ color: "var(--text)" }}
-          >
+        <p className="mt-6 text-center lg:mt-10">
+          <Link href="/cases" className="link-arrow inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline">
             {t("cta")}
-            <ArrowRight
-              className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
+            <ArrowRight className="size-4" aria-hidden />
           </Link>
-        </Reveal>
+        </p>
       </Container>
     </section>
   );

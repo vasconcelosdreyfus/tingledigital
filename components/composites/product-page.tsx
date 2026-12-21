@@ -1,15 +1,17 @@
 import * as React from "react";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/shared/page-hero";
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { StepsConnector } from "@/components/motion/steps-connector";
 import { Container } from "@/components/primitives/container";
 import { FeatureGrid, type FeatureIconName } from "@/components/shared/feature-grid";
 import { TestimonialBlock } from "@/components/shared/testimonial-block";
 import { CtaSection } from "@/components/shared/cta-section";
 import { StatusBadge } from "@/components/apps/status-badge";
-import { apps } from "@/content/data/apps";
-import { AppIcon } from "@/components/apps/app-icon";
+import type { Locale } from "@/i18n/routing";
+import { getApps } from "@/content/data/portfolio";
+import { CognitaScreens, EterScreens } from "@/components/shared/product-screens";
 import type { ProductPageData } from "@/types/product";
 
 function StepNumber({ index }: { index: number }) {
@@ -27,8 +29,13 @@ interface ProductPageProps {
   data: ProductPageData;
 }
 
-export function ProductPage({ data }: ProductPageProps) {
-  const app = apps.find((a) => a.slug === data.pillar);
+export async function ProductPage({ data }: ProductPageProps) {
+  const locale = (await getLocale()) as Locale;
+  const page = await getTranslations("productPage");
+  const quotes = await getTranslations("testimonials");
+  const screens = await getTranslations(`featuredProjects.${data.pillar}`);
+  const Screens = data.pillar === "cognita" ? CognitaScreens : EterScreens;
+  const app = getApps(locale).find((a) => a.slug === data.pillar);
   const appLinks = app?.links ?? [];
 
   return (
@@ -38,11 +45,10 @@ export function ProductPage({ data }: ProductPageProps) {
         title={data.heroTitle}
         subtitle={data.heroSubtitle}
         primaryCta={{ label: data.heroCtaLabel, href: data.heroCtaHref }}
-        secondaryCta={{ label: "Ver cases", href: "/cases" }}
+        secondaryCta={{ label: page("cases"), href: "/cases" }}
       >
         {app && (
-          <Reveal delay={0.3} className="mt-8 flex flex-col items-center gap-3">
-            <AppIcon app={app} size={80} className="mb-2 w-20" />
+          <div className="mt-8 flex flex-col items-center gap-3">
             <StatusBadge kind={app.status.kind} label={app.status.label} className="text-sm" />
             {appLinks.length > 0 && (
               <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
@@ -62,11 +68,18 @@ export function ProductPage({ data }: ProductPageProps) {
                 ))}
               </ul>
             )}
-          </Reveal>
+          </div>
         )}
       </PageHero>
 
-      <section className="py-24 lg:py-32" style={{ borderTop: "1px solid var(--border)", backgroundColor: "var(--surface-elevated)" }}>
+      <Container className="pb-16 lg:pb-24">
+        <figure className="mx-auto max-w-4xl">
+          <Screens alt={screens("alt")} altPhone={screens("altPhone")} />
+          <figcaption className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">{screens("caption")}</figcaption>
+        </figure>
+      </Container>
+
+      <section className="py-16 lg:py-24" style={{ borderTop: "1px solid var(--border)", backgroundColor: "var(--surface-elevated)" }}>
         <Container size="md">
           <p className="text-eyebrow mb-6" style={{ color: "var(--text-secondary)" }}>{data.problemEyebrow}</p>
           <h2 className="text-display-2 text-balance" style={{ color: "var(--text)" }}>{data.problemTitle}</h2>
@@ -89,9 +102,9 @@ export function ProductPage({ data }: ProductPageProps) {
         }))}
       />
 
-      <section className="py-24 lg:py-32" style={{ borderTop: "1px solid var(--border)", backgroundColor: "var(--bg)" }}>
+      <section className="py-16 lg:py-24" style={{ borderTop: "1px solid var(--border)", backgroundColor: "var(--bg)" }}>
         <Container>
-          <div className="max-w-3xl mx-auto text-center mb-16">
+          <div className="max-w-3xl mb-10 lg:mb-14">
             <p className="text-eyebrow mb-4" style={{ color: "var(--text-secondary)" }}>{data.demoEyebrow}</p>
             <h2 className="text-display-2 text-balance" style={{ color: "var(--text)" }}>{data.demoTitle}</h2>
           </div>
@@ -118,14 +131,14 @@ export function ProductPage({ data }: ProductPageProps) {
       </section>
 
       {data.testimonial && (
-        <TestimonialBlock testimonial={data.testimonial} eyebrow="Quem confia" />
+        <TestimonialBlock testimonial={data.testimonial} eyebrow={quotes("trustEyebrow")} />
       )}
 
       <CtaSection
         title={data.finalCtaTitle}
         body={data.finalCtaBody}
-        primaryCta={{ label: "Falar com vendas", href: "/contato" }}
-        secondaryCta={{ label: "Voltar para home", href: "/" }}
+        primaryCta={{ label: page("sales"), href: "/contato" }}
+        secondaryCta={{ label: page("home"), href: "/" }}
       />
     </>
   );
