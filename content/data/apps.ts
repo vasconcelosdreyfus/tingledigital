@@ -112,6 +112,10 @@ export const apps: AppEntry[] = [
         label: "Google Play",
         href: "https://play.google.com/store/apps/details?id=br.org.sentinelas.sentinelas",
       },
+      {
+        label: "sentinelas.tingledigital.com",
+        href: "https://sentinelas.tingledigital.com",
+      },
     ],
   },
   {
