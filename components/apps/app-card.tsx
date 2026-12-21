@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { AppEntry } from "@/types/app";
 import { StatusBadge } from "@/components/apps/status-badge";
 import { AppIcon } from "@/components/apps/app-icon";
+import { CardDetails } from "@/components/shared/card-details";
 import styles from "./app-card.module.css";
 
 export function AppCard({ app }: { app: AppEntry }) {
@@ -14,11 +15,11 @@ export function AppCard({ app }: { app: AppEntry }) {
   return (
     <article
       id={app.slug}
-      className={`${styles.card} scroll-mt-28 rounded-lg p-6 sm:p-8`}
+      className={`${styles.card} scroll-mt-28 rounded-2xl p-5 sm:p-7`}
       style={{ border: "1px solid var(--border)", backgroundColor: "var(--bg)" }}
     >
       <div className={styles.header} data-card-slot="header">
-        <AppIcon app={app} size={72} className="w-16 sm:w-[72px]" decorative />
+        <AppIcon app={app} size={72} className="w-12 sm:w-16" decorative />
         <h3 className="min-w-0 text-xl font-semibold text-balance" data-card-slot="title" style={{ color: "var(--text)" }}>
           {app.name}
         </h3>
@@ -34,6 +35,7 @@ export function AppCard({ app }: { app: AppEntry }) {
       <p className={`${styles.tagline} text-base font-medium text-pretty`} data-card-slot="tagline" style={{ color: "var(--text)" }}>
         {app.tagline}
       </p>
+      <CardDetails anchor={app.slug} name={app.name}>
       <p className={`${styles.description} text-sm leading-relaxed text-pretty`} data-card-slot="description" style={{ color: "var(--text-secondary)" }}>
         {app.description}
       </p>
@@ -42,7 +44,7 @@ export function AppCard({ app }: { app: AppEntry }) {
         <dl
           className={styles.metrics}
           data-card-slot="metrics"
-          style={{ gridTemplateColumns: `repeat(${metrics.length === 4 ? 2 : Math.min(metrics.length, 3)}, minmax(0, 1fr))` }}
+          data-count={metrics.length}
         >
           {metrics.map((m) => (
             <div key={m.label} className={styles.metric}>
@@ -95,6 +97,7 @@ export function AppCard({ app }: { app: AppEntry }) {
           <p className="mt-6 text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>{app.notice}</p>
         )}
       </div>
+      </CardDetails>
     </article>
   );
 }

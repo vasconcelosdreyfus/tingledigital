@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -9,6 +10,7 @@ import { FeaturedCases } from "@/components/shared/featured-cases";
 import { PageHero } from "@/components/shared/page-hero";
 import { ServiceCases } from "@/components/shared/service-cases";
 import { getPortfolio } from "@/content/data/portfolio";
+import { gridSpan } from "@/lib/grid-span";
 import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/page-locale";
 import styles from "../justified-copy.module.css";
 
@@ -39,17 +41,23 @@ export default async function CasesPage({ params }: LocaleParams) {
         id={id}
         data-portfolio-group={key}
         aria-labelledby={`${id}-title`}
-        className={`scroll-mt-16 border-t py-16 lg:py-24 ${
+        className={`scroll-mt-16 border-t py-12 lg:py-24 ${
           testing ? "border-dashed border-[var(--text-secondary)] bg-[var(--surface-elevated)]" : "border-[var(--border)]"
         }`}
       >
         <Container>
           <p className="text-eyebrow mb-3">{t(`${key}.label`)}</p>
           <h2 id={`${id}-title`} className="text-display-2 max-w-3xl text-balance">{t(`${key}.title`)}</h2>
-          <p className="mt-4 mb-10 max-w-2xl text-lg text-[var(--text-secondary)]">{t(`${key}.description`)}</p>
+          <p className="mt-4 mb-7 lg:mb-10 max-w-2xl text-lg text-[var(--text-secondary)]">{t(`${key}.description`)}</p>
           <div className={cardStyles.grid}>
-            {portfolio[key].map((app) => (
-              <div key={app.slug} className={cardStyles.item} data-app={app.slug}>
+            {portfolio[key].map((app, index, group) => (
+              <div
+                key={app.slug}
+                className={cardStyles.item}
+                style={{ "--span": gridSpan(index, group.length, key === "products") } as CSSProperties}
+                data-wide={gridSpan(index, group.length, key === "products") === 6}
+                data-app={app.slug}
+              >
                 <AppCard app={app} />
               </div>
             ))}
@@ -67,9 +75,9 @@ export default async function CasesPage({ params }: LocaleParams) {
           { label: "Cases", href: "/cases" },
         ]}
       />
-      <PageHero title={t("title")} subtitle={t("subtitle")} piece="pink">
+      <PageHero title={t("title")} subtitle={t("subtitle")}>
         <nav aria-label={t("navLabel")} className="mt-8">
-          <ul className="flex flex-wrap gap-x-6 gap-y-1">
+          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-1">
             {groups.map(({ key, id }) => (
               <li key={key}>
                 <Link href={`#${id}`} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline underline-offset-4">

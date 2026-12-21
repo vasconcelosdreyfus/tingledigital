@@ -40,19 +40,19 @@ export async function FeaturedCases() {
   };
 
   return (
-    <section id="destaques" aria-labelledby="featured-cases-title" className="scroll-mt-20 border-t border-[var(--border)] py-14 lg:py-24">
+    <section id="destaques" aria-labelledby="featured-cases-title" className="scroll-mt-20 border-t border-[var(--border)] py-10 lg:py-24">
       <Container>
         <h2 id="featured-cases-title" className="text-display-2 max-w-3xl text-balance">{t("title")}</h2>
-        <div className="mt-10 space-y-16 lg:mt-14 lg:space-y-24">
+        <div className="mt-7 space-y-12 lg:mt-14 lg:space-y-24">
           {getFeaturedCases(locale).map((entry) => (
-            <article key={entry.slug} data-featured-case={entry.slug} className="grid gap-7 lg:grid-cols-12 lg:gap-14">
+            <article key={entry.slug} data-featured-case={entry.slug} className="grid gap-5 lg:grid-cols-12 lg:gap-14">
               <figure className="lg:col-span-6">
                 {media[entry.slug].node}
                 <figcaption className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                   {media[entry.slug].caption}
                 </figcaption>
                 {entry.slug === "rock-in-rio" && (
-                  <div className="mt-6" data-rock-festivals>
+                  <div className="mt-4 lg:mt-6" data-rock-festivals>
                     <p className="mb-3 text-xs text-[var(--text-secondary)]">{project("rock.festivalsLabel")}</p>
                     <ul className="grid max-w-md grid-cols-3 items-center gap-6">
                       {festivals.map(({ name, ...logo }) => (
@@ -67,7 +67,7 @@ export async function FeaturedCases() {
               <div className="lg:col-span-6">
                 <p className="text-sm text-[var(--text-secondary)]">{entry.client}</p>
                 <h3 className="mt-2 text-2xl font-semibold text-balance sm:text-3xl">{entry.title}</h3>
-                <dl className="mt-6 space-y-4">
+                <dl className="mt-4 space-y-3 lg:mt-6 lg:space-y-4">
                   {(["problem", "role"] as const).map((field) => (
                     <div key={field}>
                       <dt className="text-sm font-semibold">{t(field)}</dt>
@@ -75,12 +75,12 @@ export async function FeaturedCases() {
                     </div>
                   ))}
                 </dl>
-                <h4 className="mt-6 border-t border-[var(--border)] pt-4 font-sans text-sm font-semibold">{t("result")}</h4>
-                <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3">
+                <h4 className="mt-4 border-t lg:mt-6 border-[var(--border)] pt-4 font-sans text-sm font-semibold">{t("result")}</h4>
+                <dl className="mt-3 grid grid-cols-3 gap-x-4 gap-y-5 sm:gap-x-6">
                   {entry.results.map((result) => (
                     <div key={result.label} className="flex flex-col gap-1">
-                      <dt className="order-2 text-sm leading-snug text-[var(--text-secondary)]">{result.label}</dt>
-                      <dd className="font-display text-2xl leading-tight font-semibold whitespace-nowrap tabular-nums sm:text-[1.75rem]">
+                      <dt className="order-2 text-xs leading-snug sm:text-sm text-[var(--text-secondary)]">{result.label}</dt>
+                      <dd className="tracking-tight text-xl leading-tight font-semibold whitespace-nowrap tabular-nums sm:text-[1.75rem]">
                         {result.value}
                       </dd>
                     </div>
