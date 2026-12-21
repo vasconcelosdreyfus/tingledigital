@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { useLocale } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { AppEntry } from "@/types/app";
 import { StatusBadge } from "@/components/apps/status-badge";
@@ -7,14 +7,14 @@ import { AppIcon } from "@/components/apps/app-icon";
 import styles from "./app-card.module.css";
 
 export function AppCard({ app }: { app: AppEntry }) {
-  const locale = useLocale();
+  const t = useTranslations("common");
   const metrics = app.metrics ?? [];
   const hasLinks = Boolean(app.page || app.links.length);
 
   return (
     <article
       id={app.slug}
-      className={`${styles.card} scroll-mt-28 rounded-2xl p-6 sm:p-8`}
+      className={`${styles.card} scroll-mt-28 rounded-lg p-6 sm:p-8`}
       style={{ border: "1px solid var(--border)", backgroundColor: "var(--bg)" }}
     >
       <div className={styles.header} data-card-slot="header">
@@ -28,14 +28,14 @@ export function AppCard({ app }: { app: AppEntry }) {
       </div>
 
       <div className={styles.status} data-card-slot="status">
-        <StatusBadge kind={app.status.kind} label={app.status.label} labelEn={app.status.labelEn} className="items-start" />
+        <StatusBadge kind={app.status.kind} label={app.status.label} className="items-start" />
       </div>
 
       <p className={`${styles.tagline} text-base font-medium text-pretty`} data-card-slot="tagline" style={{ color: "var(--text)" }}>
         {app.tagline}
       </p>
       <p className={`${styles.description} text-sm leading-relaxed text-pretty`} data-card-slot="description" style={{ color: "var(--text-secondary)" }}>
-        {locale === "en" ? app.descriptionEn ?? app.description : app.description}
+        {app.description}
       </p>
 
       {metrics.length > 0 ? (
@@ -57,7 +57,7 @@ export function AppCard({ app }: { app: AppEntry }) {
         </dl>
       ) : <div className={styles.metrics} data-card-slot="metrics" aria-hidden="true" />}
 
-      <ul className={`${styles.platforms} flex flex-wrap items-start gap-2`} data-card-slot="platforms" aria-label="Plataformas">
+      <ul className={`${styles.platforms} flex flex-wrap items-start gap-2`} data-card-slot="platforms" aria-label={t("platforms")}>
         {app.platforms.map((p) => (
           <li key={p} className="rounded-full px-3 py-1 text-xs" style={{ border: "1px solid var(--border)", color: "var(--text-secondary)" }}>
             {p}
@@ -71,7 +71,7 @@ export function AppCard({ app }: { app: AppEntry }) {
             {app.page && (
               <li>
                 <Link href={app.page} className="inline-flex items-center gap-1 rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]" style={{ color: "var(--text)" }}>
-                  Conhecer o {app.name}
+                  {t("discover", { name: app.name })}
                   {app.page.startsWith("https://") ? (
                     <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
                   ) : (
@@ -85,7 +85,7 @@ export function AppCard({ app }: { app: AppEntry }) {
                 <a href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex max-w-full items-center gap-1 rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]" style={{ color: "var(--text)" }}>
                   <span className="min-w-0 [overflow-wrap:anywhere]">{link.label}</span>
                   <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
-                  <span className="sr-only">(abre em nova aba)</span>
+                  <span className="sr-only">{t("newTab")}</span>
                 </a>
               </li>
             ))}
