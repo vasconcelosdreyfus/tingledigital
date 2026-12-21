@@ -2,7 +2,6 @@ import { Fragment } from "react";
 import { ChevronDown } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/primitives/container";
-import { Reveal } from "@/components/motion/reveal";
 
 interface FaqItem {
   question: string;
@@ -56,42 +55,30 @@ export async function HomeFaq() {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="border-t border-[var(--border)] bg-[var(--bg)] py-20 lg:py-28"
+      className="scroll-mt-16 border-t border-[var(--border)] py-14 lg:py-24"
     >
-      <Container size="md">
-        <Reveal>
-          <div className="mb-12 text-center">
-            <p className="text-eyebrow mb-4 text-[var(--text-secondary)]">
-              {t("eyebrow")}
-            </p>
-            <h2
-              id="faq-title"
-              className="text-display-2 text-balance text-[var(--text)]"
-            >
-              {t("title")}
-            </h2>
-          </div>
-
-          <div className="space-y-3">
+      <Container>
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+          <h2 id="faq-title" className="text-display-2 text-balance">
+            {t("title")}
+          </h2>
+          <div className="border-b border-[var(--border-strong)]">
             {items.map((item) => (
-              <details
-                key={item.question}
-                className="group rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] transition-colors open:border-[var(--border-strong)]"
-              >
-                <summary className="press-ink flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left text-base font-semibold text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--status-published)] [&::-webkit-details-marker]:hidden">
+              <details key={item.question} className="faq-item group border-t border-[var(--border-strong)]">
+                <summary className="press-ink flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-base font-semibold sm:text-lg [&::-webkit-details-marker]:hidden">
                   <span>{item.question}</span>
                   <ChevronDown
-                    className="h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-transform duration-150 ease-[var(--ease-out)] group-open:rotate-180 motion-reduce:transition-none"
+                    className="size-5 shrink-0 text-[var(--text-secondary)] transition-transform duration-150 ease-[var(--ease-out)] group-open:rotate-180 motion-reduce:transition-none"
                     aria-hidden="true"
                   />
                 </summary>
-                <div className="px-6 pb-5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                <div className="max-w-prose pb-6 leading-relaxed text-[var(--text-secondary)]">
                   {renderAnswerWithProductLinks(item.answer)}
                 </div>
               </details>
             ))}
           </div>
-        </Reveal>
+        </div>
       </Container>
 
       <script

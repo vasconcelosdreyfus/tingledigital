@@ -2,7 +2,6 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/primitives/container";
-import { Reveal } from "@/components/motion/reveal";
 
 const partners = [
   {
@@ -31,21 +30,17 @@ const partners = [
   },
 ];
 
-export async function HomePartners() {
+export async function Partners() {
   const t = await getTranslations("partners");
 
   return (
     <section
       id="parceiros"
       aria-labelledby="partners-title"
-      className="border-b border-[var(--border)] bg-[var(--bg)] py-20 lg:py-24"
+      className="border-t border-[var(--border)] bg-[var(--bg)] scroll-mt-16 py-16 lg:py-24"
     >
       <Container>
-        <Reveal>
-          <div className="mx-auto mb-10 max-w-2xl text-center">
-            <p className="text-eyebrow mb-4 text-[var(--text-secondary)]">
-              {t("eyebrow")}
-            </p>
+          <div className="mb-10 max-w-2xl">
             <h2
               id="partners-title"
               className="text-display-2 text-balance text-[var(--text)]"
@@ -53,7 +48,7 @@ export async function HomePartners() {
               {t("title")}
             </h2>
           </div>
-          <ul className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {partners.map((partner) => (
               <li key={partner.name}>
                 <a
@@ -88,7 +83,6 @@ export async function HomePartners() {
               </li>
             ))}
           </ul>
-        </Reveal>
       </Container>
     </section>
   );

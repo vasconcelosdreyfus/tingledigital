@@ -1,52 +1,58 @@
-import Link from "next/link";
-import { Code2, Zap, Lightbulb, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/primitives/container";
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 
 const areas = [
-  { key: "technology", icon: Code2, href: "/contato" },
-  { key: "energy", icon: Zap, href: "/utilities#qbanho" },
-  { key: "strategy", icon: Lightbulb, href: "/consultoria#circuito-musical" },
+  { key: "technology", color: "var(--brand-teal)", href: "/contato" },
+  { key: "energy", color: "var(--brand-yellow)", href: "/utilities" },
+  { key: "strategy", color: "var(--brand-red)", href: "/consultoria" },
 ] as const;
 
+/** Único bloco de serviços da home. */
 export async function HomeServices() {
   const t = await getTranslations("homeServices");
   return (
     <section
       id="atuacao"
       aria-labelledby="home-services-title"
-      className="border-t border-[var(--border)] bg-[var(--bg)] py-20 lg:py-24"
+      className="scroll-mt-16 border-t border-[var(--border)] bg-[var(--surface-elevated)] py-14 lg:py-24"
     >
       <Container>
-        <Reveal className="mx-auto mb-12 max-w-2xl text-center">
-          <p className="text-eyebrow mb-4 text-[var(--text-secondary)]">{t("eyebrow")}</p>
-          <h2 id="home-services-title" className="text-display-2 text-balance">
-            {t("title")}
-          </h2>
-        </Reveal>
-        <RevealGroup className="mx-auto grid max-w-6xl gap-5 md:grid-cols-3">
-          {areas.map(({ key, icon: Icon, href }) => (
-            <RevealItem key={key} className="h-full">
+        <h2 id="home-services-title" className="text-display-2 max-w-2xl text-balance">
+          {t("title")}
+        </h2>
+        <ul className="mt-8 border-b border-[var(--border-strong)] lg:mt-12">
+          {areas.map(({ key, color, href }) => (
+            <li key={key} className="border-t border-[var(--border-strong)]">
               <Link
                 href={href}
-                className="group flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-7 transition-colors hover:border-[var(--text-muted)] active:opacity-80"
+                className="link-arrow group grid gap-x-10 gap-y-2.5 py-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_auto] lg:items-baseline lg:py-8"
               >
-                <Icon className="mb-7 size-6 text-[var(--text-secondary)]" aria-hidden />
-                <h3 className="text-xl font-semibold">
+                <h3 className="flex items-center gap-3.5 text-2xl font-semibold lg:text-3xl">
+                  <span aria-hidden className="size-3.5 shrink-0" style={{ backgroundColor: color }} />
                   {t(`${key}.title`)}
                 </h3>
-                <p className="mt-4 leading-relaxed text-[var(--text-secondary)]">
-                  {t(`${key}.description`)}
-                </p>
-                <span className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-medium underline-offset-4 group-hover:underline">
+                <p className="leading-relaxed text-pretty text-[var(--text-secondary)]">{t(`${key}.description`)}</p>
+                <span className="inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 group-hover:underline lg:min-w-56 lg:justify-end">
                   {t(`${key}.cta`)}
-                  <ArrowRight className="size-4" aria-hidden />
+                  <ArrowRight className="size-4 shrink-0" aria-hidden />
                 </span>
               </Link>
-            </RevealItem>
+            </li>
           ))}
-        </RevealGroup>
+        </ul>
+        {/* As âncoras antigas da home (#produtos e #parceiros) caem aqui, nos links para as novas páginas. */}
+        <p className="mt-6 flex flex-col gap-x-8 gap-y-1 sm:flex-row">
+          <Link id="produtos" href="/cases" className="link-arrow inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline">
+            {t("allWork")}
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
+          <Link id="parceiros" href="/sobre#numeros" className="link-arrow inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline">
+            {t("numbers")}
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </p>
       </Container>
     </section>
   );
