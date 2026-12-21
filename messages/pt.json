@@ -103,7 +103,6 @@
       "description": "Gestão e execução de projetos de educação, cultura e impacto social. Do planejamento à operação, como no Circuito Musical das Águas.",
       "cta": "Conheça nossa consultoria"
     },
-    "allWork": "Ver todas as aplicações e projetos",
     "numbers": "Conheça nossos números e parceiros"
   },
   "partners": {
@@ -174,9 +173,7 @@
       "cases": "Cases",
       "sobre": "Sobre",
       "contato": "Contato",
-      "privacidade": "Política de Privacidade",
-      "cognita": "Cognita",
-      "eter": "Eter"
+      "privacidade": "Política de Privacidade"
     },
     "copyright": "Tingle Digital. Todos os direitos reservados."
   },
@@ -224,7 +221,9 @@
     "discover": "Conhecer o {name}",
     "platforms": "Plataformas",
     "breadcrumb": "Você está em",
-    "whatsapp": "Conversar com a Tingle Digital pelo WhatsApp (abre em nova aba)"
+    "whatsapp": "Conversar com a Tingle Digital pelo WhatsApp (abre em nova aba)",
+    "showDetails": "Ver detalhes",
+    "hideDetails": "Fechar detalhes"
   },
   "meta": {
     "home": {
@@ -292,7 +291,7 @@
     "name": "Nome",
     "email": "E-mail",
     "company": "Empresa (opcional)",
-    "projectType": "Tipo de projeto",
+    "projectType": "Tipo de projeto (opcional)",
     "select": "Selecione…",
     "types": {
       "produto": "Produto (Cognita / Eter)",
@@ -322,5 +321,10 @@
       "messageShort": "Conte um pouco mais: a mensagem precisa ter pelo menos 20 caracteres.",
       "messageLong": "A mensagem passou do limite de 4.000 caracteres."
     }
+  },
+  "appsLive": {
+    "eyebrow": "Aplicações no ar",
+    "title": "Aplicações e experiências que já saíram do papel.",
+    "cta": "Ver todas as aplicações"
   }
 }

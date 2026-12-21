@@ -34,7 +34,6 @@ export async function ServicePage({ data }: ServicePageProps) {
         eyebrow={data.heroEyebrow}
         title={data.heroTitle}
         subtitle={data.heroSubtitle}
-        piece={data.pillar === "utilities" ? "orange" : "green"}
         primaryCta={{ label: data.heroCtaLabel, href: data.heroCtaHref }}
         secondaryCta={{ label: page("cases"), href: "/cases" }}
       />

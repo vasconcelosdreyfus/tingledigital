@@ -42,12 +42,8 @@ export async function HomeServices() {
             </li>
           ))}
         </ul>
-        {/* As âncoras antigas da home (#produtos e #parceiros) caem aqui, nos links para as novas páginas. */}
-        <p className="mt-6 flex flex-col gap-x-8 gap-y-1 sm:flex-row">
-          <Link id="produtos" href="/cases" className="link-arrow inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline">
-            {t("allWork")}
-            <ArrowRight className="size-4" aria-hidden />
-          </Link>
+        {/* Números e parceiros agora moram em /sobre; a âncora antiga #parceiros cai aqui. */}
+        <p className="mt-6">
           <Link id="parceiros" href="/sobre#numeros" className="link-arrow inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline">
             {t("numbers")}
             <ArrowRight className="size-4" aria-hidden />

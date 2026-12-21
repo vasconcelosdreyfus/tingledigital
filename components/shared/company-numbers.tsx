@@ -47,7 +47,7 @@ export async function CompanyNumbers() {
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col gap-2 border-t-2 border-[var(--text)] pt-4">
               <dt className="order-2 text-sm text-[var(--text-secondary)]">{stat.label}</dt>
-              <dd className="font-display text-4xl leading-none font-semibold tabular-nums lg:text-5xl">
+              <dd className="tracking-tight text-4xl leading-none font-semibold tabular-nums lg:text-5xl">
                 <AnimatedNumber value={stat.value} locale={locale} />
               </dd>
             </div>

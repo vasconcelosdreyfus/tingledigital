@@ -35,9 +35,8 @@ export default async function SobrePage({ params }: LocaleParams) {
         eyebrow={sobre.hero.eyebrow}
         title={sobre.hero.title}
         subtitle={sobre.hero.subtitle}
-        piece="all"
       >
-        <p className="mt-5 max-w-2xl text-lg text-pretty leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+        <p className="mx-auto mt-5 max-w-2xl text-lg text-pretty leading-relaxed" style={{ color: "var(--text-secondary)" }}>
           {sobre.hero.productStatement}
         </p>
       </PageHero>

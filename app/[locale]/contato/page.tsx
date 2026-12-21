@@ -79,7 +79,7 @@ export default async function ContatoPage({
           { label: contato.breadcrumb, href: "/contato" },
         ]}
       />
-      <PageHero title={contato.hero.title} subtitle={contato.hero.subtitle} piece="teal" />
+      <PageHero title={contato.hero.title} subtitle={contato.hero.subtitle} />
 
       <section className="pb-16 lg:pb-24">
         <Container>

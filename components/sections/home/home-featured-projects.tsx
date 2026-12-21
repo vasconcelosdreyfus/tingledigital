@@ -78,7 +78,7 @@ export async function HomeFeaturedProjects() {
                           <dt className="order-2 text-sm leading-snug text-[var(--text-secondary)]">
                             {t(`${key}.metric${metric}Label`)}
                           </dt>
-                          <dd className="font-display text-[1.75rem] leading-tight font-semibold whitespace-nowrap tabular-nums">
+                          <dd className="tracking-tight text-[1.75rem] leading-tight font-semibold whitespace-nowrap tabular-nums">
                             {values[key][metric]}
                           </dd>
                         </div>

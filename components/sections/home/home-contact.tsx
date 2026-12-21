@@ -2,18 +2,16 @@ import { getTranslations } from "next-intl/server";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/primitives/container";
-import { BrandStage } from "@/components/brand/brand-shapes";
 
 export async function HomeContact() {
   const t = await getTranslations("finalCta");
   return (
-    <section id="contato" aria-labelledby="home-contact-title" className="scroll-mt-16 overflow-hidden bg-[#0a0a0a] text-white dark:bg-[var(--surface)]">
-      <Container className="relative py-16 lg:py-28">
-        <BrandStage still className="mb-8 h-16 w-auto lg:absolute lg:top-1/2 lg:right-0 lg:mb-0 lg:h-[24rem] lg:translate-x-[18%] lg:-translate-y-1/2" />
-        <div className="max-w-xl">
+    <section id="contato" aria-labelledby="home-contact-title" className="scroll-mt-16 pb-14 lg:pb-24">
+      <Container>
+        <div className="rounded-3xl bg-[#0a0a0a] px-6 py-14 text-center text-white sm:px-8 lg:px-16 lg:py-24 dark:border dark:border-[var(--border)] dark:bg-[var(--surface)]">
           <h2 id="home-contact-title" className="text-display-2 text-balance">{t("title")}</h2>
-          <p className="mt-5 text-lg text-pretty text-white/75">{t("body")}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-pretty text-white/75">{t("body")}</p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link href="/contato" className="button-feedback inline-flex h-12 items-center gap-2 rounded-md bg-white px-6 font-medium text-[#0a0a0a] hover:bg-white/90">
               {t("primaryCta")}
               <ArrowRight className="size-4" aria-hidden />

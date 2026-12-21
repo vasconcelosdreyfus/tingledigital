@@ -103,7 +103,6 @@
       "description": "Management and delivery of education, culture and social impact projects. From planning to on-site operations, as in Circuito Musical das Águas.",
       "cta": "Explore our consulting services"
     },
-    "allWork": "See all applications and projects",
     "numbers": "See our numbers and partners"
   },
   "partners": {
@@ -175,9 +174,7 @@
       "cases": "Cases",
       "sobre": "About",
       "contato": "Contact",
-      "privacidade": "Privacy Policy",
-      "cognita": "Cognita",
-      "eter": "Eter"
+      "privacidade": "Privacy Policy"
     },
     "copyright": "Tingle Digital. All rights reserved."
   },
@@ -225,7 +222,9 @@
     "discover": "Discover {name}",
     "platforms": "Platforms",
     "breadcrumb": "You are here",
-    "whatsapp": "Chat with Tingle Digital on WhatsApp (opens in a new tab)"
+    "whatsapp": "Chat with Tingle Digital on WhatsApp (opens in a new tab)",
+    "showDetails": "Show details",
+    "hideDetails": "Hide details"
   },
   "meta": {
     "home": {
@@ -293,7 +292,7 @@
     "name": "Name",
     "email": "E-mail",
     "company": "Company (optional)",
-    "projectType": "Project type",
+    "projectType": "Project type (optional)",
     "select": "Select…",
     "types": {
       "produto": "Product (Cognita / Eter)",
@@ -323,5 +322,10 @@
       "messageShort": "Tell us a little more: the message needs at least 20 characters.",
       "messageLong": "The message is over the 4,000 character limit."
     }
+  },
+  "appsLive": {
+    "eyebrow": "Live applications",
+    "title": "Apps and experiences already out in the world.",
+    "cta": "See all applications"
   }
 }

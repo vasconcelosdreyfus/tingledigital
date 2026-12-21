@@ -2,7 +2,6 @@
 
 @theme {
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-gabarito), var(--font-inter), system-ui, sans-serif;
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
@@ -67,8 +66,6 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-display);
-    font-feature-settings: normal;
     font-optical-sizing: auto;
     font-weight: 600;
     letter-spacing: var(--tracking-title);
@@ -109,24 +106,18 @@
   }
   .text-display-1 {
     font-size: clamp(2.5rem, 5.4vw, 4.75rem);
-    font-family: var(--font-display);
-    font-feature-settings: normal;
     font-weight: 600;
     line-height: var(--leading-display);
     letter-spacing: var(--tracking-display);
   }
   .text-display-2 {
     font-size: clamp(1.875rem, 3.6vw, 3rem);
-    font-family: var(--font-display);
-    font-feature-settings: normal;
     font-weight: 600;
     line-height: 1.08;
     letter-spacing: -0.02em;
   }
   .text-display-3 {
     font-size: clamp(1.375rem, 2.4vw, 2rem);
-    font-family: var(--font-display);
-    font-feature-settings: normal;
     font-weight: 600;
     line-height: 1.14;
     letter-spacing: var(--tracking-title);
@@ -151,12 +142,10 @@
   --error: #b91c1c;
   /* Borda de campo com contraste 3:1. */
   --field-border: #8a8a86;
-  /* Cores do logo, chapadas. Identidade, nunca status: o verde não significa "ok". */
+  /* Cores do logo, chapadas. Identidade, nunca status. */
   --brand-red: #e8455f;
   --brand-yellow: #fbab1c;
   --brand-teal: #0aa9ab;
-  --brand-green: #8aab3a;
-  --mark-rest: #e9e9e6;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --text-muted: #737373;
   --tracking-display: -0.022em;
@@ -169,12 +158,15 @@
   --duration-press: 100ms;
   --duration-enter: 240ms;
   --duration-fade: 180ms;
+  --material-fill: color-mix(in srgb, var(--bg) 72%, transparent);
+  --material-edge: color-mix(in srgb, #fff 62%, transparent);
 }
 .dark {
   --status-published: #93bdff;
   --status-test: #f5ba68;
   --error: #ff9b9b;
-  --mark-rest: #26262c;
+  --material-fill: color-mix(in srgb, var(--bg) 64%, transparent);
+  --material-edge: color-mix(in srgb, #fff 16%, transparent);
   --field-border: #74747e;
   --text-muted: #a0a0a8;
 }
@@ -183,13 +175,31 @@
   outline-offset: 5px;
 }
 
-/* Barra fixa sólida: nada atravessa o menu. */
+/* Floating chrome. One translucent layer; sheets underneath stay solid. */
 .chrome-bar {
-  background-color: var(--bg);
-  border-bottom: 1px solid var(--border);
+  background-color: var(--material-fill);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--material-edge);
+}
+.chrome-bar::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -16px;
+  left: 0;
+  height: 16px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg) 28%, transparent),
+    transparent
+  );
 }
 .chrome-sheet {
   background-color: var(--bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .chrome-link {
   color: color-mix(in srgb, var(--text) 88%, transparent);
@@ -220,6 +230,30 @@
 .press-ink:active {
   opacity: 0.72;
 }
+@media (prefers-reduced-transparency: reduce) {
+  .chrome-bar {
+    background-color: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .chrome-bar::after {
+    display: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .chrome-bar {
+    background-color: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    border-bottom: 1px solid var(--text);
+  }
+  .chrome-bar::after {
+    display: none;
+  }
+}
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -241,24 +275,42 @@
   transform: scale(0.97);
 }
 
-/* Abertura da home: o símbolo da marca, grande, montado uma única vez. */
-.hero-mark-stage path,
-.hero-mark-stage rect {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-@keyframes mark-piece {
+/* Abertura da home: entrada curta, e o logo em camadas que ganham profundidade com o ponteiro. */
+@keyframes hero-enter {
   from {
     opacity: 0;
-    transform: translate(var(--from-x, 0), var(--from-y, 0));
+    transform: translateY(6px);
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-mark-stage path,
-  .hero-mark-stage rect {
-    animation: mark-piece 480ms var(--ease-out) both;
-    animation-delay: calc(var(--piece) * 45ms);
+@keyframes sector-turn {
+  from {
+    opacity: 0;
+    transform: rotateX(60deg);
   }
+}
+.hero-arrive {
+  animation: hero-enter var(--duration-enter) var(--ease-out) both;
+}
+.hero-paths {
+  opacity: 0.45;
+}
+.mark-stage {
+  position: relative;
+  aspect-ratio: 470 / 374;
+  perspective: 900px;
+}
+.mark-plane {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 220ms var(--ease-out);
+}
+/* A escala compensa a perspectiva: em repouso, o logo é idêntico ao original. */
+.mark-layer {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--depth) * 1px)) scale(calc(1 - var(--depth) / 900));
 }
 
 /* Setores no título: a cor sublinha, o texto segue em tinta. */
@@ -267,6 +319,89 @@
   text-decoration-thickness: 0.11em;
   text-underline-offset: 0.12em;
   text-decoration-skip-ink: none;
+  display: inline-block;
+  transform-origin: 50% 80%;
+}
+/* O giro da antiga palavra rotativa, uma vez só, em cada setor. */
+@media (prefers-reduced-motion: no-preference) {
+  .sector {
+    animation: sector-turn 230ms var(--ease-out) both;
+    animation-delay: calc(140ms + var(--sector) * 60ms);
+  }
+}
+.hero-title {
+  perspective: 600px;
+}
+
+/* Aplicações no ar: um plano só, com profundidade, que responde ao ponteiro fino. */
+.apps-live-stage {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  perspective: 900px;
+}
+.app-tile {
+  position: relative;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  transform-style: preserve-3d;
+  transition: transform 180ms var(--ease-out);
+}
+/* A sombra fica pronta e só muda de opacidade: nada é repintado durante o movimento. */
+.app-tile::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    0 4px 8px #0000000a,
+    0 20px 36px -12px #00000033;
+  transition: opacity 180ms var(--ease-out);
+}
+.app-tile:focus-visible::before {
+  opacity: 1;
+}
+.app-tile-icon {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  transition: transform 180ms var(--ease-out);
+}
+@media (hover: none), (pointer: coarse) {
+  .app-tile:active,
+  .app-tile:active .app-tile-icon {
+    transform: translateZ(6px);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .apps-live-stage {
+    perspective: 1400px;
+  }
+  .apps-live-plane {
+    transform-style: preserve-3d;
+    transform: translateZ(112px) scale3d(0.92, 0.92, 1) rotateX(var(--tilt-x, 6deg))
+      rotateY(var(--tilt-y, 0deg));
+    transition: transform 180ms var(--ease-out);
+  }
+  .app-tile,
+  .app-tile-icon {
+    transform: translateZ(1px);
+  }
+  .app-tile:hover {
+    border-color: var(--border-strong);
+    transform: translateZ(8px);
+  }
+  .app-tile:hover::before {
+    opacity: 1;
+  }
+  .app-tile:hover .app-tile-icon,
+  .app-tile:focus-visible .app-tile-icon {
+    transform: translateZ(16px);
+  }
+  .app-tile:active .app-tile-icon {
+    transform: translateZ(9px);
+  }
 }
 
 .link-arrow svg {
@@ -275,6 +410,15 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .link-arrow:hover svg {
     transform: translateX(3px);
+  }
+}
+
+/* Cartões de /cases no celular: respiro entre os blocos do detalhe aberto. */
+@media (max-width: 767px) {
+  [data-service-case] .card-details-open {
+    display: grid;
+    gap: 1.25rem;
+    padding-top: 0.5rem;
   }
 }
 
@@ -315,9 +459,28 @@
   .faq-item::details-content {
     transition: none;
   }
+  .hero-arrive {
+    animation: fade-in var(--duration-fade) var(--ease-out) both;
+  }
+  .hero-title,
+  .mark-stage,
+  .apps-live-stage {
+    perspective: none;
+  }
+  .mark-plane,
+  .mark-layer,
+  .apps-live-plane,
+  .app-tile,
+  .app-tile-icon,
+  .app-tile:is(:hover, :active, :focus-visible) .app-tile-icon,
   .button-feedback:active,
   .pressable:active {
-    transform: none;
+    transform-style: flat;
+    transform: none !important;
+  }
+  .app-tile:active,
+  .button-feedback:active,
+  .pressable:active {
     opacity: 0.72;
   }
 }

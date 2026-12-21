@@ -1,14 +1,12 @@
 import Image from "next/image";
+import { cognitaScreens, type ScreenImage } from "@/content/data/product-screens";
 import { cn } from "@/lib/utils";
 
-interface Screen {
-  src: string;
-  width: number;
-  height: number;
+interface Screen extends ScreenImage {
   alt: string;
 }
 
-const PANEL = "relative isolate aspect-[5/4] w-full overflow-hidden rounded-xl sm:aspect-[16/11]";
+const PANEL = "relative isolate aspect-[5/4] w-full overflow-hidden rounded-2xl sm:aspect-[16/11]";
 
 function Phone({ screen, className }: { screen: Screen; className?: string }) {
   return (
@@ -23,27 +21,23 @@ function Phone({ screen, className }: { screen: Screen; className?: string }) {
   );
 }
 
-/** Portal real no navegador, com o mesmo portal no celular. */
+/** Tela real no navegador e, se houver, a mesma no celular. Imagens em content/data/product-screens.ts. */
 export function CognitaScreens({ alt, altPhone }: { alt: string; altPhone: string }) {
+  const { address, desktop, phone } = cognitaScreens;
   return (
     <div className={PANEL} style={{ backgroundColor: "var(--brand-teal)" }}>
       <div className="absolute top-[10%] left-[6%] w-[88%] overflow-hidden rounded-t-lg border border-[#0a0a0a]/15 bg-white sm:w-[84%]">
         <div className="flex h-6 items-center border-b border-black/10 bg-[#f3f3f1] px-3 text-[11px] leading-none text-[#55554f] sm:h-8 sm:text-xs">
-          epes.cloud
+          {address}
         </div>
         <Image
-          src="/products/cognita-portal-epes.webp"
-          width={1600}
-          height={1207}
+          {...desktop}
           alt={alt}
           sizes="(min-width: 1024px) 600px, 90vw"
-          className="h-auto w-full"
+          className="aspect-[4/3] w-full object-cover object-top"
         />
       </div>
-      <Phone
-        screen={{ src: "/products/cognita-portal-epes-celular.webp", width: 480, height: 997, alt: altPhone }}
-        className="top-[34%] right-[4%] w-[26%]"
-      />
+      {phone && <Phone screen={{ ...phone, alt: altPhone }} className="top-[34%] right-[4%] w-[26%]" />}
     </div>
   );
 }

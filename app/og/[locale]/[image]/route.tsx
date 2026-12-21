@@ -29,14 +29,14 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
   const { piece, title } = shareImages[key];
   const fill = (name: (typeof PIECES)[number]) => (piece === "all" || piece === name ? COLOR[name] : REST);
   const text = title[language];
-  const font = await readFile(join(process.cwd(), "assets/fonts/Gabarito-Bold.ttf"));
+  const font = await readFile(join(process.cwd(), "assets/fonts/Inter-SemiBold.ttf"));
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", backgroundColor: "#ffffff", color: "#0a0a0a", padding: "72px 80px", fontFamily: "Gabarito" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", backgroundColor: "#ffffff", color: "#0a0a0a", padding: "72px 80px", fontFamily: "Inter" }}>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%", width: 620 }}>
           <div style={{ display: "flex", fontSize: 40 }}>tingle.</div>
-          <div style={{ display: "flex", fontSize: text.length > 62 ? 56 : 68, lineHeight: 1.06, letterSpacing: "-0.02em" }}>{text}</div>
+          <div style={{ display: "flex", fontSize: text.length > 62 ? 52 : 62, lineHeight: 1.06, letterSpacing: "-0.025em" }}>{text}</div>
           <div style={{ display: "flex", fontSize: 28, color: "#6b6b6b" }}>{language === "en" ? "tingledigital.com/en" : "tingledigital.com"}</div>
         </div>
         <svg width={404} height={300} viewBox="14 24 444 330">
@@ -49,6 +49,6 @@ export async function GET(_: Request, { params }: { params: Promise<{ locale: st
         </svg>
       </div>
     ),
-    { width: 1200, height: 630, fonts: [{ name: "Gabarito", data: font, weight: 700, style: "normal" }] },
+    { width: 1200, height: 630, fonts: [{ name: "Inter", data: font, weight: 600, style: "normal" }] },
   );
 }

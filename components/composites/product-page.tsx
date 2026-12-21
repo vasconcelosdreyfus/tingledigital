@@ -44,15 +44,14 @@ export async function ProductPage({ data }: ProductPageProps) {
         eyebrow={data.heroEyebrow}
         title={data.heroTitle}
         subtitle={data.heroSubtitle}
-        piece={data.pillar === "cognita" ? "teal" : "orange"}
         primaryCta={{ label: data.heroCtaLabel, href: data.heroCtaHref }}
         secondaryCta={{ label: page("cases"), href: "/cases" }}
       >
         {app && (
-          <div className="mt-8 flex flex-col items-start gap-3">
+          <div className="mt-8 flex flex-col items-center gap-3">
             <StatusBadge kind={app.status.kind} label={app.status.label} className="text-sm" />
             {appLinks.length > 0 && (
-              <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
                 {appLinks.map((l) => (
                   <li key={l.href}>
                     <a

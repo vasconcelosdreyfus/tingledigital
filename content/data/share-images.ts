@@ -1,4 +1,4 @@
-import type { BrandPieceName } from "@/components/brand/brand-shapes";
+import type { MARK_LARGE_PATHS } from "@/components/brand/tingle-mark-data";
 import type { Locale } from "@/i18n/routing";
 
 export const SHARE_IMAGE_KEYS = [
@@ -16,7 +16,7 @@ export const SHARE_IMAGE_KEYS = [
 export type ShareImageKey = (typeof SHARE_IMAGE_KEYS)[number];
 
 interface ShareImage {
-  piece: BrandPieceName | "all";
+  piece: keyof typeof MARK_LARGE_PATHS | "all";
   title: Record<Locale, string>;
 }
 

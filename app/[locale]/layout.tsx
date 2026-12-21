@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { gabarito, inter } from "@/lib/fonts";
+import { inter } from "@/lib/fonts";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { LenisProvider } from "@/components/providers/lenis-provider";
@@ -41,10 +41,13 @@ export default async function LocaleLayout({
   return (
     <html
       lang={htmlLang(locale)}
-      className={`${inter.variable} ${gabarito.variable}`}
+      className={inter.variable}
       suppressHydrationWarning
     >
       <body className="antialiased">
+        <noscript>
+          <style>{"[data-card-details]{display:block!important}[data-card-toggle]{display:none!important}"}</style>
+        </noscript>
         <OrganizationJsonLd />
         <GoogleAnalytics />
         <NextIntlClientProvider>
