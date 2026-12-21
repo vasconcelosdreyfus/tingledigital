@@ -4,21 +4,26 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/primitives/container";
 import { Reveal } from "@/components/motion/reveal";
-import { CognitaScreens, EterScreens, PhotoPanel } from "@/components/shared/product-screens";
+import { CandidateScreens, CognitaScreens, EterScreens, PhotoPanel } from "@/components/shared/product-screens";
 import { cognitaImpactThousands } from "@/content/data/cognita-impact";
 import { apps } from "@/content/data/apps";
 import { cn } from "@/lib/utils";
 
-type ProjectKey = "cognita" | "eter" | "rock";
+type ProjectKey = "cognita" | "eter" | "candidate" | "rock";
 
-const rockMetrics = apps
-  .find((app) => app.slug === "leitura-delas")!
-  .metrics!.slice(0, 2)
-  .map((metric) => Number(metric.value.replace(/\./g, "")));
+/** Os dois primeiros números da aplicação no catálogo (fonte única em apps.ts). */
+function firstMetrics(slug: string): [number, number] {
+  const [first, second] = apps.find((app) => app.slug === slug)!.metrics!;
+  return [first!, second!].map((metric) => Number(metric.value.replace(/\./g, ""))) as [number, number];
+}
+
+const rockMetrics = firstMetrics("leitura-delas");
+const candidateMetrics = firstMetrics("the-candidate");
 
 const projects: { key: ProjectKey; href: string }[] = [
   { key: "cognita", href: "/cognita" },
   { key: "eter", href: "https://eter.social" },
+  { key: "candidate", href: "https://thecandidate.app" },
   { key: "rock", href: "/cases#leitura-delas" },
 ];
 
@@ -32,12 +37,14 @@ export async function HomeFeaturedProjects() {
       `${format.number(cognitaImpactThousands.surveyResponses)}${t("thousandPlus")}`,
     ],
     eter: [t("eter.metric0Value"), t("eter.metric1Value")],
-    rock: [format.number(rockMetrics[0]!), format.number(rockMetrics[1]!)],
+    candidate: [format.number(candidateMetrics[0]), format.number(candidateMetrics[1])],
+    rock: [format.number(rockMetrics[0]), format.number(rockMetrics[1])],
   };
 
   const media: Record<ProjectKey, ReactNode> = {
     cognita: <CognitaScreens alt={t("cognita.alt")} altPhone={t("cognita.altPhone")} />,
     eter: <EterScreens alt={t("eter.alt")} altPhone={t("eter.altPhone")} />,
+    candidate: <CandidateScreens alt={t("candidate.alt")} altPhone={t("candidate.altPhone")} />,
     rock: (
       <PhotoPanel
         src="/cases/rock-in-rio-espaco-plural.webp"

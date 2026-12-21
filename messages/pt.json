@@ -85,6 +85,17 @@
       "caption": "Telas do Eter publicadas na App Store",
       "cta": "Conhecer o Eter",
       "altPhone": "Chamada de voz cifrada no Eter"
+    },
+    "candidate": {
+      "title": "The Candidate.",
+      "lead": "Do zero ao Planalto.",
+      "delivery": "Simulador de campanha presidencial brasileira para celular. Escolha o partido, monte o plano de governo e dispute 35 dias de campanha contra 9 adversários até a apuração. Em versão beta no Google Play.",
+      "metric0Label": "dias de campanha",
+      "metric1Label": "partidos fictícios",
+      "alt": "Abertura do The Candidate, com a pergunta “Quer ser presidente?” sobre um mapa que destaca o Brasil",
+      "altPhone": "Agenda do dia no The Candidate, com três jogadas: fazer um comício, bombar nas redes e discursar na praça",
+      "caption": "Telas do The Candidate publicadas no Google Play",
+      "cta": "Conhecer o The Candidate"
     }
   },
   "homeServices": {

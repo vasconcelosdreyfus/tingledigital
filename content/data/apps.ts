@@ -37,7 +37,7 @@ export const apps: AppEntry[] = [
     owner: "Produto Tingle",
     category: "Jogos",
     // Google Play com.bevoted.thecandidate (HTTP 200); iOS 1.2.2 REJECTED na ASC API (conferido 07/10/2026): não citar iOS
-    status: { kind: "publicado", label: "No Google Play" },
+    status: { kind: "publicado", label: "Beta no Google Play" },
     icon: {
       src: "/apps/icons/the-candidate.webp",
       width: 512,

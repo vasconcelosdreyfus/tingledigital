@@ -85,6 +85,17 @@
       "caption": "Eter screens as published on the App Store",
       "cta": "Discover Eter",
       "altPhone": "An encrypted voice call in Eter"
+    },
+    "candidate": {
+      "title": "The Candidate.",
+      "lead": "From zero to the presidency.",
+      "delivery": "A Brazilian presidential campaign simulator for phones. Choose a party, build a platform and run a 35-day campaign against 9 opponents all the way to the vote count. In beta on Google Play.",
+      "metric0Label": "days on the campaign trail",
+      "metric1Label": "fictional parties",
+      "alt": "The Candidate opening screen, asking “Quer ser presidente?” (Do you want to be president?) over a map that highlights Brazil",
+      "altPhone": "Daily agenda in The Candidate with three moves: hold a rally, go viral on social media and speak in the square (interface in Portuguese)",
+      "caption": "The Candidate screens as published on Google Play",
+      "cta": "Discover The Candidate"
     }
   },
   "homeServices": {

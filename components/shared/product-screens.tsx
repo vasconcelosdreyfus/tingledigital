@@ -6,7 +6,8 @@ interface Screen extends ScreenImage {
   alt: string;
 }
 
-const PANEL = "relative isolate aspect-[5/4] w-full overflow-hidden rounded-2xl sm:aspect-[16/11]";
+const PANEL =
+  "photo-panel relative isolate aspect-[5/4] w-full overflow-hidden rounded-[var(--panel-radius)] sm:aspect-[16/11]";
 
 function Phone({
   screen,
@@ -49,40 +50,57 @@ export function CognitaScreens({ alt, altPhone }: { alt: string; altPhone: strin
   );
 }
 
-/** Telas publicadas na App Store. */
-export function EterScreens({ alt, altPhone }: { alt: string; altPhone: string }) {
+interface PhoneDuoProps {
+  color: string;
+  front: ScreenImage;
+  back: ScreenImage;
+  alt: string;
+  altPhone: string;
+  /** Telas 2:1 são mais baixas: no celular crescem para também sair pela borda de baixo. */
+  short?: boolean;
+}
+
+/** Dois celulares em alturas diferentes, com telas publicadas nas lojas. */
+function PhoneDuo({ color, front, back, alt, altPhone, short = false }: PhoneDuoProps) {
   return (
-    <div className={PANEL} style={{ backgroundColor: "var(--brand-yellow)" }}>
-      <Phone
-        screen={{ src: "/products/eter-conversa.webp", width: 640, height: 1385, alt }}
-        className="top-[9%] left-[13%] w-[36%]"
-      />
-      <Phone
-        screen={{ src: "/products/eter-chamada.webp", width: 640, height: 1385, alt: altPhone }}
-        className="top-[24%] right-[13%] w-[32%]"
-      />
+    <div className={PANEL} style={{ backgroundColor: color }}>
+      <Phone screen={{ ...front, alt }} className={cn("top-[9%] left-[13%] w-[36%]", short && "max-sm:left-[9%] max-sm:w-[42%]")} />
+      <Phone screen={{ ...back, alt: altPhone }} className={cn("top-[24%] right-[13%] w-[32%]", short && "max-sm:right-[9%] max-sm:w-[35%]")} />
     </div>
   );
 }
 
-/** Foto real deslocada sobre a cor da marca. */
-export function PhotoPanel({
-  src,
-  width,
-  height,
-  alt,
-  color,
-}: Screen & { color: string }) {
+/** Telas publicadas na App Store. */
+export function EterScreens(props: { alt: string; altPhone: string }) {
   return (
-    <div className={PANEL} style={{ backgroundColor: color }}>
-      <Image
-        src={src}
-        width={width}
-        height={height}
-        alt={alt}
-        sizes="(min-width: 1024px) 660px, 100vw"
-        className="absolute top-0 right-0 h-[91%] w-[94%] rounded-bl-xl object-cover"
-      />
+    <PhoneDuo
+      color="var(--brand-yellow)"
+      front={{ src: "/products/eter-conversa.webp", width: 640, height: 1385 }}
+      back={{ src: "/products/eter-chamada.webp", width: 640, height: 1385 }}
+      {...props}
+    />
+  );
+}
+
+/** Telas publicadas no Google Play (com.bevoted.thecandidate), sem edição. */
+export function CandidateScreens(props: { alt: string; altPhone: string }) {
+  return (
+    <PhoneDuo
+      short
+      color="var(--candidate-blue)"
+      front={{ src: "/products/the-candidate-abertura.webp", width: 720, height: 1440 }}
+      back={{ src: "/products/the-candidate-agenda.webp", width: 720, height: 1440 }}
+      {...props}
+    />
+  );
+}
+
+/** Foto real centralizada: margem igual nos quatro lados e raio interno = externo - margem. */
+export function PhotoPanel({ alt, color, ...photo }: Screen & { color: string }) {
+  return (
+    // Mesma proporção em todos os tamanhos: no celular, um quadro mais alto cortaria o letreiro.
+    <div className={cn(PANEL, "aspect-[16/11]")} style={{ backgroundColor: color }}>
+      <Image {...photo} alt={alt} sizes="(min-width: 1024px) 660px, 100vw" className="photo-panel-image absolute object-cover" />
     </div>
   );
 }

@@ -146,6 +146,8 @@
   --brand-red: #e8455f;
   --brand-yellow: #fbab1c;
   --brand-teal: #0aa9ab;
+  /* Azul do The Candidate, tirado das telas do jogo. */
+  --candidate-blue: #17508a;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --text-muted: #737373;
   --tracking-display: -0.022em;
@@ -403,6 +405,25 @@
   .app-tile:active .app-tile-icon {
     transform: translateZ(9px);
   }
+}
+
+/* Moldura das telas e fotos. A margem acompanha a largura do quadro (menor no celular). */
+.photo-panel {
+  --panel-radius: 1.25rem;
+  container-type: inline-size;
+}
+@media (min-width: 640px) {
+  .photo-panel {
+    --panel-radius: 1.75rem;
+  }
+}
+.photo-panel-image {
+  --panel-margin: 2.8cqw;
+  inset: var(--panel-margin);
+  width: calc(100% - 2 * var(--panel-margin));
+  height: calc(100% - 2 * var(--panel-margin));
+  max-width: none;
+  border-radius: calc(var(--panel-radius) - var(--panel-margin));
 }
 
 .link-arrow svg {

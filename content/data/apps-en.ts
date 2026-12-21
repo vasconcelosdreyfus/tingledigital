@@ -31,7 +31,7 @@ const translations: Record<string, AppTranslation> = {
       "A Brazilian presidential campaign simulator for phones: choose a party, build a platform and run a 35-day campaign against 9 opponents all the way to the vote count.",
     owner: "Tingle product",
     category: "Games",
-    status: "On Google Play",
+    status: "Beta on Google Play",
     metrics: ["days on the campaign trail", "political parties", "opponents"],
     iconAlt: "The Candidate icon",
   },
