@@ -8,7 +8,7 @@ import { LeadConversionTracker } from "@/components/seo/lead-conversion-tracker"
 import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/page-locale";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
-  return pageMetadata(await resolveLocale(params), "obrigado", "/obrigado", { index: false, follow: false });
+  return pageMetadata(await resolveLocale(params), "obrigado", "/obrigado", { robots: { index: false, follow: false } });
 }
 
 export default async function ObrigadoPage({ params }: LocaleParams) {

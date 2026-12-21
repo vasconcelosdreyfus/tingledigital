@@ -11,8 +11,6 @@ export function Footer() {
     {
       title: t("columns.products"),
       items: [
-        { href: "/cognita", label: t("links.cognita") },
-        { href: "/eter", label: t("links.eter") },
         { href: "/cases#aplicacoes", label: t("links.apps") },
       ],
     },

@@ -129,7 +129,8 @@ export const apps: AppEntry[] = [
     status: { kind: "publicado", label: "Produto Tingle" },
     icon: { src: "/apps/icons/votia.webp", width: 512, height: 512, alt: "Símbolo do VotIA" },
     platforms: ["Web"],
-    links: [{ label: "votia.live", href: "https://votia.live" }],
+    // https://votia.live segue 404 DEPLOYMENT_NOT_FOUND (conferido em 21/12/2026): sem link público.
+    links: [],
   },
   {
     slug: "prealva",

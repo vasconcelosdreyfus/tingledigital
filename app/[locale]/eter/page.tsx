@@ -7,7 +7,10 @@ import { eterEn } from "@/content/data/products/eter-en";
 import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/page-locale";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
-  return pageMetadata(await resolveLocale(params), "eter", "/eter");
+  return pageMetadata(await resolveLocale(params), "eter", "/eter", {
+    // O Eter tem site próprio, que é o endereço oficial para os buscadores.
+    officialUrl: "https://eter.social",
+  });
 }
 
 export default async function EterPage({ params }: LocaleParams) {

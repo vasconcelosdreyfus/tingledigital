@@ -35,6 +35,8 @@ interface BuildMetadataOptions {
   /** Imagem de compartilhamento própria da página (app/og). */
   image: ShareImageKey;
   absoluteTitle?: boolean;
+  /** Endereço oficial em outro domínio: vira o canonical e dispensa hreflang. */
+  officialUrl?: string;
   robots?: Metadata["robots"];
 }
 
@@ -45,10 +47,11 @@ export function buildPageMetadata({
   locale,
   image,
   absoluteTitle = false,
+  officialUrl,
   robots,
 }: BuildMetadataOptions): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} · ${SITE_NAME}`;
-  const url = localizedUrl(path, locale);
+  const url = officialUrl ?? localizedUrl(path, locale);
   const images = [
     { url: `/og/${locale}/${image}.png`, width: 1200, height: 630, alt: fullTitle },
   ];
@@ -56,7 +59,9 @@ export function buildPageMetadata({
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: url, languages: languageAlternates(path) },
+    alternates: officialUrl
+      ? { canonical: officialUrl }
+      : { canonical: url, languages: languageAlternates(path) },
     ...(robots ? { robots } : {}),
     openGraph: {
       title: fullTitle,

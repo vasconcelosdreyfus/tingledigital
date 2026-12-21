@@ -21,7 +21,7 @@ export async function pageMetadata(
   locale: Locale,
   page: ShareImageKey | "obrigado",
   path: string,
-  robots?: Metadata["robots"],
+  options: Pick<Parameters<typeof buildPageMetadata>[0], "robots" | "officialUrl"> = {},
 ): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: `meta.${page}` });
   return buildPageMetadata({
@@ -31,6 +31,6 @@ export async function pageMetadata(
     locale,
     image: page === "obrigado" ? "contato" : page,
     absoluteTitle: page === "home",
-    robots,
+    ...options,
   });
 }

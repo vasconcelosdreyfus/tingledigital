@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { languageAlternates, localizedUrl } from "@/lib/social-metadata";
 
+// /eter fica fora: o canonical dela é https://eter.social.
 const ROUTES = [
   { path: "/", priority: 1.0, changeFrequency: "weekly" as const },
   { path: "/cases", priority: 0.9, changeFrequency: "weekly" as const },
@@ -10,7 +11,6 @@ const ROUTES = [
   { path: "/sobre", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/contato", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/cognita", priority: 0.8, changeFrequency: "monthly" as const },
-  { path: "/eter", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/privacidade", priority: 0.4, changeFrequency: "yearly" as const },
 ];
 
