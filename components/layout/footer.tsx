@@ -1,5 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
+import { PrivacyPreferencesButton } from "@/components/analytics/privacy-preferences-button";
 import { TingleMark } from "@/components/brand/tingle-mark";
 import { Container } from "@/components/primitives/container";
 
@@ -108,6 +109,7 @@ export function Footer() {
           <p>
             © {year} {t("copyright")}
           </p>
+          <PrivacyPreferencesButton />
           <p>CNPJ 33.486.049/0001-55 · contato@tingledigital.com</p>
         </div>
       </Container>

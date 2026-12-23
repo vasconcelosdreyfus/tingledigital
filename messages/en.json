@@ -340,5 +340,15 @@
     "eyebrow": "Live applications",
     "title": "Apps and experiences already out in the world.",
     "cta": "See all applications"
+  },
+  "consent": {
+    "title": "May we count your visit?",
+    "body": "We use Google Analytics to learn which pages are useful. We only measure if you accept.",
+    "privacy": "Privacy",
+    "accept": "Accept",
+    "deny": "Decline",
+    "preferences": "Privacy preferences",
+    "currentGranted": "Current choice: measurement accepted.",
+    "currentDenied": "Current choice: measurement declined."
   }
 }

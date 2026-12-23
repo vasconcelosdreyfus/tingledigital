@@ -339,5 +339,15 @@
     "eyebrow": "Aplicações no ar",
     "title": "Aplicações e experiências que já saíram do papel.",
     "cta": "Ver todas as aplicações"
+  },
+  "consent": {
+    "title": "Podemos contar sua visita?",
+    "body": "Usamos o Google Analytics para saber quais páginas são úteis. Só medimos se você aceitar.",
+    "privacy": "Privacidade",
+    "accept": "Aceitar",
+    "deny": "Recusar",
+    "preferences": "Preferências de privacidade",
+    "currentGranted": "Escolha atual: medição aceita.",
+    "currentDenied": "Escolha atual: medição recusada."
   }
 }
