@@ -29,6 +29,10 @@ export function Footer() {
         { href: "/sobre", label: t("links.sobre") },
         { href: "/contato", label: t("links.contato") },
         { href: "/privacidade", label: t("links.privacidade") },
+        {
+          href: "https://www.linkedin.com/company/tingledigitalltda",
+          label: t("links.linkedin"),
+        },
       ],
     },
   ];
@@ -69,13 +73,25 @@ export function Footer() {
                 <ul className="space-y-3">
                   {col.items.map((item) => (
                     <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        className="press-ink inline-flex min-h-6 items-center text-sm underline-offset-4 hover:underline"
-                        style={{ color: "var(--text)" }}
-                      >
-                        {item.label}
-                      </Link>
+                      {item.href.startsWith("https://") ? (
+                        <a
+                          href={item.href}
+                          className="press-ink inline-flex min-h-6 items-center text-sm underline-offset-4 hover:underline"
+                          style={{ color: "var(--text)" }}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {item.label}
+                        </a>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          className="press-ink inline-flex min-h-6 items-center text-sm underline-offset-4 hover:underline"
+                          style={{ color: "var(--text)" }}
+                        >
+                          {item.label}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>
