@@ -20,7 +20,7 @@ export default async function PrivacidadePage({ params }: LocaleParams) {
         {
           title: "1. Data Controller",
           body: [
-            "This Privacy Policy describes how Tingle Digital LTDA (CNPJ 33.486.049/0001-55), headquartered at Rua Visconde de Pirajá, 414, Suite 718, Ipanema, Rio de Janeiro/RJ, 22410-002, Brazil, processes personal data on the website https://tingledigital.com in compliance with the Brazilian General Data Protection Law (LGPD, Law No. 13.709/2018).",
+            "This Privacy Policy describes how TINGLEDIGITAL SERVICOS LTDA (CNPJ 33.486.049/0001-55), headquartered at Rua Visconde de Pirajá, 414, Suite 718, Ipanema, Rio de Janeiro/RJ, 22410-002, Brazil, processes personal data on the website https://tingledigital.com in compliance with the Brazilian General Data Protection Law (LGPD, Law No. 13.709/2018).",
           ],
         },
         {
@@ -71,7 +71,7 @@ export default async function PrivacidadePage({ params }: LocaleParams) {
         {
           title: "1. Controlador dos dados",
           body: [
-            "Esta Política de Privacidade explica como a Tingle Digital LTDA (CNPJ 33.486.049/0001-55), com sede na Rua Visconde de Pirajá, 414, Sala 718, Ipanema, Rio de Janeiro/RJ, CEP 22410-002, realiza o tratamento de dados pessoais no site https://tingledigital.com, em conformidade com a Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº 13.709/2018).",
+            "Esta Política de Privacidade explica como a TINGLEDIGITAL SERVICOS LTDA (CNPJ 33.486.049/0001-55), com sede na Rua Visconde de Pirajá, 414, Sala 718, Ipanema, Rio de Janeiro/RJ, CEP 22410-002, realiza o tratamento de dados pessoais no site https://tingledigital.com, em conformidade com a Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº 13.709/2018).",
           ],
         },
         {
@@ -135,8 +135,8 @@ export default async function PrivacidadePage({ params }: LocaleParams) {
         title={english ? "Privacy Policy" : "Política de Privacidade"}
         subtitle={
           english
-            ? "Clear rules on how Tingle Digital LTDA collects, uses and protects your information."
-            : "Transparência sobre como a Tingle Digital LTDA coleta, utiliza e protege as suas informações."
+            ? "Clear rules on how TINGLEDIGITAL SERVICOS LTDA collects, uses and protects your information."
+            : "Transparência sobre como a TINGLEDIGITAL SERVICOS LTDA coleta, utiliza e protege as suas informações."
         }
       />
 
@@ -149,7 +149,7 @@ export default async function PrivacidadePage({ params }: LocaleParams) {
       >
         <Container size="md">
           <div className="mb-10 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 text-sm leading-relaxed text-[var(--text-secondary)]">
-            <p className="font-semibold text-[var(--text)]">Tingle Digital LTDA</p>
+            <p className="font-semibold text-[var(--text)]">TINGLEDIGITAL SERVICOS LTDA</p>
             <p className="mt-1">CNPJ: 33.486.049/0001-55</p>
             <p className="mt-1">
               {english
@@ -167,8 +167,8 @@ export default async function PrivacidadePage({ params }: LocaleParams) {
             </p>
             <p className="mt-3 text-xs text-[var(--text-muted)]">
               {english
-                ? "Last updated: December 21, 2026."
-                : "Última atualização: 21 de dezembro de 2026."}
+                ? "Last updated: December 23, 2026."
+                : "Última atualização: 23 de dezembro de 2026."}
             </p>
           </div>
 
