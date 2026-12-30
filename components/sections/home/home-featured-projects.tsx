@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/primitives/container";
 import { Reveal } from "@/components/motion/reveal";
@@ -30,6 +30,7 @@ const projects: { key: ProjectKey; href: string }[] = [
 export async function HomeFeaturedProjects() {
   const t = await getTranslations("featuredProjects");
   const format = await getFormatter();
+  const locale = await getLocale();
 
   const values: Record<ProjectKey, [string, string]> = {
     cognita: [
@@ -44,7 +45,7 @@ export async function HomeFeaturedProjects() {
   const media: Record<ProjectKey, ReactNode> = {
     cognita: <CognitaScreens alt={t("cognita.alt")} altPhone={t("cognita.altPhone")} />,
     eter: <EterScreens alt={t("eter.alt")} altPhone={t("eter.altPhone")} />,
-    candidate: <CandidateScreens alt={t("candidate.alt")} altPhone={t("candidate.altPhone")} />,
+    candidate: <CandidateScreens locale={locale} alt={t("candidate.alt")} altPhone={t("candidate.altPhone")} />,
     rock: (
       <PhotoPanel
         src="/cases/rock-in-rio-espaco-plural.webp"

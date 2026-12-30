@@ -82,14 +82,14 @@ export function EterScreens(props: { alt: string; altPhone: string }) {
   );
 }
 
-/** Telas publicadas no Google Play (com.bevoted.thecandidate), sem edição. */
-export function CandidateScreens(props: { alt: string; altPhone: string }) {
+export function CandidateScreens({ locale, ...props }: { locale: string; alt: string; altPhone: string }) {
+  const directory = locale === "en" ? "en" : "pt-BR";
   return (
     <PhoneDuo
       short
       color="var(--candidate-blue)"
-      front={{ src: "/products/the-candidate-abertura.webp", width: 720, height: 1440 }}
-      back={{ src: "/products/the-candidate-agenda.webp", width: 720, height: 1440 }}
+      front={{ src: `/products/${directory}/the-candidate-abertura-v20261230.webp`, width: 720, height: 1440 }}
+      back={{ src: `/products/${directory}/the-candidate-agenda-v20261230.webp`, width: 720, height: 1440 }}
       {...props}
     />
   );
