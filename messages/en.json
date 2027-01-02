@@ -319,6 +319,7 @@
     "submitting": "Sending…",
     "responseTime": "Reply within 5 business days.",
     "errorSummary": "{count, plural, one {1 field needs attention:} other {# fields need attention:}}",
+    "sendUnconfirmed": "We couldn’t confirm whether your message was sent. It may have gone through. Please wait before trying again to avoid sending it twice.",
     "sendError": "We could not send your message right now. Please try again in a moment or write to contato@tingledigital.com.",
     "successEyebrow": "Received",
     "successTitle": "Your message has arrived.",

@@ -318,6 +318,7 @@
     "submitting": "Enviando…",
     "responseTime": "Resposta em até 5 dias úteis.",
     "errorSummary": "{count, plural, one {Falta corrigir 1 campo:} other {Falta corrigir # campos:}}",
+    "sendUnconfirmed": "Não foi possível confirmar o envio. Sua mensagem pode ter sido enviada. Para evitar duplicidade, aguarde antes de tentar de novo.",
     "sendError": "Não foi possível enviar agora. Tente de novo em instantes ou escreva para contato@tingledigital.com.",
     "successEyebrow": "Recebida",
     "successTitle": "Sua mensagem chegou.",

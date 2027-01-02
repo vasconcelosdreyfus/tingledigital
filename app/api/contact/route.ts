@@ -29,21 +29,20 @@ export async function POST(request: Request) {
   }
 
   try {
-    await sendContactEmail({
+    const result = await sendContactEmail({
       name: parsed.data.name,
       email: parsed.data.email,
       company: parsed.data.company || undefined,
       projectType: parsed.data.projectType,
       message: parsed.data.message,
     });
-  } catch (e) {
-    const message = e instanceof Error ? e.message : "Erro ao enviar email.";
-    console.error("[contact] send failed:", message);
-    return NextResponse.json(
-      { error: "Não foi possível enviar agora. Tente novamente em instantes." },
-      { status: 500 }
-    );
+    if (result === "sent") return NextResponse.json({ ok: true });
+    if (result === "rejected") {
+      return NextResponse.json({ error: "rejected" }, { status: 502 });
+    }
+  } catch {
+    console.error("[contact] Resend unexpected_error");
   }
 
-  return NextResponse.json({ ok: true }, { status: 200 });
+  return NextResponse.json({ error: "unconfirmed" }, { status: 503 });
 }

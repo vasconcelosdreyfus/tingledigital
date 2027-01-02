@@ -1,5 +1,5 @@
 import "server-only";
-import { Resend } from "resend";
+import { Resend, type ErrorResponse } from "resend";
 
 const apiKey = process.env.RESEND_API_KEY;
 
@@ -23,11 +23,40 @@ export interface ContactEmailPayload {
   message: string;
 }
 
-export async function sendContactEmail(payload: ContactEmailPayload) {
+// O SDK repassa o JSON do provedor sem validar os campos em tempo de execução.
+const knownErrors = new Set<ErrorResponse["name"]>([
+  "invalid_idempotency_key",
+  "validation_error",
+  "missing_api_key",
+  "restricted_api_key",
+  "invalid_api_key",
+  "not_found",
+  "method_not_allowed",
+  "invalid_idempotent_request",
+  "concurrent_idempotent_requests",
+  "invalid_attachment",
+  "invalid_from_address",
+  "invalid_access",
+  "invalid_parameter",
+  "invalid_region",
+  "missing_required_field",
+  "monthly_quota_exceeded",
+  "daily_quota_exceeded",
+  "rate_limit_exceeded",
+  "security_error",
+  "application_error",
+  "internal_server_error",
+]);
+
+export async function sendContactEmail(
+  payload: ContactEmailPayload,
+): Promise<"sent" | "rejected" | "unconfirmed"> {
   if (!resend) {
-    throw new Error("Resend is not configured (missing RESEND_API_KEY).");
+    return "rejected";
   }
-  return resend.emails.send({
+  // O SDK 6.12.4 encaminha as opções ao fetch, mas só tipa um subconjunto delas.
+  const options = { headers: {}, signal: AbortSignal.timeout(8_000) };
+  const { data, error } = await resend.emails.send({
     from: `Tingle Site <${CONTACT_FROM_EMAIL}>`,
     to: [CONTACT_TO_EMAIL],
     replyTo: payload.email,
@@ -43,5 +72,14 @@ export async function sendContactEmail(payload: ContactEmailPayload) {
     ]
       .filter(Boolean)
       .join("\n"),
-  });
+  }, options);
+
+  if (error) {
+    const name = knownErrors.has(error.name) ? error.name : "unknown";
+    const code = typeof error.statusCode === "number" ? error.statusCode : null;
+    console.error("[contact] Resend", name, code);
+    // Sem resposta, com timeout ou erro interno, o envio pode ter sido aceito.
+    return code && code >= 400 && code < 500 && code !== 408 ? "rejected" : "unconfirmed";
+  }
+  return data?.id ? "sent" : "unconfirmed";
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { CircleCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useForm, type FieldError, type Resolver } from "react-hook-form";
 import { standardSchemaResolver } from "@hookform/resolvers/standard-schema";
@@ -19,7 +20,7 @@ const projectTypes = ["produto", "consultoria", "utilities", "outro"] as const;
 /** Ordem da tela, para o resumo de erros seguir a leitura. */
 const FIELDS = ["name", "email", "company", "projectType", "message"] as const;
 
-type SubmitState = "idle" | "submitting" | "success" | "error";
+type SubmitState = "idle" | "submitting" | "success" | "error" | "unconfirmed";
 
 function errorKey(error: FieldError | undefined): ContactErrorKey | undefined {
   return CONTACT_ERROR_KEYS.find((key) => key === error?.message);
@@ -40,6 +41,7 @@ export function ContactForm({
     formState: { errors, submitCount },
     reset,
   } = useForm<ContactInput>({
+    mode: "onTouched",
     resolver: standardSchemaResolver(contactSchema) as Resolver<ContactInput>,
     defaultValues: {
       name: "",
@@ -58,16 +60,20 @@ export function ContactForm({
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
+        signal: AbortSignal.timeout(12_000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const result = await res.json();
+      if (!res.ok || result?.ok !== true) {
+        setState(result?.error === "rejected" || res.status === 400 ? "error" : "unconfirmed");
+        return;
+      }
       setState("success");
       reset();
       router.push("/obrigado");
-    } catch (e) {
-      console.error("[contact] submit failed", e);
-      setState("error");
+    } catch {
+      setState("unconfirmed");
     }
   };
 
@@ -92,8 +98,11 @@ export function ContactForm({
 
   if (state === "success") {
     return (
-      <div role="status" className="border-t-2 border-[var(--text)] bg-[var(--surface-elevated)] p-8">
-        <p className="text-eyebrow">{t("successEyebrow")}</p>
+      <div role="status" className="border-t-2 border-[var(--status-published)] bg-[var(--surface-elevated)] p-8">
+        <p className="text-eyebrow flex items-center gap-2" style={{ color: "var(--status-published)" }}>
+          <CircleCheck aria-hidden className="size-5" />
+          {t("successEyebrow")}
+        </p>
         <h3 className="text-display-3 mt-3">{t("successTitle")}</h3>
         <p className="mt-3 text-lg text-[var(--text-secondary)]">{t("successBody")}</p>
       </div>
@@ -154,10 +163,10 @@ export function ContactForm({
         />
       </Field>
 
-      {state === "error" && (
+      {(state === "error" || state === "unconfirmed") && (
         <p role="alert" className="flex gap-2 rounded-md border border-[var(--error)] p-4 text-sm text-[var(--error)]">
           <ErrorIcon />
-          {t("sendError")}
+          {t(state === "error" ? "sendError" : "sendUnconfirmed")}
         </p>
       )}
 
@@ -198,7 +207,7 @@ function Field({
       </label>
       {children}
       {error && (
-        <p id={`${htmlFor}-error`} className="mt-2 flex gap-1.5 text-sm text-[var(--error)]">
+        <p role="alert" id={`${htmlFor}-error`} className="mt-2 flex gap-1.5 text-sm text-[var(--error)]">
           <ErrorIcon />
           {error}
         </p>
